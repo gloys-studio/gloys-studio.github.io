@@ -2727,7 +2727,51 @@
       discordFeedbackMsg = "";
       draw();
     });
+// Восстановление состояния при загрузке страницы
+    (function restoreState() {
+      const savedLang = localStorage.getItem("ni_lang");
+      if (savedLang && UI_TEXT[savedLang]) {
+        currentLang = savedLang;
+      }
 
+      const savedRealm = localStorage.getItem("ni_realm");
+      const savedSub = localStorage.getItem("ni_sub");
+
+      if (savedRealm === CREATOR_TAB_KEY) {
+        activeRealm = CREATOR_TAB_KEY;
+      } else if (savedRealm && RUNE_DATA[savedRealm]) {
+        activeRealm = savedRealm;
+        if (savedSub && RUNE_DATA[savedRealm][savedSub]) {
+          activeSub = savedSub;
+        } else {
+          activeSub = Object.keys(RUNE_DATA[savedRealm])[0];
+        }
+      }
+    })();
+
+    // Автосохранение текущей вкладки и языка при каждой отрисовке
+    const _origDraw = draw;
+    draw = function () {
+      _origDraw();
+      localStorage.setItem("ni_realm", activeRealm);
+      localStorage.setItem("ni_sub", activeSub);
+      localStorage.setItem("ni_lang", currentLang);
+    };
+
+    // Сохранение и восстановление позиции скролла
+    window.addEventListener("beforeunload", function () {
+      localStorage.setItem("ni_scrollY", window.scrollY);
+    });
+
+    draw();
+
+    const savedScroll = localStorage.getItem("ni_scrollY");
+    if (savedScroll) {
+      setTimeout(function () {
+        window.scrollTo(0, parseInt(savedScroll, 10));
+      }, 50);
+    }
+  </script>
     draw();
   </script>
 </body>
