@@ -2772,129 +2772,93 @@
 
     const OMAMORI_DATA = [
       {
-        id: "kuro-neko",
-        name: "Kuro Neko",
-        img: "./Omamori/Kuro Neko.png",
+       name: "Kenko",
+        img: "./Omamori/kenko.png",
         levels: [
           {
-            label: "LVL 1",
+            lvl: "1/100",
             stats: [
-              { text: "+1.12x Oof", color: "#facc15" },
-              { text: "+1.12x Fire", color: "#ef4444" }
-            ]
-          },
-          {
-            label: "LVL 5",
-            stats: [
-              { text: "+1.35x Oof", color: "#facc15" },
-              { text: "+1.35x Fire", color: "#ef4444" }
+              { text: "x1 Oof", color: "#facc15" },
+              { text: "x1 Fire", color: "#ef4444" },
+              { text: "x1 Cash", color: "#22c55e" },
+              { text: "x1 Rune Luck", color: "#4ade80" }
             ]
           }
         ]
       },
       {
-        id: "kitsune",
-        name: "Kitsune",
-        img: "./Omamori/Kitsune.png",
+        name: "Hissho",
+        img: "./Omamori/hissho.png",
         levels: [
           {
-            label: "LVL 1",
+            lvl: "1/300",
             stats: [
-              { text: "+1.15x Rune Bulk", color: "#f59e0b" },
-              { text: "+1.15x Rune Luck", color: "#4ade80" },
-              { text: "+1.08x Cash", color: "#22c55e" }
-            ]
-          },
-          {
-            label: "LVL 5",
-            stats: [
-              { text: "+1.40x Rune Bulk", color: "#f59e0b" },
-              { text: "+1.40x Rune Luck", color: "#4ade80" },
-              { text: "+1.25x Cash", color: "#22c55e" }
+              { text: "x1.02 Tier Bulk", color: "#eab308" },
+              { text: "x1 Prism", color: "#38bdf8" },
+              { text: "x1.02 Torii Seals", color: "#ef4444" },
+              { text: "x1 Minion Capsule Luck", color: "#4ade80" },
+              { text: "x1 Tier Luck", color: "#22c55e" }
             ]
           }
         ]
       },
       {
-        id: "tanuki",
-        name: "Tanuki",
-        img: "./Omamori/Tanuki.png",
+        name: "Kaiun",
+        img: "./Omamori/kaiun.png",
         levels: [
           {
-            label: "LVL 1",
+            lvl: "1/200",
             stats: [
-              { text: "+1.18x Tier Bulk", color: "#eab308" },
-              { text: "+1.18x Tier Luck", color: "#4ade80" }
-            ]
-          },
-          {
-            label: "LVL 5",
-            stats: [
-              { text: "+1.45x Tier Bulk", color: "#eab308" },
-              { text: "+1.45x Tier Luck", color: "#4ade80" }
+              { text: "x1.02 Tier Luck", color: "#22c55e" },
+              { text: "x1.02 Sakura Petals", color: "#f472b6" },
+              { text: "x1 Expedition Luck", color: "#4ade80" },
+              { text: "x1 Tier Bulk", color: "#eab308" }
             ]
           }
         ]
       },
       {
-        id: "daruma",
-        name: "Daruma",
-        img: "./Omamori/Daruma.png",
+        name: "Yakuyoke",
+        img: "./Omamori/yakuyoke.png",
         levels: [
           {
-            label: "LVL 1",
+            lvl: "1/150",
             stats: [
-              { text: "+1.10x Prism", color: "#22d3ee" },
-              { text: "+1.12x Rune Speed", color: "#38bdf8" }
-            ]
-          },
-          {
-            label: "LVL 5",
-            stats: [
-              { text: "+1.30x Prism", color: "#22d3ee" },
-              { text: "+1.35x Rune Speed", color: "#38bdf8" }
+              { text: "x1.1 Coin", color: "#f59e0b" },
+              { text: "x1.2 Egg", color: "#eab308" },
+              { text: "x1.04 Milk", color: "#67e8f9" },
+              { text: "x2 Bacon", color: "#d6b48a" },
+              { text: "x1 Stats", color: "#38bdf8" }
             ]
           }
         ]
       },
       {
-        id: "sakura-charm",
-        name: "Sakura Charm",
-        img: "./Omamori/Sakura Charm.png",
+        name: "Shobai",
+        img: "./Omamori/shobai.png",
         levels: [
           {
-            label: "LVL 1",
+            lvl: "1/125",
             stats: [
-              { text: "+1.20x Sakura Petals", color: "#f472b6" },
-              { text: "+1.15x Torii Seals", color: "#ef4444" }
-            ]
-          },
-          {
-            label: "LVL 5",
-            stats: [
-              { text: "+1.50x Sakura Petals", color: "#f472b6" },
-              { text: "+1.40x Torii Seals", color: "#ef4444" }
+              { text: "x1.1 Wheat", color: "#eab308" },
+              { text: "x1.1 Bread", color: "#fb923c" },
+              { text: "x1.1 Hack Points", color: "#22c55e" },
+              { text: "x1.04 Blaze", color: "#38bdf8" },
+              { text: "x1 Prism", color: "#22d3ee" }
             ]
           }
         ]
       },
       {
-        id: "oni-ward",
-        name: "Oni Ward",
-        img: "./Omamori/Oni Ward.png",
+        name: "Gakugyo",
+        img: "./Omamori/gakugyo.png",
         levels: [
           {
-            label: "LVL 1",
+            lvl: "1/100",
             stats: [
-              { text: "+1.15x Oni Damage", color: "#ef4444" },
-              { text: "+1.15x Spirit Orbs", color: "#4ade80" }
-            ]
-          },
-          {
-            label: "LVL 5",
-            stats: [
-              { text: "+1.42x Oni Damage", color: "#ef4444" },
-              { text: "+1.42x Spirit Orbs", color: "#4ade80" }
+              { text: "x1.1 Yang", color: "#ffffff" },
+              { text: "x1.1 Yin", color: "#94a3b8" },
+              { text: "x1 Rune Bulk", color: "#f59e0b" }
             ]
           }
         ]
