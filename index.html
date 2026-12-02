@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Noob Incremental Wiki &amp; Guide — Runes, Codes, Minions &amp; Equipment | Gloys</title>
+  <title>Noob Incremental Wiki &amp; Guide — Runes, Codes, Minions, Equipment &amp; Omamori | Gloys</title>
   <link rel="icon" type="image/png" href="https://gloys-studio.github.io/favicon.png" sizes="192x192" />
   <link rel="icon" type="image/png" href="./favicon.png" sizes="192x192" />
   <link rel="shortcut icon" type="image/png" href="https://gloys-studio.github.io/favicon.png" />
@@ -11,13 +11,13 @@
   <link rel="icon" type="image/jpeg" href="https://gloys-studio.github.io/favicon.jpg" />
   <meta name="application-name" content="Noob Incremental Wiki" />
   <meta name="google-site-verification" content="V7WXU_9UVOLHH4cE3oO4O0MXI8BTxN3hIMydmgB6ufA" />
-  <meta name="description" content="Complete Noob Incremental Wiki and database: all runes stats, drop chances, max levels for Realms 1–7 and Events, active Roblox codes, minions, pets, and equipment." />
-  <meta name="keywords" content="Noob Incremental wiki, Noob Incremental guide, Noob Incremental, Noob Incremental runes, Noob Incremental codes, Noob Incremental minions, Noob Incremental pets, Noob Incremental equipment, runes info, runes stats, Realm 6, Realm 7, Thanksgiving, Turkey, Roblox" />
+  <meta name="description" content="Complete Noob Incremental Wiki and database: all runes stats, drop chances, max levels for Realms 1–7 and Events, active Roblox codes, minions, equipment, and omamori." />
+  <meta name="keywords" content="Noob Incremental wiki, Noob Incremental guide, Noob Incremental, Noob Incremental runes, Noob Incremental codes, Noob Incremental minions, Noob Incremental equipment, Noob Incremental omamori, runes info, runes stats, Realm 6, Realm 7, Thanksgiving, Turkey, Roblox" />
   <link rel="canonical" href="https://gloys-studio.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Noob Incremental Wiki" />
-  <meta property="og:title" content="Noob Incremental Wiki &amp; Guide — Runes, Codes, Minions &amp; Equipment | Gloys" />
-  <meta property="og:description" content="Complete Noob Incremental Wiki: all rune stats, chances, max levels across Realms 1–7 and Events, active codes, minions, and equipment." />
+  <meta property="og:title" content="Noob Incremental Wiki &amp; Guide — Runes, Codes, Minions, Equipment &amp; Omamori | Gloys" />
+  <meta property="og:description" content="Complete Noob Incremental Wiki: all rune stats, chances, max levels across Realms 1–7 and Events, active codes, minions, equipment, and omamori." />
   <meta property="og:url" content="https://gloys-studio.github.io/" />
   <meta property="og:image" content="https://gloys-studio.github.io/favicon.png" />
   <meta property="og:image:type" content="image/png" />
@@ -26,8 +26,8 @@
   <meta name="twitter:image" content="https://gloys-studio.github.io/favicon.png" />
   <meta name="theme-color" content="#7c3aed" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Noob Incremental Wiki &amp; Guide — Runes, Codes, Minions &amp; Equipment | Gloys" />
-  <meta name="twitter:description" content="Complete Noob Incremental Wiki: all rune stats, drop chances, max levels, active codes, minions, and equipment." />
+  <meta name="twitter:title" content="Noob Incremental Wiki &amp; Guide — Runes, Codes, Minions, Equipment &amp; Omamori | Gloys" />
+  <meta name="twitter:description" content="Complete Noob Incremental Wiki: all rune stats, drop chances, max levels, active codes, minions, equipment, and omamori." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -593,6 +593,186 @@
       color: #ffffff;
     }
 
+
+    /* Unified Card System (Minions, Equipment, Omamori match Rune Cards) */
+    .pet-card, .eq-card, .omamori-card {
+      position: relative;
+      border-radius: 10px;
+      padding: 12px 11px 13px;
+      border: 2px solid #3b3554;
+      background: linear-gradient(180deg, #232036 0%, #12111c 75%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 14px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+    .pet-card.is-secret, .eq-card.is-bundle, .omamori-card {
+      border-color: #7c3aed;
+      background: linear-gradient(180deg, #2d1b4e 0%, #12111c 75%);
+    }
+    .pet-card.is-divine {
+      border-color: #ec4899;
+      background: linear-gradient(180deg, #4a1536 0%, #12111c 75%);
+    }
+    .pet-card.is-giveaway {
+      border-color: #0284c7;
+      background: linear-gradient(180deg, #13384c 0%, #12111c 75%);
+    }
+    .pet-card.is-dev {
+      border-color: #eab308;
+      background: linear-gradient(180deg, #3c3514 0%, #12111c 75%);
+    }
+    .pet-name, .eq-name, .omamori-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+    }
+    .pet-stats, .eq-stats, .omamori-stats {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 7px;
+    }
+    .pet-stats div, .eq-stats div, .omamori-stats div {
+      margin: 0;
+    }
+    .item-badge {
+      display: inline-block;
+      background: rgba(10, 12, 20, 0.7);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      color: #ddd6fe;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .item-chance {
+      font-size: 13px;
+      font-weight: 900;
+      color: #a3e635;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+    .item-source {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      line-height: 1.3;
+    }
+    .card-portrait {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: rgba(10, 12, 20, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 4px;
+    }
+    .nav-bar-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-divider {
+      width: 2px;
+      height: 24px;
+      background: #2e2849;
+      margin: 0 2px;
+      align-self: center;
+    }
+    .game-btn.section-btn {
+      border-color: #4f46e5;
+    }
+    .game-btn.section-btn.active {
+      background: linear-gradient(180deg, #0ea5e9 0%, #2563eb 100%);
+      border-color: #bae6fd;
+      box-shadow: 0 0 14px rgba(14, 165, 233, 0.5);
+    }
+    .codes-board-wrap {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+    .codes-subnote {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #9ca3af;
+      margin-bottom: 14px;
+    }
+    .codes-grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .code-card-btn {
+      background: linear-gradient(180deg, #1d1a30 0%, #11101d 100%);
+      border: 2px solid #352f52;
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .code-card-btn:hover {
+      transform: translateY(-1px);
+      border-color: #8b5cf6;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+    }
+    .code-card-btn.is-new {
+      border-color: #7c3aed;
+    }
+    .code-str {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+      word-break: break-all;
+    }
+    .code-tag-new {
+      background: rgba(124, 58, 237, 0.28);
+      border: 1px solid #a78bfa;
+      color: #ede9fe;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+    .code-copy-icon {
+      font-size: 11px;
+      font-weight: 700;
+      color: #9ca3af;
+      flex-shrink: 0;
+    }
+    .eq-filter-btn {
+      background: #1a1f2e;
+      color: #cbd5e1;
+      border: 1px solid #2e354b;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .eq-filter-btn.active {
+      background: rgba(124, 58, 237, 0.25);
+      border-color: #8b5cf6;
+      color: #ffffff;
+    }
+
     @media (max-width: 600px) {
       body { padding: 12px 10px 36px; }
       .header-box { padding: 12px 14px; }
@@ -633,63 +813,11 @@
       border-color: #7c3aed;
       color: #ffffff;
     }
-    .pets-grid {
+    .pets-grid, .eq-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
       gap: 12px;
     }
-    .pet-card {
-      background: #0e1118;
-      border: 1px solid #232838;
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-    }
-    .pet-top-meta {
-      font-size: 11.5px;
-      line-height: 1.35;
-      color: #9ca3af;
-    }
-    .pet-chance {
-      display: block;
-      font-weight: 700;
-      color: #fbbf24;
-    }
-    .pet-source {
-      display: block;
-      color: #cbd5e1;
-    }
-    .pet-portrait {
-      width: 84px;
-      height: 84px;
-      object-fit: contain;
-      border-radius: 8px;
-      background: #161a24;
-      padding: 4px;
-    }
-    .pet-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-    .pet-stats {
-      width: 100%;
-      text-align: left;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.4;
-      color: #e5e7eb;
-      border-top: 1px solid #1e2333;
-      padding-top: 8px;
-    }
-    .pet-stats div {
-      margin: 1px 0;
-    }
-
     .eq-header {
       display: flex;
       flex-wrap: wrap;
@@ -707,102 +835,6 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-    }
-    .eq-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-      gap: 12px;
-    }
-    .eq-card {
-      background: linear-gradient(180deg, #1b1830 0%, #0e1118 80%);
-      border: 1px solid #2b2642;
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 7px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
-    }
-    .eq-slot-badge {
-      background: rgba(124, 58, 237, 0.2);
-      border: 1px solid rgba(167, 139, 250, 0.45);
-      color: #ddd6fe;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .eq-name {
-      font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .eq-portrait {
-      width: 84px;
-      height: 84px;
-      object-fit: contain;
-      border-radius: 8px;
-      background: #161a24;
-      padding: 4px;
-    }
-    .eq-source {
-      font-size: 11.5px;
-      color: #9ca3af;
-      line-height: 1.35;
-    }
-    .eq-stats {
-      width: 100%;
-      text-align: left;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.4;
-      color: #e5e7eb;
-      border-top: 1px solid #1e2333;
-      padding-top: 8px;
-    }
-    .eq-stats div {
-      margin: 2px 0;
-    }
-    .omamori-card {
-      background: linear-gradient(180deg, #1b1830 0%, #0e1118 80%);
-      border: 1px solid #2b2642;
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
-    }
-    .omamori-portrait {
-      width: 84px;
-      height: 84px;
-      object-fit: contain;
-      border-radius: 8px;
-      background: #161a24;
-      padding: 4px;
-    }
-    .omamori-name {
-      font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .omamori-stats {
-      width: 100%;
-      flex: 1;
-      text-align: left;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.4;
-      color: #e5e7eb;
-      border-top: 1px solid #1e2333;
-      padding-top: 8px;
-    }
-    .omamori-stats div {
-      margin: 2px 0;
     }
     .omamori-lvl-btn {
       width: 100%;
@@ -848,6 +880,133 @@
       border-top: 1px solid #1f1b33;
       line-height: 1.5;
     }
+    .updates-board-wrap {
+      grid-column: 1 / -1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .update-card {
+      background: linear-gradient(180deg, #1b1830 0%, #11101d 100%);
+      border: 2px solid #352f52;
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 16px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .update-card.is-major {
+      border-color: #7c3aed;
+      background: linear-gradient(180deg, #241942 0%, #12101f 100%);
+    }
+    .update-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 9px;
+    }
+    .update-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .update-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    }
+    .update-badge {
+      background: rgba(124, 58, 237, 0.28);
+      border: 1px solid #a78bfa;
+      color: #ede9fe;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .update-badge.is-patch {
+      background: rgba(14, 165, 233, 0.2);
+      border-color: #38bdf8;
+      color: #bae6fd;
+    }
+    .update-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: #a5b4fc;
+    }
+    .update-group-title {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #c4b5fd;
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+    .update-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e5e7eb;
+      line-height: 1.45;
+    }
+    .update-list li strong {
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .update-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(124, 58, 237, 0.25);
+      border: 1px solid #8b5cf6;
+      color: #fde047;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .update-code-pill:hover {
+      border-color: #ddd6fe;
+      color: #ffffff;
+    }
+    .cursor-toast {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 9999;
+      pointer-events: none;
+      background: #141824;
+      color: #a7f3d0;
+      border: 1px solid #10b981;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate(-50%, -135%) scale(0.95);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+    .cursor-toast.show {
+      opacity: 1;
+      transform: translate(-50%, -155%) scale(1);
+    }
   </style>
 </head>
 <body>
@@ -863,174 +1022,10 @@
           <span>RU / EN</span>
           <span id="langTag" class="lang-tag">RU</span>
         </button>
-        <div id="metaPill" class="meta-pill">Wiki • Realms 1–7 + Events</div>
         <button id="supportBtn" class="support-btn" type="button">Support</button>
       </div>
     </div>
-    <style>
-  .codes-panel {
-    max-width: 100%;
-    margin: 14px auto;
-    padding: 12px 16px;
-    background: rgba(24, 24, 36, 0.9);
-    border: 1px solid rgba(124, 58, 237, 0.4);
-    border-radius: 12px;
-    font-family: inherit;
-  }
-  .codes-panel summary {
-    cursor: pointer;
-    list-style: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-weight: 700;
-    font-size: 15px;
-    color: #f3f4f6;
-    user-select: none;
-  }
-  .codes-panel summary::-webkit-details-marker { display: none; }
-  .codes-badge {
-    background: rgba(124, 58, 237, 0.25);
-    color: #c4b5fd;
-    border: 1px solid rgba(124, 58, 237, 0.5);
-    padding: 2px 9px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .codes-hint {
-    margin: 8px 0 10px;
-    font-size: 12px;
-    color: #9ca3af;
-  }
-  .codes-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-  .code-chip {
-    background: #11111b;
-    color: #e5e7eb;
-    border: 1px solid #2e2e42;
-    border-radius: 8px;
-    padding: 6px 11px;
-    font-size: 12.5px;
-    font-weight: 600;
-    font-family: monospace;
-    cursor: pointer;
-    transition: 0.15s ease;
-  }
-  .code-chip:hover {
-    border-color: #7c3aed;
-    background: rgba(124, 58, 237, 0.15);
-    color: #ffffff;
-  }
-  .code-chip.copied {
-    border-color: #10b981;
-    background: rgba(16, 185, 129, 0.2);
-    color: #6ee7b7;
-  }
-</style>
-
-<details class="codes-panel" open>
-  <summary>
-    <span id="codesTitleText">🎁 Active Codes (Redeem in Shop)</span>
-    <span id="codesBadgeText" class="codes-badge">27 Active • Click to Copy</span>
-  </summary>
-  <div id="codesHintText" class="codes-hint">Нажми на код, чтобы скопировать • Updated: Thanksgiving / Realm 7</div>
-  <div class="codes-grid">
-    <button class="code-chip" data-code="ARIGATOGOZAIMASU">ARIGATOGOZAIMASU</button>
-    <button class="code-chip" data-code="REALM7ISHERE">REALM7ISHERE</button>
-    <button class="code-chip" data-code="JAPANWORLD">JAPANWORLD</button>
-    <button class="code-chip" data-code="BAZALRIGHT">BAZALRIGHT</button>
-    <button class="code-chip" data-code="GetBetterSon">GetBetterSon</button>
-    <button class="code-chip" data-code="YouFoundMe">YouFoundMe</button>
-    <button class="code-chip" data-code="HAPPYTHANKSGIVING">HAPPYTHANKSGIVING</button>
-    <button class="code-chip" data-code="HAPPYSHUTDOWN">HAPPYSHUTDOWN</button>
-    <button class="code-chip" data-code="SHUTDOWNSORRY">SHUTDOWNSORRY</button>
-    <button class="code-chip" data-code="MINIUPDATEAGAIN">MINIUPDATEAGAIN</button>
-    <button class="code-chip" data-code="HAPPYHALLOWEEN2!">HAPPYHALLOWEEN2!</button>
-    <button class="code-chip" data-code="CHANGESSHUTDOWN">CHANGESSHUTDOWN</button>
-    <button class="code-chip" data-code="HAPPYHALLOWEEN!">HAPPYHALLOWEEN!</button>
-    <button class="code-chip" data-code="ZEUSAPPEARED">ZEUSAPPEARED</button>
-    <button class="code-chip" data-code="SUMMONGHOULAXGOD">SUMMONGHOULAXGOD</button>
-    <button class="code-chip" data-code="FIXINGSTUFF">FIXINGSTUFF</button>
-    <button class="code-chip" data-code="ANOTHERMINIUPDATE">ANOTHERMINIUPDATE</button>
-    <button class="code-chip" data-code="YINYANG">YINYANG</button>
-    <button class="code-chip" data-code="UPDATEFIX">UPDATEFIX</button>
-    <button class="code-chip" data-code="UNDERWATERISFINALLYHERE">UNDERWATERISFINALLYHERE</button>
-    <button class="code-chip" data-code="MASTERIESAREHERE!">MASTERIESAREHERE!</button>
-    <button class="code-chip" data-code="SPACEREALMISOUT!">SPACEREALMISOUT!</button>
-    <button class="code-chip" data-code="500KGROUPMEMBERS!!!">500KGROUPMEMBERS!!!</button>
-    <button class="code-chip" data-code="FOOTBALLEVENT">FOOTBALLEVENT</button>
-    <button class="code-chip" data-code="LABUPDATE">LABUPDATE</button>
-    <button class="code-chip" data-code="RELEASE">RELEASE</button>
-    <button class="code-chip" data-code="THANKS4JOINING">THANKS4JOINING</button>
-  </div>
-</details>
-<style>
-  .cursor-toast {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 9999;
-    pointer-events: none;
-    background: #141824;
-    color: #a7f3d0;
-    border: 1px solid #10b981;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    border-radius: 8px;
-    padding: 5px 10px;
-    font-size: 12px;
-    font-weight: 700;
-    font-family: inherit;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translate(-50%, -135%) scale(0.95);
-    transition: opacity 0.14s ease, transform 0.14s ease;
-  }
-  .cursor-toast.show {
-    opacity: 1;
-    transform: translate(-50%, -155%) scale(1);
-  }
-</style>
-
 <div id="codeCursorToast" class="cursor-toast" aria-hidden="true"></div>
-
-<script>
-  (() => {
-    const toast = document.getElementById('codeCursorToast');
-    let hideTimer = null;
-
-    function showToastNearCursor(text, clientX, clientY) {
-      if (!toast) return;
-      const x = Math.min(window.innerWidth - 90, Math.max(90, clientX));
-      const y = Math.min(window.innerHeight - 20, Math.max(36, clientY));
-
-      toast.textContent = text;
-      toast.style.left = `${x}px`;
-      toast.style.top = `${y}px`;
-      toast.classList.add('show');
-
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 1100);
-    }
-
-    document.querySelectorAll('.code-chip').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        const code = btn.dataset.code || btn.textContent.trim();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(code).catch(() => {});
-        }
-        const lang = document.documentElement.lang === 'en' ? 'en' : 'ru';
-        const msg = lang === 'en' ? `Copied: ${code}` : `Скопировано: ${code}`;
-        showToastNearCursor(msg, e.clientX, e.clientY);
-      });
-    });
-  })();
-</script>
 
     <div class="nav-panel">
       <div id="realmLabel" class="nav-label">Выбери мир или категорию (Realm / Events)</div>
@@ -1053,7 +1048,7 @@
     </div>
 
     <footer class="seo-footer">
-      Noob Incremental Wiki &amp; Guide by Gloys Studio • Complete Roblox database for Runes (Realms 1–7 &amp; Events), Active Codes, Minions, Pets, and Equipment.
+      Gloys Studio • Noob Incremental Database
     </footer>
   </div>
 
@@ -1070,10 +1065,10 @@
           { name: "Grandmaster", rarity: "Basic", chance: "1/40M", lvl: "LVL 95 MAX", color: "card-brown", stats: ["x4.75k Oof [MAX]", "x72.3 Blaze [MAX]", "x1.5 Rune Speed [MAX]", "x4 Rune Bulk [MAX]"] },
           { name: "Celestial", rarity: "Basic", chance: "1/625B", lvl: "LVL 75 MAX", color: "card-purple", stats: ["x56.3k Oof [MAX]", "x1.12k Fire [MAX]", "x5.63k Rebirth [MAX]", "x151 Blaze [MAX]", "x21 Rune Bulk [MAX]", "x4 Rune Luck [MAX]"] },
           { name: "Immortal", rarity: "Basic", chance: "1/500Sp", lvl: "LVL 50 MAX", color: "card-green", stats: ["x125k Oof [MAX]", "x2.5k Fire [MAX]", "x12.5k Rebirth [MAX]", "x251 Blaze [MAX]", "x31 Rune Bulk [MAX]", "x6 Rune Luck [MAX]"] },
-          { name: "Shadow", rarity: "Noobinia", chance: "1/2.5Sx", lvl: "LVL 5 MAX", color: "card-purple", stats: ["x501 Oof [MAX]", "x76 Blaze [MAX]", "x1.25 Prism [MAX]", "x3.5 Coin [MAX]", "x51 Rune Bulk [MAX]", "x26 Bread [MAX]"] },
-          { name: "Phantom", rarity: "Noobinia", chance: "1/2.5Oc", lvl: "LVL 20 MAX", color: "card-purple", stats: ["x20k Oof [MAX]", "x1k Fire [MAX]", "x2k Cash [MAX]", "x1.35 Prism [MAX]", "x3 Rune Luck [MAX]", "x501 Rune Bulk [MAX]", "x101 Bread [MAX]"] },
-          { name: "Atomic", rarity: "Noobinia", chance: "1/300QdDe", lvl: "LVL 20 MAX", color: "card-slate", stats: ["x20k Oof [MAX]", "x2k Fire [MAX]", "x5k Cash [MAX]", "x1.25 Prism [MAX]", "x51 Tier Luck [MAX]", "x26 Tier Bulk [MAX]", "x101 Bread [MAX]"] },
-          { name: "Chronos Core", rarity: "Noobinia", chance: "1/3.5QnDe", lvl: "LVL 3 MAX", color: "card-brown", stats: ["x3k Fire [MAX]", "x1.05k Cash [MAX]", "x1.14 Prism [MAX]", "x41 Rune Bulk [MAX]", "x61 Tier Bulk [MAX]", "x4 Hack Points [MAX]", "x16 Wheat [MAX]"] }
+          { name: "Shadow", rarity: "Noobinial", chance: "1/2.5Sx", lvl: "LVL 5 MAX", color: "card-purple", stats: ["x501 Oof [MAX]", "x76 Blaze [MAX]", "x1.25 Prism [MAX]", "x3.5 Coin [MAX]", "x51 Rune Bulk [MAX]", "x26 Bread [MAX]"] },
+          { name: "Phantom", rarity: "Noobinial", chance: "1/2.5Oc", lvl: "LVL 20 MAX", color: "card-purple", stats: ["x20k Oof [MAX]", "x1k Fire [MAX]", "x2k Cash [MAX]", "x1.35 Prism [MAX]", "x3 Rune Luck [MAX]", "x501 Rune Bulk [MAX]", "x101 Bread [MAX]"] },
+          { name: "Atomic", rarity: "Noobinial", chance: "1/300QdDe", lvl: "LVL 20 MAX", color: "card-slate", stats: ["x20k Oof [MAX]", "x2k Fire [MAX]", "x5k Cash [MAX]", "x1.25 Prism [MAX]", "x51 Tier Luck [MAX]", "x26 Tier Bulk [MAX]", "x101 Bread [MAX]"] },
+          { name: "Chronos Core", rarity: "Noobinial", chance: "1/3.5QnDe", lvl: "LVL 3 MAX", color: "card-brown", stats: ["x3k Fire [MAX]", "x1.05k Cash [MAX]", "x1.14 Prism [MAX]", "x41 Rune Bulk [MAX]", "x61 Tier Bulk [MAX]", "x4 Hack Points [MAX]", "x16 Wheat [MAX]"] }
         ],
         "Super": [
           { name: "Initiate", rarity: "Basic", chance: "1/1.11", lvl: "LVL 1,500 MAX", color: "card-green", stats: ["x1.5k Oof [MAX]", "x751 Fire [MAX]"] },
@@ -1085,10 +1080,10 @@
           { name: "Transcendent", rarity: "Basic", chance: "1/50M", lvl: "LVL 100 MAX", color: "card-brown", stats: ["x3k Oof [MAX]", "x101 Blaze [MAX]", "x401 Cash [MAX]", "x3 Rune Luck [MAX]", "x6 Rune Bulk [MAX]", "x4 Coin [MAX]"] },
           { name: "Universal", rarity: "Basic", chance: "1/20Qn", lvl: "LVL 75 MAX", color: "card-purple", stats: ["x901 Oof [MAX]", "x1.12k Fire [MAX]", "x901 Cash [MAX]", "x4.5 Rune Luck [MAX]", "x8.5 Rune Bulk [MAX]", "x51 Tier Luck [MAX]", "x5.5 Coin [MAX]"] },
           { name: "Omnipotent", rarity: "Basic", chance: "1/12.5Oc", lvl: "LVL 50 MAX", color: "card-olive", stats: ["x2k Blaze [MAX]", "x2.25k Fire [MAX]", "x2k Cash [MAX]", "x7 Rune Luck [MAX]", "x16 Rune Bulk [MAX]"] },
-          { name: "Eclipse", rarity: "Noobinia", chance: "1/250Sx", lvl: "LVL 10 MAX", color: "card-purple", stats: ["x1k Oof [MAX]", "x251 Fire [MAX]", "x1.25 Prism [MAX]", "x101 Rune Bulk [MAX]", "x51 Bread [MAX]"] },
-          { name: "Void", rarity: "Noobinia", chance: "1/2.5No", lvl: "LVL 25 MAX", color: "card-purple", stats: ["x25k Oof [MAX]", "x626 Blaze [MAX]", "x2.5k Cash [MAX]", "x1.35 Prism [MAX]", "x3 Rune Luck [MAX]", "x1k Rune Bulk [MAX]", "x126 Bread [MAX]"] },
-          { name: "Primordial", rarity: "Noobinia", chance: "1/5UDe", lvl: "LVL 25 MAX", color: "card-green", stats: ["x25k Oof [MAX]", "x12.5k Rebirth [MAX]", "x2.5k Fire [MAX]", "x51 Tier Luck [MAX]", "x3.5 P.Rune Speed [MAX]", "x13.5 Tier Bulk [MAX]", "x126 Wheat [MAX]", "x76 Bread [MAX]"] },
-          { name: "Oblivion Sigil", rarity: "Noobinia", chance: "1/300QnDe", lvl: "LVL 10 MAX", color: "card-brown", stats: ["x1M Oof [MAX]", "x201 Tier Luck [MAX]", "x2.5 P.Rune Speed [MAX]", "x1.1 Prism [MAX]", "x3 Rune Speed [MAX]", "x151 Tier Bulk [MAX]", "x31 Wheat [MAX]", "x3.5 Coin [MAX]"] }
+          { name: "Eclipse", rarity: "Noobinial", chance: "1/250Sx", lvl: "LVL 10 MAX", color: "card-purple", stats: ["x1k Oof [MAX]", "x251 Fire [MAX]", "x1.25 Prism [MAX]", "x101 Rune Bulk [MAX]", "x51 Bread [MAX]"] },
+          { name: "Void", rarity: "Noobinial", chance: "1/2.5No", lvl: "LVL 25 MAX", color: "card-purple", stats: ["x25k Oof [MAX]", "x626 Blaze [MAX]", "x2.5k Cash [MAX]", "x1.35 Prism [MAX]", "x3 Rune Luck [MAX]", "x1k Rune Bulk [MAX]", "x126 Bread [MAX]"] },
+          { name: "Primordial", rarity: "Noobinial", chance: "1/5UDe", lvl: "LVL 25 MAX", color: "card-green", stats: ["x25k Oof [MAX]", "x12.5k Rebirth [MAX]", "x2.5k Fire [MAX]", "x51 Tier Luck [MAX]", "x3.5 P.Rune Speed [MAX]", "x13.5 Tier Bulk [MAX]", "x126 Wheat [MAX]", "x76 Bread [MAX]"] },
+          { name: "Oblivion Sigil", rarity: "Noobinial", chance: "1/300QnDe", lvl: "LVL 10 MAX", color: "card-brown", stats: ["x1M Oof [MAX]", "x201 Tier Luck [MAX]", "x2.5 P.Rune Speed [MAX]", "x1.1 Prism [MAX]", "x3 Rune Speed [MAX]", "x151 Tier Bulk [MAX]", "x31 Wheat [MAX]", "x3.5 Coin [MAX]"] }
         ],
         "Advanced": [
           { name: "Little", rarity: "Basic", chance: "1/1.01", lvl: "LVL 600 MAX", color: "card-purple", stats: ["x1.2k Oof [MAX]", "x3.5 Wheat [MAX]"] },
@@ -1101,10 +1096,10 @@
           { name: "Ethereal", rarity: "Basic", chance: "1/50T", lvl: "LVL 100 MAX", color: "card-purple", stats: ["x1k Cash [MAX]", "x2.75k Oof [MAX]", "x3k Rebirth [MAX]", "x101 Blaze [MAX]", "x4 Rune Luck [MAX]", "x16 Bread [MAX]"] },
           { name: "Divine", rarity: "Basic", chance: "1/200Qd", lvl: "LVL 75 MAX", color: "card-olive", stats: ["x601 Fire [MAX]", "x939 Cash [MAX]", "x2.63k Oof [MAX]", "x151 Blaze [MAX]", "x5 Coin [MAX]", "x7 Rune Bulk [MAX]", "x5 Rune Luck [MAX]"] },
           { name: "Infinite", rarity: "Basic", chance: "1/17.5Oc", lvl: "LVL 50 MAX", color: "card-brown", stats: ["x2.5k Oof [MAX]", "x2k Rebirth [MAX]", "x501 Fire [MAX]", "x751 Cash [MAX]", "x151 Blaze [MAX]", "x11 Rune Bulk [MAX]", "x6 Rune Luck [MAX]", "x26 Bread [MAX]"] },
-          { name: "Abyss", rarity: "Noobinia", chance: "1/25Sp", lvl: "LVL 15 MAX", color: "card-purple", stats: ["x1.5k Oof [MAX]", "x601 Cash [MAX]", "x1.25 Prism [MAX]", "x3 Rune Luck [MAX]", "x189 Rune Bulk [MAX]", "x76 Bread [MAX]"] },
-          { name: "Enigma", rarity: "Noobinia", chance: "1/2.5De", lvl: "LVL 30 MAX", color: "card-teal", stats: ["x30k Oof [MAX]", "x1.5k Fire [MAX]", "x751 Blaze [MAX]", "x1.35 Prism [MAX]", "x2.5k Rune Bulk [MAX]", "x151 Bread [MAX]"] },
-          { name: "Seraphim's Tear", rarity: "Noobinia", chance: "1/100TDe", lvl: "LVL 6 MAX", color: "card-maroon", stats: ["x60k Oof [MAX]", "x3k Rebirth [MAX]", "x601 Fire [MAX]", "x19 Tier Luck [MAX]", "x13 Tier Bulk [MAX]", "x31 Wheat [MAX]", "x19 Bread [MAX]"] },
-          { name: "Aetherion", rarity: "Noobinia", chance: "1/12.5SxDe", lvl: "LVL 4 MAX", color: "card-purple", stats: ["x40k Oof [MAX]", "x4k Fire [MAX]", "x3 Hack Points [MAX]", "x1.14 Prism [MAX]", "x101 Tier Bulk [MAX]", "x61 Tier Luck [MAX]", "x5 Coin [MAX]"] }
+          { name: "Abyss", rarity: "Noobinial", chance: "1/25Sp", lvl: "LVL 15 MAX", color: "card-purple", stats: ["x1.5k Oof [MAX]", "x601 Cash [MAX]", "x1.25 Prism [MAX]", "x3 Rune Luck [MAX]", "x189 Rune Bulk [MAX]", "x76 Bread [MAX]"] },
+          { name: "Enigma", rarity: "Noobinial", chance: "1/2.5De", lvl: "LVL 30 MAX", color: "card-teal", stats: ["x30k Oof [MAX]", "x1.5k Fire [MAX]", "x751 Blaze [MAX]", "x1.35 Prism [MAX]", "x2.5k Rune Bulk [MAX]", "x151 Bread [MAX]"] },
+          { name: "Seraphim's Tear", rarity: "Noobinial", chance: "1/100TDe", lvl: "LVL 6 MAX", color: "card-maroon", stats: ["x60k Oof [MAX]", "x3k Rebirth [MAX]", "x601 Fire [MAX]", "x19 Tier Luck [MAX]", "x13 Tier Bulk [MAX]", "x31 Wheat [MAX]", "x19 Bread [MAX]"] },
+          { name: "Aetherion", rarity: "Noobinial", chance: "1/12.5SxDe", lvl: "LVL 4 MAX", color: "card-purple", stats: ["x40k Oof [MAX]", "x4k Fire [MAX]", "x3 Hack Points [MAX]", "x1.14 Prism [MAX]", "x101 Tier Bulk [MAX]", "x61 Tier Luck [MAX]", "x5 Coin [MAX]"] }
         ],
         "Cosmic Prism": [
           { name: "Lucent", rarity: "Basic", chance: "1/2.5", lvl: "LVL 5,000 MAX", color: "card-teal", stats: ["x250k Oof [MAX]", "x250k Cash [MAX]", "x5k Bread [MAX]"] },
@@ -1115,8 +1110,8 @@
           { name: "Hyperlight", rarity: "Basic", chance: "1/333", lvl: "LVL 2,500 MAX", color: "card-purple", stats: ["x4 P.Rune Speed [MAX]", "x501 Cash [MAX]", "x5M Oof [MAX]", "x11 Tier Luck [MAX]", "x11 Rune Bulk [MAX]"] },
           { name: "Prism God", rarity: "Basic", chance: "1/1k", lvl: "LVL 2,000 MAX", color: "card-teal", stats: ["+400 P.Rune Bulk [MAX]", "x501 Fire [MAX]", "x10M Oof [MAX]", "x2.5 Rune Bulk [MAX]"] },
           { name: "Voidglass", rarity: "Basic", chance: "1/1M", lvl: "LVL 75 MAX", color: "card-purple", stats: ["x2.33 P.Rune Speed [MAX]", "+375 P.Rune Bulk [MAX]", "x1.88k Cash [MAX]", "x750k Oof [MAX]", "x21 Tier Bulk [MAX]"] },
-          { name: "Godshard", rarity: "Noobinia", chance: "1/100M", lvl: "LVL 25 MAX", color: "card-olive", stats: ["x19 P.Rune Speed [MAX]", "+1.25k P.Rune Bulk [MAX]", "x2.5M Oof [MAX]", "x51 Bread [MAX]", "x13.5 Coin [MAX]"] },
-          { name: "Ultimate Shard", rarity: "Noobinia", chance: "1/250B", lvl: "LVL 25 MAX", color: "card-brown", stats: ["x1.5 Prism [MAX]", "x1.25k Cash [MAX]", "x25M Oof [MAX]", "x51 Bread [MAX]", "x13.5 Coin [MAX]", "x2.25 Rune Bulk [MAX]", "x51 Tier Luck [MAX]"] }
+          { name: "Godshard", rarity: "Noobinial", chance: "1/100M", lvl: "LVL 25 MAX", color: "card-olive", stats: ["x19 P.Rune Speed [MAX]", "+1.25k P.Rune Bulk [MAX]", "x2.5M Oof [MAX]", "x51 Bread [MAX]", "x13.5 Coin [MAX]"] },
+          { name: "Ultimate Shard", rarity: "Noobinial", chance: "1/250B", lvl: "LVL 25 MAX", color: "card-brown", stats: ["x1.5 Prism [MAX]", "x1.25k Cash [MAX]", "x25M Oof [MAX]", "x51 Bread [MAX]", "x13.5 Coin [MAX]", "x2.25 Rune Bulk [MAX]", "x51 Tier Luck [MAX]"] }
         ],
         "Hacker": [
           { name: "Script", rarity: "Basic", chance: "1/1.01", lvl: "LVL 600 MAX", color: "card-slate", stats: ["x7.5 Hack Points [MAX]", "x1.2k Oof [MAX]", "x4 Wheat [MAX]"] },
@@ -1126,14 +1121,14 @@
           { name: "Kernel", rarity: "Basic", chance: "1/1No", lvl: "LVL 200 MAX", color: "card-purple", stats: ["x21 Hack Points [MAX]", "x1k Cash [MAX]", "x16 Bread [MAX]"] },
           { name: "Root", rarity: "Basic", chance: "1/1De", lvl: "LVL 150 MAX", color: "card-maroon", stats: ["x51 Hack Points [MAX]", "x3.75k Oof [MAX]", "x76 Blaze [MAX]", "x26 Wheat [MAX]", "x1.5 Rune Bulk [MAX]"] },
           { name: "Backdoor", rarity: "Basic", chance: "1/1UDe", lvl: "LVL 125 MAX", color: "card-brown", stats: ["x101 Hack Points [MAX]", "x626 Fire [MAX]", "x1.25k Cash [MAX]", "x1.2 Rune Speed [MAX]"] },
-          { name: "Rootkit", rarity: "Noobinia", chance: "1/1000Sp", lvl: "LVL 20 MAX", color: "card-brown", stats: ["x10k Oof [MAX]", "x2k Cash [MAX]", "x2k Rebirth [MAX]", "x501 Bread [MAX]", "x5 Hack Points [MAX]", "x2 Rune Luck [MAX]", "x2 Rune Bulk [MAX]"] },
-          { name: "Masterkey", rarity: "Noobinia", chance: "1/20Oc", lvl: "LVL 30 MAX", color: "card-green", stats: ["x60k Oof [MAX]", "x6k Fire [MAX]", "x3k Blaze [MAX]", "x1.5k Wheat [MAX]", "x1.5k Coin [MAX]", "x6 Hack Points [MAX]", "x2.5 Rune Bulk [MAX]", "x2.5 Rune Luck [MAX]"] },
-          { name: "Stuxnet", rarity: "Noobinia", chance: "1/52.4No", lvl: "LVL 22 MAX", color: "card-purple", stats: ["x440k Oof [MAX]", "x11k Fire [MAX]", "x56 Coin [MAX]", "x4 Hack Points [MAX]", "x155 Tier Bulk [MAX]", "x111 Tier Luck [MAX]", "x1.25 Prism [MAX]"] },
+          { name: "Rootkit", rarity: "Noobinial", chance: "1/1000Sp", lvl: "LVL 20 MAX", color: "card-brown", stats: ["x10k Oof [MAX]", "x2k Cash [MAX]", "x2k Rebirth [MAX]", "x501 Bread [MAX]", "x5 Hack Points [MAX]", "x2 Rune Luck [MAX]", "x2 Rune Bulk [MAX]"] },
+          { name: "Masterkey", rarity: "Noobinial", chance: "1/20Oc", lvl: "LVL 30 MAX", color: "card-green", stats: ["x60k Oof [MAX]", "x6k Fire [MAX]", "x3k Blaze [MAX]", "x1.5k Wheat [MAX]", "x1.5k Coin [MAX]", "x6 Hack Points [MAX]", "x2.5 Rune Bulk [MAX]", "x2.5 Rune Luck [MAX]"] },
+          { name: "Stuxnet", rarity: "Noobinial", chance: "1/52.4No", lvl: "LVL 22 MAX", color: "card-purple", stats: ["x440k Oof [MAX]", "x11k Fire [MAX]", "x56 Coin [MAX]", "x4 Hack Points [MAX]", "x155 Tier Bulk [MAX]", "x111 Tier Luck [MAX]", "x1.25 Prism [MAX]"] },
           { name: "Glitched", rarity: "Basic", chance: "1/50Vt", lvl: "LVL 25,000 MAX", color: "card-purple", note: "Получается ближе к концу Realm 3", stats: ["x2.5M Hack Points [MAX]", "x12.5k Fire [MAX]", "x7.5k Ash [MAX]", "x5k Planks [MAX]", "x1.25 Rune Luck [MAX]"] },
           { name: "Firewall", rarity: "Basic", chance: "1/20TVt", lvl: "LVL 8,000 MAX", color: "card-brown", note: "Получается ближе к концу Realm 3", stats: ["x120k Hack Points [MAX]", "x3.2k Wood [MAX]", "x80k Bread [MAX]", "x4 Bones [MAX]", "x1.3 Rune Luck [MAX]"] },
           { name: "Connor Hacked it", rarity: "Basic", chance: "1/75SxVt", lvl: "LVL 5,000,000,000 MAX", color: "card-slate", note: "Получается ближе к концу Realm 3", stats: ["x251 Hack Points [MAX]", "x51 Oof [MAX]", "x3 Bones [MAX]", "x16 Sand [MAX]", "x51 Shovel Damage [MAX]", "x6 Souls [MAX]", "x2.25 Rune Luck [MAX]"] },
           { name: "Anti-Cheat", rarity: "Basic", chance: "1/20cVt", lvl: "LVL 200 MAX", color: "card-teal", note: "Получается ближе к концу Realm 3", stats: ["x4k Hack Points [MAX]", "x7 Souls [MAX]", "x401 Cash [MAX]", "x3.5 Meat [MAX]", "x11 Coin [MAX]", "x1.25 Rune Luck [MAX]", "x1.05 Prism [MAX]", "x1.25 Rune Bulk [MAX]"] },
-          { name: "Unstoppable Virus", rarity: "Noobinia", chance: "1/1DVt", lvl: "LVL 40 MAX", color: "card-green", note: "Получается ближе к концу Realm 3", stats: ["x21 Oof [MAX]", "x51 Hack Points [MAX]", "x81 Souls [MAX]", "x11 Tier Luck [MAX]", "x1.3 Prism [MAX]", "x2.25 Rune Bulk [MAX]", "x1.75 P.Rune Bulk [MAX]", "x21 P.Rune Luck [MAX]"] }
+          { name: "Unstoppable Virus", rarity: "Noobinial", chance: "1/1DVt", lvl: "LVL 40 MAX", color: "card-green", note: "Получается ближе к концу Realm 3", stats: ["x21 Oof [MAX]", "x51 Hack Points [MAX]", "x81 Souls [MAX]", "x11 Tier Luck [MAX]", "x1.3 Prism [MAX]", "x2.25 Rune Bulk [MAX]", "x1.75 P.Rune Bulk [MAX]", "x21 P.Rune Luck [MAX]"] }
         ],
         "Pro Hacker": [
           { name: "Network", rarity: "Basic", chance: "1/1.01", lvl: "LVL 1,025", color: "card-teal", stats: ["x2.8 Hack Points [MAX]", "x5 Wheat [MAX]", "x2.6 Bread [MAX]", "x11.3 Coin"] },
@@ -1145,10 +1140,10 @@
           { name: "Caesar", rarity: "Basic", chance: "1/1.5SpQg", lvl: "LVL 5,000 MAX", color: "card-purple", stats: ["x5 Hack Points [MAX]", "x151 Coin [MAX]", "x5 Wheat [MAX]", "x1.1 Rune Luck [MAX]"] },
           { name: "Affine", rarity: "Basic", chance: "1/10SpQg", lvl: "LVL 5,000 MAX", color: "card-brown", stats: ["x8 Bread [MAX]", "x176 Coin [MAX]", "x8 Wheat [MAX]", "x1.14 Rune Luck [MAX]"] },
           { name: "Hill", rarity: "Basic", chance: "1/75SpQg", lvl: "LVL 5,000 MAX", color: "card-purple", stats: ["x11 Hack Points [MAX]", "x201 Coin [MAX]", "x11 Bread [MAX]", "x1.2 Rune Luck [MAX]", "x101 Tier Luck [MAX]"] },
-          { name: "Brute Force", rarity: "Noobinia", chance: "1/5QnTg", lvl: "LVL 496", color: "card-olive", stats: ["x1.4 Rune Bulk [MAX]", "x1.25 Rune Luck [MAX]", "x1.5 Tier Bulk [MAX]", "x125 Tier Luck", "x249 Coin", "x100 Yang", "x100 Yin", "x1.05 Prism [MAX]"] },
-          { name: "DDOS Attack", rarity: "Noobinia", chance: "1/20QnTg", lvl: "LVL 374", color: "card-brown", stats: ["x1.5 Rune Bulk [MAX]", "x1.35 Rune Luck [MAX]", "x2 Tier Bulk [MAX]", "x188 Tier Luck", "x749 Coin", "x188 Yang", "x188 Yin", "x1.1 Prism [MAX]"] },
-          { name: "SQL Injection", rarity: "Noobinia", chance: "1/100QnTg", lvl: "LVL 253", color: "card-maroon", stats: ["x1.75 Rune Bulk [MAX]", "x1.5 Rune Luck [MAX]", "x3 Tier Bulk [MAX]", "x254 Tier Luck", "x2.52k Coin", "x254 Yang", "x254 Yin", "x1.14 Prism [MAX]"] },
-          { name: "Unstoppable Hacker", rarity: "Noobinia", chance: "1/500QnTg", lvl: "LVL 155", color: "card-green", stats: ["x1.75 Rune Bulk [MAX]", "x1.25 Rune Luck [MAX]", "x3.5 Tier Bulk [MAX]", "x234 Tier Luck", "x3.1k Coin", "x234 Yang", "x234 Yin", "x1.14 Prism [MAX]"] }
+          { name: "Brute Force", rarity: "Noobinial", chance: "1/5QnTg", lvl: "LVL 496", color: "card-olive", stats: ["x1.4 Rune Bulk [MAX]", "x1.25 Rune Luck [MAX]", "x1.5 Tier Bulk [MAX]", "x125 Tier Luck", "x249 Coin", "x100 Yang", "x100 Yin", "x1.05 Prism [MAX]"] },
+          { name: "DDOS Attack", rarity: "Noobinial", chance: "1/20QnTg", lvl: "LVL 374", color: "card-brown", stats: ["x1.5 Rune Bulk [MAX]", "x1.35 Rune Luck [MAX]", "x2 Tier Bulk [MAX]", "x188 Tier Luck", "x749 Coin", "x188 Yang", "x188 Yin", "x1.1 Prism [MAX]"] },
+          { name: "SQL Injection", rarity: "Noobinial", chance: "1/100QnTg", lvl: "LVL 253", color: "card-maroon", stats: ["x1.75 Rune Bulk [MAX]", "x1.5 Rune Luck [MAX]", "x3 Tier Bulk [MAX]", "x254 Tier Luck", "x2.52k Coin", "x254 Yang", "x254 Yin", "x1.14 Prism [MAX]"] },
+          { name: "Unstoppable Hacker", rarity: "Noobinial", chance: "1/500QnTg", lvl: "LVL 155", color: "card-green", stats: ["x1.75 Rune Bulk [MAX]", "x1.25 Rune Luck [MAX]", "x3.5 Tier Bulk [MAX]", "x234 Tier Luck", "x3.1k Coin", "x234 Yang", "x234 Yin", "x1.14 Prism [MAX]"] }
         ],
         "Awakened": [
           { name: "Potential", rarity: "Basic", chance: "1/1.01", lvl: "LVL 111 MAX", color: "card-olive", note: "Found in Realm 1 Upgrade Tree Area", stats: ["x51 Oof [MAX]", "x28.8 Hack Points [MAX]", "x28.8 Water [MAX]", "x28.8 Gem [MAX]", "x28.8 Planks [MAX]", "x6.55 Tier Luck [MAX]", "x2.11 Coin [MAX]", "x1.5 Sea Points [MAX]"] },
@@ -1162,8 +1157,8 @@
           { name: "Unrivaled", rarity: "Basic", chance: "1/1Qnqg", lvl: "LVL 12,000 MAX", color: "card-purple", stats: ["x12.5k Oof [MAX]", "x1.08k Coin [MAX]", "x3k Fire [MAX]", "x3k Cash [MAX]", "x21 Sea Points [MAX]", "x3k Yang [MAX]", "x2.4k Yin [MAX]"] },
           { name: "Unconquerable", rarity: "Basic", chance: "1/500Spqg", lvl: "LVL 35,000 MAX", color: "card-teal", stats: ["x2.5k Oof [MAX]", "x1.05 Rune Bulk [MAX]", "x35k Sea Points [MAX]", "x2k Tier Luck [MAX]", "x6 Sword Damage [MAX]", "x8.75k Yang [MAX]", "x7k Yin [MAX]", "x3.5k Coin [MAX]"] },
           { name: "Unforgettable", rarity: "Basic", chance: "1/500Qg", lvl: "LVL 100,000 MAX", color: "card-green", stats: ["x1.5k Oof [MAX]", "x1M Fire [MAX]", "x1M Blaze [MAX]", "x1M Cash [MAX]", "x10k Tier Luck [MAX]", "x3 Tier Bulk [MAX]", "x1.25 Rune Bulk [MAX]", "x1.25 Rune Luck [MAX]"] },
-          { name: "Otherworldly", rarity: "Noobinia", chance: "1/1UTg", lvl: "LVL 15,000 MAX", color: "card-green", stats: ["x1k Oof [MAX]", "x10k Tier Luck [MAX]", "x3.5 Tier Bulk [MAX]", "x375k Yin [MAX]", "x1.35 Rune Bulk [MAX]", "x1.35 Rune Luck [MAX]", "x375k Coin [MAX]", "x1.25 P.Rune Bulk [MAX]"] },
-          { name: "Cosmic Origin", rarity: "Noobinia", chance: "1/10QdTg", lvl: "LVL 10,000 MAX", color: "card-purple", stats: ["x101 Oof [MAX]", "x101 Tier Luck [MAX]", "x1.5 Tier Bulk [MAX]", "x11 Authority [MAX]", "x1.5 Rune Bulk [MAX]", "x1.5 Rune Luck [MAX]", "x100k Coin [MAX]", "x25 Thunder [MAX]"] }
+          { name: "Otherworldly", rarity: "Noobinial", chance: "1/1UTg", lvl: "LVL 15,000 MAX", color: "card-green", stats: ["x1k Oof [MAX]", "x10k Tier Luck [MAX]", "x3.5 Tier Bulk [MAX]", "x375k Yin [MAX]", "x1.35 Rune Bulk [MAX]", "x1.35 Rune Luck [MAX]", "x375k Coin [MAX]", "x1.25 P.Rune Bulk [MAX]"] },
+          { name: "Cosmic Origin", rarity: "Noobinial", chance: "1/10QdTg", lvl: "LVL 10,000 MAX", color: "card-purple", stats: ["x101 Oof [MAX]", "x101 Tier Luck [MAX]", "x1.5 Tier Bulk [MAX]", "x11 Authority [MAX]", "x1.5 Rune Bulk [MAX]", "x1.5 Rune Luck [MAX]", "x100k Coin [MAX]", "x25 Thunder [MAX]"] }
         ]
       },
       "Realm 2": {
@@ -1177,9 +1172,9 @@
           { name: "Tundra", rarity: "Basic", chance: "1/2QdDe", lvl: "LVL 95 MAX", color: "card-brown", stats: ["x1.19k Oof [MAX]", "x72.3 Wood [MAX]", "x5 Water [MAX]", "x951 Fire [MAX]", "x24.8 Ash [MAX]", "x1.5 Rune Speed [MAX]"] },
           { name: "Arctic", rarity: "Basic", chance: "1/400OcDe", lvl: "LVL 75 MAX", color: "card-teal", stats: ["x226 Oof [MAX]", "x31 Water [MAX]", "x51 Planks [MAX]", "x7.5k Fire [MAX]", "x3 Rune Luck [MAX]"] },
           { name: "Permafrost", rarity: "Basic", chance: "1/190Vt", lvl: "LVL 50 MAX", color: "card-slate", stats: ["x751 Oof [MAX]", "x38.5 Ice [MAX]", "x101 Wood [MAX]", "x500k Fire [MAX]", "x51 Ash [MAX]", "x5 Rune Luck [MAX]"] },
-          { name: "Whiteout", rarity: "Noobinia", chance: "1/500SxDe", lvl: "LVL 10 MAX", color: "card-purple", stats: ["x501 Oof [MAX]", "x8.5 Ice [MAX]", "x61 Wood [MAX]", "x7.5 Gem [MAX]", "x9.5 Ash [MAX]", "x3.5 Rune Bulk [MAX]"] },
-          { name: "Icebound", rarity: "Noobinia", chance: "1/500SpDe", lvl: "LVL 15 MAX", color: "card-slate", stats: ["x1.12k Oof [MAX]", "x16 Ice [MAX]", "x151 Tier Luck [MAX]", "x12.3 Gem [MAX]", "x8.5 Ore Damage [MAX]", "x2.88 Rune Speed [MAX]"] },
-          { name: "Everfrost", rarity: "Noobinia", chance: "1/1500OcDe", lvl: "LVL 10 MAX", color: "card-green", stats: ["x1k Oof [MAX]", "x31 Ice [MAX]", "x1.5 Prism [MAX]", "x11 Gem [MAX]", "x7.75 Ore Damage [MAX]", "x4.25 Rune Bulk [MAX]"] }
+          { name: "Whiteout", rarity: "Noobinial", chance: "1/500SxDe", lvl: "LVL 10 MAX", color: "card-purple", stats: ["x501 Oof [MAX]", "x8.5 Ice [MAX]", "x61 Wood [MAX]", "x7.5 Gem [MAX]", "x9.5 Ash [MAX]", "x3.5 Rune Bulk [MAX]"] },
+          { name: "Icebound", rarity: "Noobinial", chance: "1/500SpDe", lvl: "LVL 15 MAX", color: "card-slate", stats: ["x1.12k Oof [MAX]", "x16 Ice [MAX]", "x151 Tier Luck [MAX]", "x12.3 Gem [MAX]", "x8.5 Ore Damage [MAX]", "x2.88 Rune Speed [MAX]"] },
+          { name: "Everfrost", rarity: "Noobinial", chance: "1/150OcDe", lvl: "LVL 10 MAX", color: "card-green", stats: ["x1k Oof [MAX]", "x31 Ice [MAX]", "x1.5 Prism [MAX]", "x11 Gem [MAX]", "x7.75 Ore Damage [MAX]", "x4.25 Rune Bulk [MAX]"] }
         ],
         "Deepcore": [
           { name: "Dust", rarity: "Basic", chance: "1/1.01", lvl: "LVL 500 MAX", color: "card-slate", stats: ["x1k Oof [MAX]", "x3 Ores Stats [MAX]"] },
@@ -1191,9 +1186,9 @@
           { name: "Crystalborn", rarity: "Basic", chance: "1/10No", lvl: "LVL 95 MAX", color: "card-purple", stats: ["x1.14 Ore Damage [MAX]", "x2 Ores Stats [MAX]", "x24.8 Ice [MAX]", "x2.25 Rune Luck [MAX]"] },
           { name: "Earthshaker", rarity: "Basic", chance: "1/10De", lvl: "LVL 75 MAX", color: "card-purple", stats: ["x57.3 Gem [MAX]", "x2.5 Ore Damage [MAX]", "x6 Rune Bulk [MAX]", "x2 Rune Speed [MAX]"] },
           { name: "Golemheart", rarity: "Basic", chance: "1/100UDe", lvl: "LVL 50 MAX", color: "card-purple", stats: ["x126 Gem [MAX]", "x16 Ore Damage [MAX]", "x500k Oof [MAX]", "x6 Rune Luck [MAX]"] },
-          { name: "Stone Titan", rarity: "Noobinia", chance: "1/1.5No", lvl: "LVL 15 MAX", color: "card-olive", stats: ["x46 Gem [MAX]", "x8.5 Ores Stats [MAX]", "x751 Oof [MAX]", "x2.25 Ore Damage [MAX]", "x46 Tier Bulk [MAX]"] },
-          { name: "Cave Guardian", rarity: "Noobinia", chance: "1/3De", lvl: "LVL 25 MAX", color: "card-brown", stats: ["x26 Gem [MAX]", "x16 Ores Stats [MAX]", "x2.5k Oof [MAX]", "x1.5 Rune Speed [MAX]", "x51 Tier Luck [MAX]"] },
-          { name: "Deep Spirit", rarity: "Noobinia", chance: "1/200De", lvl: "LVL 30 MAX", color: "card-maroon", stats: ["x61 Gem [MAX]", "x1.2 Prism [MAX]", "x2 Ore Damage [MAX]", "x46 Tier Bulk [MAX]", "x76 Tier Luck [MAX]"] }
+          { name: "Stone Titan", rarity: "Noobinial", chance: "1/1.5No", lvl: "LVL 15 MAX", color: "card-olive", stats: ["x46 Gem [MAX]", "x8.5 Ores Stats [MAX]", "x751 Oof [MAX]", "x2.25 Ore Damage [MAX]", "x46 Tier Bulk [MAX]"] },
+          { name: "Cave Guardian", rarity: "Noobinial", chance: "1/3De", lvl: "LVL 25 MAX", color: "card-brown", stats: ["x26 Gem [MAX]", "x16 Ores Stats [MAX]", "x2.5k Oof [MAX]", "x1.5 Rune Speed [MAX]", "x51 Tier Luck [MAX]"] },
+          { name: "Deep Spirit", rarity: "Noobinial", chance: "1/200De", lvl: "LVL 30 MAX", color: "card-maroon", stats: ["x61 Gem [MAX]", "x1.2 Prism [MAX]", "x2 Ore Damage [MAX]", "x46 Tier Bulk [MAX]", "x76 Tier Luck [MAX]"] }
         ],
         "Shard": [
           { name: "Air Shard", rarity: "Basic", chance: "1/1.01", lvl: "LVL 75 MAX", color: "card-slate", note: "Found in Realm 2 Mine", stats: ["x4 Oof [MAX]", "x15 Gem [MAX]", "x151 Stars [MAX]"] },
@@ -1205,9 +1200,9 @@
           { name: "Metal Shard", rarity: "Basic", chance: "1/150TTg", lvl: "LVL 175 MAX", color: "card-slate", stats: ["x5 Ores Stats [MAX]", "x18.5 Coin [MAX]", "x18.5 Oof [MAX]", "x132 Stars [MAX]", "x1.5 Rune Luck [MAX]"] },
           { name: "Light Shard", rarity: "Basic", chance: "1/32.5QdTg", lvl: "LVL 160 MAX", color: "card-olive", stats: ["x2.5 Ore Damage [MAX]", "x25 Oof [MAX]", "x121 Stars [MAX]", "x9 Coin [MAX]", "x9 Blackholes [MAX]", "x3 Ores Stats [MAX]", "x10 Hack Points [MAX]"] },
           { name: "Shadow Shard", rarity: "Basic", chance: "1/4QnTg", lvl: "LVL 150 MAX", color: "card-purple", stats: ["x4 Ores Stats [MAX]", "x31 Oof [MAX]", "x226 Stars [MAX]", "x2 Gem [MAX]", "x31 Coin [MAX]", "x16 Rune Luck [MAX]", "x16 Hack Points [MAX]"] },
-          { name: "Galactic Shard", rarity: "Noobinia", chance: "1/2.5QdVt", lvl: "LVL 100 MAX", color: "card-purple", stats: ["x101 Gem [MAX]", "x1.05 Prism [MAX]", "x1.5 Ore Damage [MAX]", "x51 Oof [MAX]", "x2.5k Stars [MAX]", "x201 Alien Cash [MAX]", "x501 Planets [MAX]", "x2 Ores Stats [MAX]"] },
-          { name: "Elemental Shard", rarity: "Noobinia", chance: "1/40QdVt", lvl: "LVL 75 MAX", color: "card-maroon", stats: ["x189 Gem [MAX]", "x4.75 Tier Luck [MAX]", "x16 Knowledge [MAX]", "x6 Ore Damage [MAX]", "x150k Stars [MAX]", "x151 Alien Cash [MAX]", "x751 Planets [MAX]", "x2 Rune Bulk [MAX]"] },
-          { name: "Dragon Shard", rarity: "Noobinia", chance: "1/600QdVt", lvl: "LVL 50 MAX", color: "card-brown", stats: ["x251 Gem [MAX]", "x11 Tier Luck [MAX]", "x26 Knowledge [MAX]", "x251 Oof [MAX]", "x26 Chips [MAX]", "x126 Alien Cash [MAX]", "x1.5 Rune Speed [MAX]", "x1.75 Rune Bulk [MAX]"] }
+          { name: "Galactic Shard", rarity: "Noobinial", chance: "1/2.5QdVt", lvl: "LVL 100 MAX", color: "card-purple", stats: ["x101 Gem [MAX]", "x1.05 Prism [MAX]", "x1.5 Ore Damage [MAX]", "x51 Oof [MAX]", "x2.5k Stars [MAX]", "x201 Alien Cash [MAX]", "x501 Planets [MAX]", "x2 Ores Stats [MAX]"] },
+          { name: "Elemental Shard", rarity: "Noobinial", chance: "1/40QdVt", lvl: "LVL 75 MAX", color: "card-maroon", stats: ["x189 Gem [MAX]", "x4.75 Tier Luck [MAX]", "x16 Knowledge [MAX]", "x6 Ore Damage [MAX]", "x150k Stars [MAX]", "x151 Alien Cash [MAX]", "x751 Planets [MAX]", "x2 Rune Bulk [MAX]"] },
+          { name: "Dragon Shard", rarity: "Noobinial", chance: "1/600QdVt", lvl: "LVL 50 MAX", color: "card-brown", stats: ["x251 Gem [MAX]", "x11 Tier Luck [MAX]", "x26 Knowledge [MAX]", "x251 Oof [MAX]", "x26 Chips [MAX]", "x126 Alien Cash [MAX]", "x1.5 Rune Speed [MAX]", "x1.75 Rune Bulk [MAX]"] }
         ]
       },
       "Realm 3": {
@@ -1220,9 +1215,9 @@
           { name: "Mirage", rarity: "Basic", chance: "1/250Qn", lvl: "LVL 200 MAX", color: "card-olive", stats: ["x81 Water [MAX]", "x3k Oof [MAX]", "x29 Meat [MAX]", "x31 Tier Luck [MAX]", "x3 Sword Damage [MAX]"] },
           { name: "Sunspire", rarity: "Basic", chance: "1/4.29Sp", lvl: "LVL 200 MAX", color: "card-maroon", stats: ["x31 Ice [MAX]", "x3.5k Oof [MAX]", "x6 Souls [MAX]", "x2 Rune Luck [MAX]"] },
           { name: "Eternal Sand", rarity: "Basic", chance: "1/5.08Oc", lvl: "LVL 200 MAX", color: "card-olive", stats: ["x31 Souls [MAX]", "x31 Oof [MAX]", "x31 Meat [MAX]", "x31 Bones [MAX]", "x31 Ash [MAX]", "x1.45 Rune Speed [MAX]"] },
-          { name: "Sphinx", rarity: "Noobinia", chance: "1/30DDe", lvl: "LVL 7,500 MAX", color: "card-olive", stats: ["x15k Souls [MAX]", "x75k Oof [MAX]", "x10.79k Meat [MAX]", "x7.5M Bones [MAX]", "x6 Tier Luck [MAX]", "x2 Rune Speed [MAX]"] },
-          { name: "Anubis", rarity: "Noobinia", chance: "1/75NoDe", lvl: "LVL 50 MAX", color: "card-purple", stats: ["x251 Souls [MAX]", "x5k Oof [MAX]", "x26 Tier Luck [MAX]", "x26 Bones [MAX]", "x51 Sand [MAX]", "x4.75 Rune Speed [MAX]"] },
-          { name: "Ancient Fragment", rarity: "Noobinia", chance: "1/35Vt", lvl: "LVL 65 MAX", color: "card-olive", stats: ["x131 Souls [MAX]", "x4 Sand [MAX]", "x2.5 Rune Bulk [MAX]", "x376 Oof [MAX]", "x17.3 Tier Luck [MAX]", "x4.25 Bones [MAX]"] }
+          { name: "Sphinx", rarity: "Noobinial", chance: "1/30DDe", lvl: "LVL 7,500 MAX", color: "card-olive", stats: ["x15k Souls [MAX]", "x75k Oof [MAX]", "x10.79k Meat [MAX]", "x7.5M Bones [MAX]", "x6 Tier Luck [MAX]", "x2 Rune Speed [MAX]"] },
+          { name: "Anubis", rarity: "Noobinial", chance: "1/75NoDe", lvl: "LVL 50 MAX", color: "card-purple", stats: ["x251 Souls [MAX]", "x5k Oof [MAX]", "x26 Tier Luck [MAX]", "x26 Bones [MAX]", "x51 Sand [MAX]", "x4.75 Rune Speed [MAX]"] },
+          { name: "Ancient Fragment", rarity: "Noobinial", chance: "1/35Vt", lvl: "LVL 65 MAX", color: "card-olive", stats: ["x131 Souls [MAX]", "x4 Sand [MAX]", "x2.5 Rune Bulk [MAX]", "x376 Oof [MAX]", "x17.3 Tier Luck [MAX]", "x4.25 Bones [MAX]"] }
         ],
         "Sunfire": [
           { name: "Ashen", rarity: "Basic", chance: "1/1.01", lvl: "LVL 6,500 MAX", color: "card-slate", stats: ["x3 Souls [MAX]", "x1.3k Oof [MAX]"] },
@@ -1234,9 +1229,9 @@
           { name: "Desert Jewel", rarity: "Basic", chance: "1/7.52UDe", lvl: "LVL 4,000 MAX", color: "card-olive", stats: ["x6 Souls [MAX]", "x8k Oof [MAX]", "x1.5 Rune Bulk [MAX]", "x6 Tier Luck [MAX]"] },
           { name: "Solar Titan", rarity: "Basic", chance: "1/2.67QdDe", lvl: "LVL 3,750 MAX", color: "card-olive", stats: ["x41 Souls [MAX]", "x15k Oof [MAX]", "x6 Tier Bulk [MAX]", "x16 Tier Luck [MAX]", "x3 Rune Luck [MAX]"] },
           { name: "Immortal Sun", rarity: "Basic", chance: "1/3.94SpDe", lvl: "LVL 3,500 MAX", color: "card-olive", stats: ["x31 Souls [MAX]", "x350k Oof [MAX]", "x36 Bones [MAX]", "x1.5 Rune Bulk [MAX]", "x3.5 Rune Luck [MAX]"] },
-          { name: "Pharaoh", rarity: "Noobinia", chance: "1/200NoDe", lvl: "LVL 75 MAX", color: "card-olive", stats: ["x5 Sand [MAX]", "x16 Bones [MAX]", "x75k Oof [MAX]", "x4 Rune Bulk [MAX]", "x1.5 Rune Speed [MAX]", "x1.5 Prism [MAX]", "x2 Shovel Damage [MAX]"] },
-          { name: "Horus", rarity: "Noobinia", chance: "1/1.5Vt", lvl: "LVL 80 MAX", color: "card-purple", stats: ["x15 Sand [MAX]", "x161 Souls [MAX]", "x4M Oof [MAX]", "x4 Rune Bulk [MAX]", "x2 Rune Speed [MAX]", "x2 Rune Luck [MAX]", "x41 Tier Luck [MAX]"] },
-          { name: "Secrets Of Egypt", rarity: "Noobinia", chance: "1/300Vt", lvl: "LVL 60 MAX", color: "card-olive", stats: ["x1.5k Souls [MAX]", "x10 Sand [MAX]", "x2 Rune Bulk [MAX]", "x1.6 Rune Speed [MAX]", "x601 Oof [MAX]", "x13 Tier Luck [MAX]", "x7 Tier Bulk [MAX]"] }
+          { name: "Pharaoh", rarity: "Noobinial", chance: "1/200NoDe", lvl: "LVL 75 MAX", color: "card-olive", stats: ["x5 Sand [MAX]", "x16 Bones [MAX]", "x75k Oof [MAX]", "x4 Rune Bulk [MAX]", "x1.5 Rune Speed [MAX]", "x1.5 Prism [MAX]", "x2 Shovel Damage [MAX]"] },
+          { name: "Horus", rarity: "Noobinial", chance: "1/1.5Vt", lvl: "LVL 80 MAX", color: "card-purple", stats: ["x15 Sand [MAX]", "x161 Souls [MAX]", "x4M Oof [MAX]", "x4 Rune Bulk [MAX]", "x2 Rune Speed [MAX]", "x2 Rune Luck [MAX]", "x41 Tier Luck [MAX]"] },
+          { name: "Secrets Of Egypt", rarity: "Noobinial", chance: "1/300Vt", lvl: "LVL 60 MAX", color: "card-olive", stats: ["x1.5k Souls [MAX]", "x10 Sand [MAX]", "x2 Rune Bulk [MAX]", "x1.6 Rune Speed [MAX]", "x601 Oof [MAX]", "x13 Tier Luck [MAX]", "x7 Tier Bulk [MAX]"] }
         ],
         "Sunstorm Prism": [
           { name: "Cinderfall", rarity: "Basic", chance: "1/1.01", lvl: "LVL 35,000 MAX", color: "card-brown", stats: ["x351 Oof [MAX]", "x1.75k Fire [MAX]"] },
@@ -1246,19 +1241,19 @@
           { name: "Pyrestone", rarity: "Basic", chance: "1/22.5T", lvl: "LVL 10,000 MAX", color: "card-brown", stats: ["x10 P.Rune Luck [MAX]", "x2.5k Ice [MAX]", "x50k Wood [MAX]", "x201 Oof [MAX]"] },
           { name: "Helios", rarity: "Basic", chance: "1/500T", lvl: "LVL 5,000 MAX", color: "card-olive", stats: ["x21 P.Rune Luck [MAX]", "+1.5k P.Rune Bulk [MAX]", "x26 Meat [MAX]", "x1k Planks [MAX]", "x1.5k Ash [MAX]", "x3 Shovel Damage [MAX]"] },
           { name: "Starforge", rarity: "Basic", chance: "1/20Qd", lvl: "LVL 2,000 MAX", color: "card-purple", stats: ["x76 P.Rune Luck [MAX]", "+2k P.Rune Bulk [MAX]", "x4k Planks [MAX]", "x6 Bones [MAX]", "x5 Hack Points [MAX]", "x100k Bread [MAX]", "x201 Gem [MAX]"] },
-          { name: "Celestia", rarity: "Basic", chance: "1/1.5Qn", lvl: "LVL 750 MAX", color: "card-teal", stats: ["x5 P.Rune Bulk [MAX]", "x376 Coin [MAX]", "x1.5 Sand [MAX]", "x30.5 Tier Luck [MAX]", "x51 Souls [MAX]", "x1.5 F.Rune Bulk [MAX]", "x38.5 Oof [MAX]"] },
-          { name: "Eternis", rarity: "Noobinia", chance: "1/75T", lvl: "LVL 45 MAX", color: "card-brown", stats: ["x5 P.Rune Speed [MAX]", "+3k P.Rune Bulk [MAX]", "x46 Oof [MAX]", "x1.1 Prism [MAX]", "x2.5 Rune Bulk [MAX]", "x4 Sand [MAX]", "x91 Souls [MAX]", "x3.5 F.Rune Bulk [MAX]"] },
-          { name: "Omnira", rarity: "Noobinia", chance: "1/1.25Qd", lvl: "LVL 35 MAX", color: "card-olive", stats: ["x4 P.Rune Bulk [MAX]", "x10.5 P.Rune Luck [MAX]", "x1.25 Prism [MAX]", "x71 Oof [MAX]", "x4.5 Sand [MAX]", "x176 Souls [MAX]", "x1.25 Rune Bulk [MAX]", "x71 Tier Luck [MAX]"] }
+          { name: "Celestia", rarity: "Basic", chance: "1/1.5Qn", lvl: "LVL 750 MAX", color: "card-teal", stats: ["x5 P.Rune Bulk [MAX]", "x376 Coin [MAX]", "x1.5 Sand [MAX]", "x38.5 Tier Luck [MAX]", "x51 Souls [MAX]", "x1.5 F.Rune Bulk [MAX]", "x38.5 Oof [MAX]"] },
+          { name: "Eternis", rarity: "Noobinial", chance: "1/75T", lvl: "LVL 45 MAX", color: "card-brown", stats: ["x5 P.Rune Speed [MAX]", "+3k P.Rune Bulk [MAX]", "x46 Oof [MAX]", "x1.1 Prism [MAX]", "x2.5 Rune Bulk [MAX]", "x4 Sand [MAX]", "x91 Souls [MAX]", "x3.5 F.Rune Bulk [MAX]"] },
+          { name: "Omnira", rarity: "Noobinial", chance: "1/1.25Qd", lvl: "LVL 35 MAX", color: "card-olive", stats: ["x4 P.Rune Bulk [MAX]", "x18.5 P.Rune Luck [MAX]", "x1.25 Prism [MAX]", "x71 Oof [MAX]", "x4.5 Sand [MAX]", "x176 Souls [MAX]", "x1.25 Rune Bulk [MAX]", "x71 Tier Luck [MAX]"] }
         ],
-        "Mini Noobinia": [
-          { name: "Mini Noob", rarity: "Noobinia", chance: "1/1.01", lvl: "LVL 30,000 MAX", color: "card-green", note: "Found in Realm 3 Sand Area", stats: ["x3 Souls [MAX]", "x16 Sand [MAX]", "x1.1 Rune Bulk [MAX]", "x6 Meat [MAX]", "x91 Oof [MAX]", "x301 Coin [MAX]"] },
-          { name: "Noob", rarity: "Noobinia", chance: "1/2M", lvl: "LVL 25,000 MAX", color: "card-slate", stats: ["x2 Tier Luck [MAX]", "x501 Sand [MAX]", "x1.25 Rune Bulk [MAX]", "x2 Stars [MAX]", "x1.5 Space Points [MAX]", "x2.75 Planets [MAX]", "x3 Moon [MAX]", "x16 Oof [MAX]"] },
-          { name: "Big Noob", rarity: "Noobinia", chance: "1/25Sp", lvl: "LVL 22,500 MAX", color: "card-olive", stats: ["x201 Oof [MAX]", "x2.25 Yang [MAX]", "x1.5 Yin [MAX]", "x2.5 Chips [MAX]", "x3 Alien Cash [MAX]", "x2.5 Knowledge [MAX]", "x501 Shovel Damage [MAX]", "x11.3k Sand [MAX]"] },
-          { name: "Huge Noob", rarity: "Noobinia", chance: "1/350QnDe", lvl: "LVL 20,000 MAX", color: "card-green", stats: ["x301 Oof [MAX]", "x3.5 Yang [MAX]", "x1.5 Yin [MAX]", "x201 Coin [MAX]", "x76 Shovel Damage [MAX]", "x51 Bubbles [MAX]", "x4M Sand [MAX]", "x25k Coral [MAX]"] },
-          { name: "Giant Noob", rarity: "Noobinia", chance: "1/75QdVt", lvl: "LVL 17,500 MAX", color: "card-teal", stats: ["x251 Oof [MAX]", "x176 Coin [MAX]", "x5k Shovel Damage [MAX]", "x1.75k Sea Points [MAX]", "x17.5M Sand [MAX]", "x36 Tier Luck [MAX]", "x17.5M Coral [MAX]"] },
-          { name: "Colossal Noob", rarity: "Noobinia", chance: "1/400NoVt", lvl: "LVL 12,500 MAX", color: "card-brown", stats: ["x176 Oof [MAX]", "x251 Coin [MAX]", "x10k Shovel Damage [MAX]", "x26 Coral [MAX]", "x6.25k Sand [MAX]", "x201 Tier Luck [MAX]", "x2 Rune Bulk [MAX]", "x7.5 Rune Luck [MAX]"] },
-          { name: "Biggest Noob of all time", rarity: "Noobinia", chance: "1/2.5Tg", lvl: "LVL 5,000 MAX", color: "card-olive", stats: ["x76 Oof [MAX]", "x501 Coin [MAX]", "x51 Coral [MAX]", "x500k Trash Cash [MAX]", "x5k Sand [MAX]", "x251 Tier Luck [MAX]", "x2.5 Rune Bulk [MAX]", "x8.5 Rune Luck [MAX]"] },
-          { name: "The Ultimate Noob", rarity: "Noobinia", chance: "1/1QdTg", lvl: "LVL 10,000 MAX", color: "card-olive", stats: ["x51 Oof [MAX]", "x1k Coin [MAX]", "x10Qn Sand [MAX]", "x2 Tier Bulk [MAX]", "x101 Tier Luck [MAX]", "x1.5 Rune Bulk [MAX]", "x1.25 Rune Luck [MAX]", "x1.05 Prism [MAX]"] }
+        "Mini Noobinial": [
+          { name: "Mini Noob", rarity: "Noobinial", chance: "1/1.01", lvl: "LVL 30,000 MAX", color: "card-green", note: "Found in Realm 3 Sand Area", stats: ["x3 Souls [MAX]", "x16 Sand [MAX]", "x1.1 Rune Bulk [MAX]", "x6 Meat [MAX]", "x91 Oof [MAX]", "x301 Coin [MAX]"] },
+          { name: "Noob", rarity: "Noobinial", chance: "1/2M", lvl: "LVL 25,000 MAX", color: "card-slate", stats: ["x2 Tier Luck [MAX]", "x501 Sand [MAX]", "x1.25 Rune Bulk [MAX]", "x2 Stars [MAX]", "x1.5 Space Points [MAX]", "x2.75 Planets [MAX]", "x3 Moon [MAX]", "x16 Oof [MAX]"] },
+          { name: "Big Noob", rarity: "Noobinial", chance: "1/25Sp", lvl: "LVL 22,500 MAX", color: "card-olive", stats: ["x201 Oof [MAX]", "x2.25 Yang [MAX]", "x1.5 Yin [MAX]", "x2.5 Chips [MAX]", "x3 Alien Cash [MAX]", "x2.5 Knowledge [MAX]", "x501 Shovel Damage [MAX]", "x11.3k Sand [MAX]"] },
+          { name: "Huge Noob", rarity: "Noobinial", chance: "1/350QnDe", lvl: "LVL 20,000 MAX", color: "card-green", stats: ["x301 Oof [MAX]", "x3.5 Yang [MAX]", "x1.5 Yin [MAX]", "x201 Coin [MAX]", "x76 Shovel Damage [MAX]", "x51 Bubbles [MAX]", "x4M Sand [MAX]", "x25k Coral [MAX]"] },
+          { name: "Giant Noob", rarity: "Noobinial", chance: "1/75QdVt", lvl: "LVL 17,500 MAX", color: "card-teal", stats: ["x251 Oof [MAX]", "x176 Coin [MAX]", "x5k Shovel Damage [MAX]", "x1.75k Sea Points [MAX]", "x17.5M Sand [MAX]", "x36 Tier Luck [MAX]", "x17.5M Coral [MAX]"] },
+          { name: "Colossal Noob", rarity: "Noobinial", chance: "1/400NoVt", lvl: "LVL 12,500 MAX", color: "card-brown", stats: ["x176 Oof [MAX]", "x251 Coin [MAX]", "x10k Shovel Damage [MAX]", "x26 Coral [MAX]", "x6.25k Sand [MAX]", "x201 Tier Luck [MAX]", "x2 Rune Bulk [MAX]", "x7.5 Rune Luck [MAX]"] },
+          { name: "Biggest Noob of all time", rarity: "Noobinial", chance: "1/2.5Tg", lvl: "LVL 5,000 MAX", color: "card-olive", stats: ["x76 Oof [MAX]", "x501 Coin [MAX]", "x51 Coral [MAX]", "x500k Trash Cash [MAX]", "x5k Sand [MAX]", "x251 Tier Luck [MAX]", "x2.5 Rune Bulk [MAX]", "x8.5 Rune Luck [MAX]"] },
+          { name: "The Ultimate Noob", rarity: "Noobinial", chance: "1/1QdTg", lvl: "LVL 10,000 MAX", color: "card-olive", stats: ["x51 Oof [MAX]", "x1k Coin [MAX]", "x10Qn Sand [MAX]", "x2 Tier Bulk [MAX]", "x101 Tier Luck [MAX]", "x1.5 Rune Bulk [MAX]", "x1.25 Rune Luck [MAX]", "x1.05 Prism [MAX]"] }
         ]
       },
       "Realm 4": {
@@ -1272,9 +1267,9 @@
           { name: "Dimensional", rarity: "Basic", chance: "1/1QnVt", lvl: "LVL 325 MAX", color: "card-brown", stats: ["x7 Moon [MAX]", "x4 Blackholes [MAX]", "x4 Planets [MAX]", "x49.7 Oof [MAX]", "x5.5 Tier Luck [MAX]"] },
           { name: "Meteor", rarity: "Basic", chance: "1/75UTg", lvl: "LVL 300 MAX", color: "card-maroon", stats: ["x91 Stars [MAX]", "x46 Oof [MAX]", "x2.5 Tier Bulk [MAX]", "x8 Alien Cash [MAX]", "x4 Blackholes [MAX]", "x3 Rune Luck [MAX]"] },
           { name: "Nebula", rarity: "Basic", chance: "1/2DTg", lvl: "LVL 275 MAX", color: "card-slate", stats: ["x28.5 Stars [MAX]", "x7 Tier Luck [MAX]", "x1.5 Rune Bulk [MAX]", "x1.75 Rune Luck [MAX]", "x46 Alien Cash [MAX]", "x28.5 Oof [MAX]"] },
-          { name: "Supernova", rarity: "Noobinia", chance: "1/125DVt", lvl: "LVL 525 MAX", color: "card-teal", stats: ["x12.5 Alien XP [MAX]", "x4 Rune Speed [MAX]", "x1.58k Oof [MAX]", "x61 Planets [MAX]", "x1.5 Rune Bulk [MAX]", "x1.05 Prism [MAX]", "x25 Alien Cash [MAX]", "x27.3 Tier Luck [MAX]"] },
-          { name: "Galactic Chaos", rarity: "Noobinia", chance: "1/1.25TVt", lvl: "LVL 500 MAX", color: "card-purple", stats: ["x1.1 Prism [MAX]", "x1k Blackholes [MAX]", "x2.5k Oof [MAX]", "x3 Rune Bulk [MAX]", "x2 Rune Luck [MAX]", "x10 Alien XP [MAX]", "x101 Knowledge [MAX]", "x51 Tier Luck [MAX]"] },
-          { name: "Chaotic Destruction", rarity: "Noobinia", chance: "1/3QnVt", lvl: "LVL 200 MAX", color: "card-maroon", stats: ["x100k Stars [MAX]", "x2k Oof [MAX]", "x2 Rune Bulk [MAX]", "x25 Rune Luck [MAX]", "x10 Chips [MAX]", "x500 Alien XP [MAX]", "x3k Planets [MAX]", "x31 Tier Luck [MAX]"] }
+          { name: "Supernova", rarity: "Noobinial", chance: "1/125DVt", lvl: "LVL 525 MAX", color: "card-teal", stats: ["x12.5 Alien XP [MAX]", "x4 Rune Speed [MAX]", "x1.58k Oof [MAX]", "x61 Planets [MAX]", "x1.5 Rune Bulk [MAX]", "x1.05 Prism [MAX]", "x25 Alien Cash [MAX]", "x27.3 Tier Luck [MAX]"] },
+          { name: "Galactic Chaos", rarity: "Noobinial", chance: "1/1.25TVt", lvl: "LVL 500 MAX", color: "card-purple", stats: ["x1.1 Prism [MAX]", "x1k Blackholes [MAX]", "x2.5k Oof [MAX]", "x3 Rune Bulk [MAX]", "x2 Rune Luck [MAX]", "x10 Alien XP [MAX]", "x101 Knowledge [MAX]", "x51 Tier Luck [MAX]"] },
+          { name: "Chaotic Destruction", rarity: "Noobinial", chance: "1/3QnVt", lvl: "LVL 200 MAX", color: "card-maroon", stats: ["x100k Stars [MAX]", "x2k Oof [MAX]", "x2 Rune Bulk [MAX]", "x25 Rune Luck [MAX]", "x10 Chips [MAX]", "x500 Alien XP [MAX]", "x3k Planets [MAX]", "x31 Tier Luck [MAX]"] }
         ],
         "Cosma": [
           { name: "Asteroid", rarity: "Basic", chance: "1/1.01", lvl: "LVL 750 MAX", color: "card-slate", stats: ["x8.5 Oof [MAX]", "x21 Stars [MAX]", "x2 Alien Cash [MAX]"] },
@@ -1285,9 +1280,9 @@
           { name: "Quasar", rarity: "Basic", chance: "1/525QdVt", lvl: "LVL 400 MAX", color: "card-olive", stats: ["x6 Tier Luck [MAX]", "x4 Blackholes [MAX]", "x1.75 Rune Bulk [MAX]", "x2.5 Alien Cash [MAX]", "x101 Stars [MAX]", "x2.5 Knowledge [MAX]", "x25 Oof [MAX]"] },
           { name: "Pulsar", rarity: "Basic", chance: "1/250DTg", lvl: "LVL 300 MAX", color: "card-teal", stats: ["x35 Blackholes [MAX]", "x6k Stars [MAX]", "x1.5 Rune Bulk [MAX]", "x1.6 Rune Luck [MAX]", "x5 Alien XP [MAX]", "x22 Oof [MAX]", "x151 Coin [MAX]"] },
           { name: "Black Hole", rarity: "Basic", chance: "1/10TTg", lvl: "LVL 250 MAX", color: "card-slate", stats: ["x51 Alien Cash [MAX]", "x3.5 Rune Bulk [MAX]", "x12.5k Stars [MAX]", "x4 Tier Luck [MAX]", "x1.75 Rune Speed [MAX]", "x25 Planets [MAX]", "x12.5 Blackholes [MAX]", "x21 Oof [MAX]"] },
-          { name: "Magnetar", rarity: "Noobinia", chance: "1/3.75TVt", lvl: "LVL 475 MAX", color: "card-green", stats: ["x5 Rune Speed [MAX]", "x4.75k Oof [MAX]", "x238k Stars [MAX]", "x951 Alien Cash [MAX]", "x48.5 Rune Luck [MAX]", "x4.75k Planets [MAX]", "x30 Alien XP [MAX]", "x96 Tier Luck [MAX]"] },
-          { name: "Event Horizon", rarity: "Noobinia", chance: "1/25TVt", lvl: "LVL 450 MAX", color: "card-teal", stats: ["x4 Rune Bulk [MAX]", "x9k Blackholes [MAX]", "x1.25 Prism [MAX]", "x9k Oof [MAX]", "x226 Knowledge [MAX]", "x2.25k Alien Cash [MAX]", "x136 Tier Luck [MAX]", "x41 Tier Bulk [MAX]"] },
-          { name: "Elemental Creation", rarity: "Noobinia", chance: "1/35QnVt", lvl: "LVL 100 MAX", color: "card-olive", stats: ["x3 Rune Bulk [MAX]", "x2 Rune Speed [MAX]", "x2.5k Oof [MAX]", "x501 Alien Cash [MAX]", "x36 Tier Luck [MAX]", "x16 Tier Bulk [MAX]", "x101 Knowledge [MAX]", "x1k Blackholes [MAX]"] }
+          { name: "Magnetar", rarity: "Noobinial", chance: "1/3.75TVt", lvl: "LVL 475 MAX", color: "card-green", stats: ["x5 Rune Speed [MAX]", "x4.75k Oof [MAX]", "x238k Stars [MAX]", "x951 Alien Cash [MAX]", "x48.5 Rune Luck [MAX]", "x4.75k Planets [MAX]", "x30 Alien XP [MAX]", "x96 Tier Luck [MAX]"] },
+          { name: "Event Horizon", rarity: "Noobinial", chance: "1/25TVt", lvl: "LVL 450 MAX", color: "card-teal", stats: ["x4 Rune Bulk [MAX]", "x9k Blackholes [MAX]", "x1.25 Prism [MAX]", "x9k Oof [MAX]", "x226 Knowledge [MAX]", "x2.25k Alien Cash [MAX]", "x136 Tier Luck [MAX]", "x41 Tier Bulk [MAX]"] },
+          { name: "Elemental Creation", rarity: "Noobinial", chance: "1/35QnVt", lvl: "LVL 100 MAX", color: "card-olive", stats: ["x3 Rune Bulk [MAX]", "x2 Rune Speed [MAX]", "x2.5k Oof [MAX]", "x501 Alien Cash [MAX]", "x36 Tier Luck [MAX]", "x16 Tier Bulk [MAX]", "x101 Knowledge [MAX]", "x1k Blackholes [MAX]"] }
         ],
         "Light": [
           { name: "White", rarity: "Basic", chance: "1/1.01", lvl: "LVL 15 MAX", color: "card-slate", stats: ["x10 Yang [MAX]", "x15Qd Sand [MAX]", "x4 Stars [MAX]", "x4 Knowledge [MAX]", "x5 Alien Cash [MAX]"] },
@@ -1297,9 +1292,9 @@
           { name: "Protected", rarity: "Basic", chance: "1/1UTg", lvl: "LVL 150 MAX", color: "card-teal", stats: ["x10 Oof [MAX]", "x8.5 Yang [MAX]", "x1.5k Stars [MAX]", "x16 Planets [MAX]"] },
           { name: "Creation", rarity: "Basic", chance: "1/1QnTg", lvl: "LVL 200 MAX", color: "card-teal", stats: ["x400k Stars [MAX]", "x151 Planets [MAX]", "x100 Yang [MAX]", "x51 Blackholes [MAX]", "x41 Coin [MAX]"] },
           { name: "Angelic Goodness", rarity: "Basic", chance: "1/200OcTg", lvl: "LVL 250 MAX", color: "card-slate", stats: ["x26 Oof [MAX]", "x50 Yang [MAX]", "x26 Tier Luck [MAX]", "x25M Stars [MAX]", "x251 Blackholes [MAX]", "x6.25k Planets [MAX]", "x1.5 Rune Luck [MAX]"] },
-          { name: "Absolute Divinity", rarity: "Noobinia", chance: "1/12.5SxVt", lvl: "LVL 100 MAX", color: "card-olive", stats: ["x201 Oof [MAX]", "x100 Yang [MAX]", "x1k Alien Cash [MAX]", "x1k Coin [MAX]", "x36 Tier Luck [MAX]", "x100B Stars [MAX]", "x1.25 Rune Bulk [MAX]", "x7.5 Rune Luck [MAX]"] },
-          { name: "Light Genesis", rarity: "Noobinia", chance: "1/92.5SxVt", lvl: "LVL 100 MAX", color: "card-purple", stats: ["x1.5 Chips [MAX]", "x301 Oof [MAX]", "x125 Yang [MAX]", "x1.2 Prism [MAX]", "x51 Tier Luck [MAX]", "x1.5k Coin [MAX]", "x1.5 Rune Bulk [MAX]", "x3.75 Rune Luck [MAX]"] },
-          { name: "Ultimate Light", rarity: "Noobinia", chance: "1/200SpVt", lvl: "LVL 250 MAX", color: "card-olive", stats: ["x51 Oof [MAX]", "x251 Yang [MAX]", "x1.25k Coin [MAX]", "x1.1 Prism [MAX]", "x63.5 Tier Luck [MAX]", "x13.5 Tier Bulk [MAX]", "x1.2 Rune Bulk [MAX]", "x5 Rune Luck [MAX]"] }
+          { name: "Absolute Divinity", rarity: "Noobinial", chance: "1/12.5SxVt", lvl: "LVL 100 MAX", color: "card-olive", stats: ["x201 Oof [MAX]", "x100 Yang [MAX]", "x1k Alien Cash [MAX]", "x1k Coin [MAX]", "x36 Tier Luck [MAX]", "x100B Stars [MAX]", "x1.25 Rune Bulk [MAX]", "x7.5 Rune Luck [MAX]"] },
+          { name: "Light Genesis", rarity: "Noobinial", chance: "1/92.5SxVt", lvl: "LVL 100 MAX", color: "card-purple", stats: ["x1.5 Chips [MAX]", "x301 Oof [MAX]", "x125 Yang [MAX]", "x1.2 Prism [MAX]", "x51 Tier Luck [MAX]", "x1.5k Coin [MAX]", "x1.5 Rune Bulk [MAX]", "x3.75 Rune Luck [MAX]"] },
+          { name: "Ultimate Light", rarity: "Noobinial", chance: "1/200SpVt", lvl: "LVL 250 MAX", color: "card-olive", stats: ["x51 Oof [MAX]", "x251 Yang [MAX]", "x1.25k Coin [MAX]", "x1.1 Prism [MAX]", "x63.5 Tier Luck [MAX]", "x13.5 Tier Bulk [MAX]", "x1.2 Rune Bulk [MAX]", "x5 Rune Luck [MAX]"] }
         ],
         "Dark": [
           { name: "Black", rarity: "Basic", chance: "1/1.01", lvl: "LVL 15 MAX", color: "card-slate", stats: ["x1.45 Oof [MAX]", "x10 Yin [MAX]", "x15Qd Ice [MAX]", "x3 Chips [MAX]"] },
@@ -1309,9 +1304,9 @@
           { name: "Doomed", rarity: "Basic", chance: "1/1UTg", lvl: "LVL 150 MAX", color: "card-slate", stats: ["x3 Yin [MAX]", "x15k Stars [MAX]", "x38.5 Planets [MAX]", "x16 Blackholes [MAX]"] },
           { name: "Destruction", rarity: "Basic", chance: "1/1QnTg", lvl: "LVL 200 MAX", color: "card-maroon", stats: ["x151 Planets [MAX]", "x50 Yin [MAX]", "x21 Oof [MAX]", "x400k Stars [MAX]", "x51 Blackholes [MAX]"] },
           { name: "Demonic Evil", rarity: "Basic", chance: "1/200OcTg", lvl: "LVL 250 MAX", color: "card-maroon", stats: ["x25M Stars [MAX]", "x251 Blackholes [MAX]", "x51 Oof [MAX]", "x100 Yin [MAX]", "x751 Planets [MAX]", "x126 Coin [MAX]", "x1.1 Rune Bulk [MAX]", "x51 Tier Luck [MAX]"] },
-          { name: "Absolute Darkness", rarity: "Noobinia", chance: "1/250SxVt", lvl: "LVL 100 MAX", color: "card-olive", stats: ["x1k Oof [MAX]", "x100 Yin [MAX]", "x7.5 Chips [MAX]", "x1k Knowledge [MAX]", "x101 Tier Luck [MAX]", "x26 Tier Bulk [MAX]", "x2 Rune Bulk [MAX]", "x7.5 Rune Luck [MAX]"] },
-          { name: "Dark Genesis", rarity: "Noobinia", chance: "1/5SpVt", lvl: "LVL 75 MAX", color: "card-purple", stats: ["x1.88k Oof [MAX]", "x100 Yin [MAX]", "x2 Chips [MAX]", "x1.2 Prism [MAX]", "x57.3 Tier Luck [MAX]", "x12.2 Tier Bulk [MAX]", "x2.5 Rune Bulk [MAX]", "x10 Rune Luck [MAX]"] },
-          { name: "Ultimate Darkness", rarity: "Noobinia", chance: "1/1.25OcVt", lvl: "LVL 200 MAX", color: "card-slate", stats: ["x201 Oof [MAX]", "x201 Yin [MAX]", "x10k Coin [MAX]", "x1.14 Prism [MAX]", "x201 Tier Luck [MAX]", "x21 Tier Bulk [MAX]", "x1.4 Rune Bulk [MAX]", "x10 Rune Luck [MAX]"] }
+          { name: "Absolute Darkness", rarity: "Noobinial", chance: "1/250SxVt", lvl: "LVL 100 MAX", color: "card-olive", stats: ["x1k Oof [MAX]", "x100 Yin [MAX]", "x7.5 Chips [MAX]", "x1k Knowledge [MAX]", "x101 Tier Luck [MAX]", "x26 Tier Bulk [MAX]", "x2 Rune Bulk [MAX]", "x7.5 Rune Luck [MAX]"] },
+          { name: "Dark Genesis", rarity: "Noobinial", chance: "1/5SpVt", lvl: "LVL 75 MAX", color: "card-purple", stats: ["x1.88k Oof [MAX]", "x100 Yin [MAX]", "x2 Chips [MAX]", "x1.2 Prism [MAX]", "x57.3 Tier Luck [MAX]", "x12.2 Tier Bulk [MAX]", "x2.5 Rune Bulk [MAX]", "x10 Rune Luck [MAX]"] },
+          { name: "Ultimate Darkness", rarity: "Noobinial", chance: "1/1.25OcVt", lvl: "LVL 200 MAX", color: "card-slate", stats: ["x201 Oof [MAX]", "x201 Yin [MAX]", "x10k Coin [MAX]", "x1.14 Prism [MAX]", "x201 Tier Luck [MAX]", "x21 Tier Bulk [MAX]", "x1.4 Rune Bulk [MAX]", "x10 Rune Luck [MAX]"] }
         ]
       },
       "Realm 5": {
@@ -1325,9 +1320,9 @@
           { name: "Sea", rarity: "Basic", chance: "1/10SxDe", lvl: "LVL 250 MAX", color: "card-slate", stats: ["x26 Bubbles [MAX]"] },
           { name: "Ocean", rarity: "Basic", chance: "1/100NoDe", lvl: "LVL 250 MAX", color: "card-purple", stats: ["x101 Bubbles [MAX]"] },
           { name: "Deep Sea", rarity: "Basic", chance: "1/10UVt", lvl: "LVL 250 MAX", color: "card-slate", stats: ["x251 Bubbles [MAX]"] },
-          { name: "Tidal Wave", rarity: "Noobinia", chance: "1/3.5OcVt", lvl: "LVL 250 MAX", color: "card-teal", stats: ["x2.5k Oof [MAX]", "x1.25k Bubbles [MAX]", "x501 Air [MAX]", "x501 Coral [MAX]", "x1k Yin [MAX]", "x5 Rune Luck [MAX]", "x10 Rune Bulk [MAX]", "x1.02 Prism [MAX]"] },
-          { name: "Tsunami", rarity: "Noobinia", chance: "1/3.5NoVt", lvl: "LVL 500 MAX", color: "card-slate", stats: ["x12.5k Oof [MAX]", "x7.5k Bubbles [MAX]", "x2.5k Air [MAX]", "x2.5k Coral [MAX]", "x5k Yin [MAX]", "x5k Yang [MAX]", "x5 Rune Bulk [MAX]", "x1.04 Prism [MAX]"] },
-          { name: "Infinite Flood", rarity: "Noobinia", chance: "1/200NoVt", lvl: "LVL 450 MAX", color: "card-brown", stats: ["x5k Oof [MAX]", "x901 Coin [MAX]", "x901 Bubbles [MAX]", "x1.35k Coral [MAX]", "x451 Tier Luck [MAX]", "x3.5 Tier Bulk [MAX]", "x1.35 Rune Bulk [MAX]", "x1.25 Prism [MAX]"] }
+          { name: "Tidal Wave", rarity: "Noobinial", chance: "1/3.33OcVt", lvl: "LVL 250 MAX", color: "card-teal", stats: ["x2.5k Oof [MAX]", "x1.25k Bubbles [MAX]", "x501 Air [MAX]", "x501 Coral [MAX]", "x1k Yin [MAX]", "x5 Rune Luck [MAX]", "x10 Rune Bulk [MAX]", "x1.02 Prism [MAX]"] },
+          { name: "Tsunami", rarity: "Noobinial", chance: "1/1/3.33NoVt", lvl: "LVL 500 MAX", color: "card-slate", stats: ["x12.5k Oof [MAX]", "x7.5k Bubbles [MAX]", "x2.5k Air [MAX]", "x2.5k Coral [MAX]", "x5k Yin [MAX]", "x5k Yang [MAX]", "x5 Rune Bulk [MAX]", "x1.04 Prism [MAX]"] },
+          { name: "Infinite Flood", rarity: "Noobinial", chance: "1/200NoVt", lvl: "LVL 450 MAX", color: "card-brown", stats: ["x5k Oof [MAX]", "x901 Coin [MAX]", "x901 Bubbles [MAX]", "x1.35k Coral [MAX]", "x451 Tier Luck [MAX]", "x3.5 Tier Bulk [MAX]", "x1.35 Rune Bulk [MAX]", "x1.25 Prism [MAX]"] }
         ],
         "Atlantis": [
           { name: "Underwater", rarity: "Basic", chance: "1/1.01", lvl: "LVL 250 MAX", color: "card-teal", stats: ["x51 Bubbles [MAX]"] },
@@ -1339,9 +1334,9 @@
           { name: "Sea Shell", rarity: "Basic", chance: "1/100NoDe", lvl: "LVL 250 MAX", color: "card-brown", stats: ["x1k Oof [MAX]", "x251 Oil [MAX]"] },
           { name: "Pearl", rarity: "Basic", chance: "1/1TVt", lvl: "LVL 250 MAX", color: "card-purple", stats: ["x2.5k Bubbles [MAX]", "x501 Trash Cash [MAX]"] },
           { name: "Natural Disaster", rarity: "Basic", chance: "1/10SxVt", lvl: "LVL 250 MAX", color: "card-green", stats: ["x2.5k Oof [MAX]", "x1.25k Sea Points [MAX]", "x1.25T Hack Points [MAX]"] },
-          { name: "Secrets of Atlantis", rarity: "Noobinia", chance: "1/2220cVt", lvl: "LVL 100 MAX", color: "card-teal", stats: ["x5k Oof [MAX]", "x10k Bubbles [MAX]", "x1.5k Pearl [MAX]", "x2k Oil [MAX]", "x2k Sea Points [MAX]", "x15 Rune Luck [MAX]", "x5 Rune Bulk [MAX]", "x1.06 Prism [MAX]"] },
-          { name: "Poseidon", rarity: "Noobinia", chance: "1/88NoVt", lvl: "LVL 500 MAX", color: "card-green", stats: ["x50k Oof [MAX]", "x100k Bubbles [MAX]", "x20k Oil [MAX]", "x901 Trash Cash [MAX]", "x1.5k Sea Points [MAX]", "x20 Rune Luck [MAX]", "x3 Rune Bulk [MAX]", "x1.08 Prism [MAX]"] },
-          { name: "Lord of Atlantis", rarity: "Noobinia", chance: "1/1.11Tg", lvl: "LVL 375 MAX", color: "card-slate", stats: ["x3k Oof [MAX]", "x751 Tier Luck [MAX]", "x6 Tier Bulk [MAX]", "x3.75k Coin [MAX]", "x470 Sea Points [MAX]", "x3 P.Rune Bulk [MAX]", "x1.5 Rune Bulk [MAX]", "x1.35 Prism [MAX]"] }
+          { name: "Secrets of Antlantis", rarity: "Noobinial", chance: "1/2220cVt", lvl: "LVL 100 MAX", color: "card-teal", stats: ["x5k Oof [MAX]", "x10k Bubbles [MAX]", "x1.5k Pearl [MAX]", "x2k Oil [MAX]", "x2k Sea Points [MAX]", "x15 Rune Luck [MAX]", "x5 Rune Bulk [MAX]", "x1.06 Prism [MAX]"] },
+          { name: "Poseidon", rarity: "Noobinial", chance: "1/88NoVt", lvl: "LVL 500 MAX", color: "card-green", stats: ["x50k Oof [MAX]", "x100k Bubbles [MAX]", "x20k Oil [MAX]", "x901 Trash Cash [MAX]", "x1.5k Sea Points [MAX]", "x20 Rune Luck [MAX]", "x3 Rune Bulk [MAX]", "x1.08 Prism [MAX]"] },
+          { name: "Lord of Atlantis", rarity: "Noobinial", chance: "1/1.11Tg", lvl: "LVL 375 MAX", color: "card-slate", stats: ["x3k Oof [MAX]", "x751 Tier Luck [MAX]", "x6 Tier Bulk [MAX]", "x3.75k Coin [MAX]", "x470 Sea Points [MAX]", "x3 P.Rune Bulk [MAX]", "x1.5 Rune Bulk [MAX]", "x1.35 Prism [MAX]"] }
         ],
         "Aquatic Prism": [
           { name: "Water Molecule", rarity: "Basic", chance: "1/1.01", lvl: "LVL 75 MAX", color: "card-slate", stats: ["x4.75 Oof [MAX]", "x76 Hack Points [MAX]", "x26 Bubbles [MAX]"] },
@@ -1350,22 +1345,22 @@
           { name: "Take a shower", rarity: "Basic", chance: "1/35No", lvl: "LVL 15,000 MAX", color: "card-olive", stats: ["+15k P.Rune Bulk [MAX]", "x6 P.Rune Luck [MAX]", "x51 Coin [MAX]", "x129 Oil [MAX]", "x131 Trash Cash [MAX]", "x1.5k Oof [MAX]"] },
           { name: "Low Tide", rarity: "Basic", chance: "1/444No", lvl: "LVL 10,000 MAX", color: "card-teal", stats: ["x7 P.Rune Luck [MAX]", "x751 Bubbles [MAX]", "x5M Yang [MAX]", "x500k Yin [MAX]", "x1k Coral [MAX]", "x101 Sea Points [MAX]", "x201 Oof [MAX]"] },
           { name: "Underwater Crystal", rarity: "Basic", chance: "1/5De", lvl: "LVL 7,500 MAX", color: "card-purple", stats: ["x3 P.Rune Luck [MAX]", "x26 Chips [MAX]", "x151 Air [MAX]", "x251 Oil [MAX]", "x226 Pearl [MAX]", "x1.5k Oof [MAX]", "+20k P.Rune Bulk [MAX]"] },
-          { name: "Oceanic Wonder", rarity: "Basic", chance: "1/67.5De", lvl: "LVL 5,000 MAX", color: "card-olive", stats: ["x8.5 P.Rune Luck [MAX]", "+30k P.Rune Bulk [MAX]", "x2.25k Bubbles [MAX]", "x61 Sea Points [MAX]", "x351 Trash Cash [MAX]", "x1k Coral [MAX]", "x151 Coin [MAX]", "x1.1 Prism [MAX]"] },
-          { name: "Submerged", rarity: "Basic", chance: "1/1UDe", lvl: "LVL 3,500 MAX", color: "card-brown", stats: ["x5 P.Rune Bulk [MAX]", "x4 Sea Points [MAX]", "x151 Coral [MAX]", "x176 Tier Luck [MAX]", "x101 Oil [MAX]", "x1.2 Prism [MAX]", "x126 Pearl [MAX]", "x1.75k Oof [MAX]"] },
-          { name: "Water Elemental", rarity: "Basic", chance: "1/2.5TDe", lvl: "LVL 2,500 MAX", color: "card-teal", stats: ["x1.2 P.Rune Bulk [MAX]", "x3.5 Sea Points [MAX]", "x5 Coral [MAX]", "x126 Tier Luck [MAX]", "x51 Pearl [MAX]", "x51 Bubbles [MAX]", "x1k Oof [MAX]"] },
-          { name: "Whirlpool", rarity: "Noobinia", chance: "1/2.5Sx", lvl: "LVL 200 MAX", color: "card-slate", stats: ["x5 P.Rune Speed [MAX]", "+75k P.Rune Bulk [MAX]", "x301 Oof [MAX]", "x1.35 Prism [MAX]", "x2.5 Rune Bulk [MAX]", "x151 Tier Luck [MAX]", "x201 Coin [MAX]", "x21 Coral [MAX]"] },
-          { name: "Prismatic Water", rarity: "Noobinia", chance: "1/12.5Sx", lvl: "LVL 175 MAX", color: "card-olive", stats: ["x4 P.Rune Bulk [MAX]", "x351 P.Rune Luck [MAX]", "x1.5 Prism [MAX]", "x301 Oof [MAX]", "x201 Sea Points [MAX]", "x876 Coin [MAX]", "x1.5 Rune Bulk [MAX]", "x264 Tier Luck [MAX]"] },
-          { name: "Prismatic Ocean", rarity: "Noobinia", chance: "1/50Sx", lvl: "LVL 150 MAX", color: "card-slate", stats: ["x2 P.Rune Bulk [MAX]", "x2 P.Rune Luck [MAX]", "x1.1 Prism [MAX]", "x351 Oof [MAX]", "x201 Sea Points [MAX]", "x151 Coin [MAX]", "x1.2 Rune Bulk [MAX]", "x76 Tier Luck [MAX]"] }
+          { name: "Oceanic Wonder", rarity: "Basic", chance: "1/35De", lvl: "LVL 5,000 MAX", color: "card-olive", stats: ["x8.5 P.Rune Luck [MAX]", "+30k P.Rune Bulk [MAX]", "x2.25k Bubbles [MAX]", "x61 Sea Points [MAX]", "x351 Trash Cash [MAX]", "x1k Coral [MAX]", "x151 Coin [MAX]", "x1.1 Prism [MAX]"] },
+          { name: "Submerged", rarity: "Basic", chance: "1/500De", lvl: "LVL 3,500 MAX", color: "card-brown", stats: ["x5 P.Rune Bulk [MAX]", "x4 Sea Points [MAX]", "x151 Coral [MAX]", "x176 Tier Luck [MAX]", "x101 Oil [MAX]", "x1.2 Prism [MAX]", "x126 Pearl [MAX]", "x1.75k Oof [MAX]"] },
+          { name: "Water Elemental", rarity: "Basic", chance: "1/1.25TDe", lvl: "LVL 2,500 MAX", color: "card-teal", stats: ["x1.2 P.Rune Bulk [MAX]", "x3.5 Sea Points [MAX]", "x5 Coral [MAX]", "x126 Tier Luck [MAX]", "x51 Pearl [MAX]", "x51 Bubbles [MAX]", "x1k Oof [MAX]"] },
+          { name: "Whirlpool", rarity: "Noobinial", chance: "1/2.5Sx", lvl: "LVL 200 MAX", color: "card-slate", stats: ["x5 P.Rune Speed [MAX]", "+75k P.Rune Bulk [MAX]", "x301 Oof [MAX]", "x1.35 Prism [MAX]", "x2.5 Rune Bulk [MAX]", "x151 Tier Luck [MAX]", "x201 Coin [MAX]", "x21 Coral [MAX]"] },
+          { name: "Prismatic Water", rarity: "Noobinial", chance: "1/10Sx", lvl: "LVL 175 MAX", color: "card-olive", stats: ["x4 P.Rune Bulk [MAX]", "x351 P.Rune Luck [MAX]", "x1.5 Prism [MAX]", "x301 Oof [MAX]", "x201 Sea Points [MAX]", "x876 Coin [MAX]", "x1.5 Rune Bulk [MAX]", "x264 Tier Luck [MAX]"] },
+          { name: "Prismatic Ocean", rarity: "Noobinial", chance: "1/40Sx", lvl: "LVL 150 MAX", color: "card-slate", stats: ["x2 P.Rune Bulk [MAX]", "x2 P.Rune Luck [MAX]", "x1.1 Prism [MAX]", "x351 Oof [MAX]", "x201 Sea Points [MAX]", "x151 Coin [MAX]", "x1.2 Rune Bulk [MAX]", "x76 Tier Luck [MAX]"] }
         ],
-        "Mini Noobinia": [
+        "Mini Non Noobinial": [
           { name: "Pro", rarity: "Basic", chance: "1/1.01", lvl: "LVL 165,000 MAX", color: "card-maroon", stats: ["x3 Bubbles [MAX]", "x3 Coral [MAX]", "x5 Oof [MAX]", "x16.5k Yang [MAX]"] },
-          { name: "Very Pro", rarity: "Basic", chance: "1/2500cDe", lvl: "LVL 150,000 MAX", color: "card-maroon", stats: ["x3 Bubbles [MAX]", "x3 Coral [MAX]", "x501 Oof [MAX]", "x501 Sand [MAX]", "x7.5k Yin [MAX]"] },
-          { name: "Insanely Pro", rarity: "Basic", chance: "1/2500cVt", lvl: "LVL 150,000 MAX", color: "card-purple", stats: ["x15 Sea Points [MAX]", "x5 Coral [MAX]", "x1k Pearl [MAX]", "x1.25k Oof [MAX]", "x500 Shovel Damage [MAX]", "x3k Yin [MAX]", "x7.5k Yang [MAX]"] },
-          { name: "Dedicated Pro", rarity: "Basic", chance: "1/2500cTg", lvl: "LVL 125,000 MAX", color: "card-green", stats: ["x750k Pearl [MAX]", "x62.5M Coral [MAX]", "x750k Oil [MAX]", "x1k Oof [MAX]", "x20M Sand [MAX]", "x50 Shovel Damage [MAX]", "x6.25k Yin [MAX]", "x12.5k Yang [MAX]"] },
-          { name: "Awakened Pro", rarity: "Basic", chance: "1/1000Ocqg", lvl: "LVL 100,000 MAX", color: "card-purple", stats: ["x10k Coral [MAX]", "x10k Trash Cash [MAX]", "x101 Tier Luck [MAX]", "x251 Oof [MAX]", "x10k Yin [MAX]", "x25k Yang [MAX]", "x10 Rune Luck [MAX]", "x1k Coin [MAX]"] },
-          { name: "One of the Best", rarity: "Basic", chance: "1/300Qg", lvl: "LVL 200,000 MAX", color: "card-maroon", stats: ["x50k Coral [MAX]", "x201 Tier Luck [MAX]", "x126 Oof [MAX]", "x50k Yin [MAX]", "x200k Yang [MAX]", "x2.5 Rune Luck [MAX]", "x2 Rune Bulk [MAX]", "x251 Coin [MAX]"] },
+          { name: "Very Pro", rarity: "Basic", chance: "1/200OcDe", lvl: "LVL 150,000 MAX", color: "card-maroon", stats: ["x3 Bubbles [MAX]", "x3 Coral [MAX]", "x501 Oof [MAX]", "x501 Sand [MAX]", "x7.5k Yin [MAX]"] },
+          { name: "Insanely Pro", rarity: "Basic", chance: "1/200OcVt", lvl: "LVL 150,000 MAX", color: "card-purple", stats: ["x15 Sea Points [MAX]", "x5 Coral [MAX]", "x1k Pearl [MAX]", "x1.25k Oof [MAX]", "x500 Shovel Damage [MAX]", "x3k Yin [MAX]", "x7.5k Yang [MAX]"] },
+          { name: "Dedicated Pro", rarity: "Basic", chance: "1/200OcTg", lvl: "LVL 125,000 MAX", color: "card-green", stats: ["x750k Pearl [MAX]", "x62.5M Coral [MAX]", "x750k Oil [MAX]", "x1k Oof [MAX]", "x20M Sand [MAX]", "x50 Shovel Damage [MAX]", "x6.25k Yin [MAX]", "x12.5k Yang [MAX]"] },
+          { name: "Awakened Pro", rarity: "Basic", chance: "1/500Ocqg", lvl: "LVL 100,000 MAX", color: "card-purple", stats: ["x10k Coral [MAX]", "x10k Trash Cash [MAX]", "x101 Tier Luck [MAX]", "x251 Oof [MAX]", "x10k Yin [MAX]", "x25k Yang [MAX]", "x10 Rune Luck [MAX]", "x1k Coin [MAX]"] },
+          { name: "One of the Best", rarity: "Basic", chance: "1/200Qg", lvl: "LVL 200,000 MAX", color: "card-maroon", stats: ["x50k Coral [MAX]", "x201 Tier Luck [MAX]", "x126 Oof [MAX]", "x50k Yin [MAX]", "x200k Yang [MAX]", "x2.5 Rune Luck [MAX]", "x2 Rune Bulk [MAX]", "x251 Coin [MAX]"] },
           { name: "The Best", rarity: "Basic", chance: "1/4UQg", lvl: "LVL 25,000 MAX", color: "card-brown", stats: ["x100k Coral [MAX]", "x501 Tier Luck [MAX]", "x76 Oof [MAX]", "x12.5k Yin [MAX]", "x50k Yang [MAX]", "x2.5 Rune Luck [MAX]", "x1.75 Rune Bulk [MAX]", "x501 Coin [MAX]"] },
-          { name: "Infinite Skill", rarity: "Basic", chance: "1/690SxQg", lvl: "LVL 25,216", color: "card-olive", stats: ["x51 Oof [MAX]", "x2.52k Tier Luck", "x10 Tier Bulk [MAX]", "x1.75 Rune Luck [MAX]", "x1.5 Rune Bulk [MAX]", "x1.05 Prism [MAX]", "x252k Coin", "x25.2k Cash"] }
+          { name: "Infinite Skill", rarity: "Basic", chance: "1/690SxQg", lvl: "LVL 326,594", color: "card-olive", stats: ["x51 Oof [MAX]", "x32,7k Tier Luck", "x10 Tier Bulk [MAX]", "x1.75 Rune Luck [MAX]", "x1.5 Rune Bulk [MAX]", "x1.05 Prism [MAX]", "x3,27M Coin", "x327K Cash"] }
         ]
       },
       "Realm 6": {
@@ -1379,9 +1374,9 @@
           { name: "Dominion", rarity: "Basic", chance: "1/1UQg", lvl: "LVL 25,000 MAX", color: "card-green", stats: ["x7k Oof [MAX]", "x3 Glory [MAX]", "x3 Momentum [MAX]", "x26 Tier Luck [MAX]", "x25k Coin [MAX]"] },
           { name: "Conquest", rarity: "Basic", chance: "1/100UQg", lvl: "LVL 1,000 MAX", color: "card-purple", stats: ["x8k Oof [MAX]", "x2.5 Colosseum Damage [MAX]", "x2.5 Colosseum HP [MAX]", "x1.2 Rune Bulk [MAX]", "x1.2 Rune Luck [MAX]", "x51 Tier Luck [MAX]", "x6 Glory [MAX]", "x6 Momentum [MAX]"] },
           { name: "War Eternal", rarity: "Basic", chance: "1/10DQg", lvl: "LVL 25,000 MAX", color: "card-maroon", stats: ["x9k Oof [MAX]", "x10 Colosseum Damage [MAX]", "x10 Colosseum HP [MAX]", "x125k Coin [MAX]", "x7 Glory [MAX]", "x7 Momentum [MAX]", "x1.25 Rune Luck [MAX]", "x101 Tier Luck [MAX]"] },
-          { name: "War Immortal", rarity: "Noobinia", chance: "1/2.5DTg", lvl: "LVL 25,000 MAX", color: "card-brown", stats: ["x10k Oof [MAX]", "x1.45 Rune Bulk [MAX]", "x125k Fire [MAX]", "x125k Cash [MAX]", "x125k Yin [MAX]", "x125k Yang [MAX]", "x1.5 Rune Luck [MAX]", "x501 Tier Luck [MAX]"] },
-          { name: "Wrath Eternal", rarity: "Noobinia", chance: "1/15DTg", lvl: "LVL 25,000 MAX", color: "card-olive", stats: ["x12.5k Oof [MAX]", "x1.25 Rune Bulk [MAX]", "x125k Coin [MAX]", "x250k Sea Points [MAX]", "x125k Yin [MAX]", "x125k Yang [MAX]", "x1.5 Rune Luck [MAX]", "x626 Tier Luck [MAX]"] },
-          { name: "Wrath Immortal", rarity: "Noobinia", chance: "1/10TTg", lvl: "LVL 25,000 MAX", color: "card-brown", stats: ["x15k Oof [MAX]", "x2 Rune Bulk [MAX]", "x1.5 Rune Luck [MAX]", "x1k Tier Luck [MAX]", "x6 Tier Bulk [MAX]", "x1.2 Prism [MAX]", "x21 Glory [MAX]", "x250k Coin [MAX]"] }
+          { name: "War Immortal", rarity: "Noobinial", chance: "1/2.5DTg", lvl: "LVL 25,000 MAX", color: "card-brown", stats: ["x10k Oof [MAX]", "x1.45 Rune Bulk [MAX]", "x125k Fire [MAX]", "x125k Cash [MAX]", "x125k Yin [MAX]", "x125k Yang [MAX]", "x1.5 Rune Luck [MAX]", "x501 Tier Luck [MAX]"] },
+          { name: "Wrath Eternal", rarity: "Noobinial", chance: "1/15DTg", lvl: "LVL 25,000 MAX", color: "card-olive", stats: ["x12.5k Oof [MAX]", "x1.25 Rune Bulk [MAX]", "x125k Coin [MAX]", "x250k Sea Points [MAX]", "x125k Yin [MAX]", "x125k Yang [MAX]", "x1.5 Rune Luck [MAX]", "x626 Tier Luck [MAX]"] },
+          { name: "Wrath Immortal", rarity: "Noobinial", chance: "1/10TTg", lvl: "LVL 25,000 MAX", color: "card-brown", stats: ["x15k Oof [MAX]", "x2 Rune Bulk [MAX]", "x1.5 Rune Luck [MAX]", "x1k Tier Luck [MAX]", "x6 Tier Bulk [MAX]", "x1.2 Prism [MAX]", "x21 Glory [MAX]", "x250k Coin [MAX]"] }
         ],
         "Apollo": [
           { name: "Whisper", rarity: "Basic", chance: "1/1.01", lvl: "LVL 25,000 MAX", color: "card-slate", stats: ["x5k Oof [MAX]", "x2.5 Radiance [MAX]", "x251 Coin [MAX]"] },
@@ -1393,9 +1388,9 @@
           { name: "Oracle", rarity: "Basic", chance: "1/2DQg", lvl: "LVL 25,000 MAX", color: "card-purple", stats: ["x35k Oof [MAX]", "x6 Momentum [MAX]", "x6 Glory [MAX]", "x35 Radiance [MAX]", "x35 Starlight [MAX]", "x6.25k Coin [MAX]", "x11 Tier Luck [MAX]"] },
           { name: "Divinity", rarity: "Basic", chance: "1/50DQg", lvl: "LVL 25,000 MAX", color: "card-slate", stats: ["x40k Oof [MAX]", "x6 Momentum [MAX]", "x6 Glory [MAX]", "x50 Radiance [MAX]", "x50 Starlight [MAX]", "x12.5k Coin [MAX]", "x26 Tier Luck [MAX]", "x2.5k Fire [MAX]"] },
           { name: "Solar Crown", rarity: "Basic", chance: "1/1TQg", lvl: "LVL 25,000 MAX", color: "card-olive", stats: ["x45k Oof [MAX]", "x1.45 Rune Bulk [MAX]", "x75 Radiance [MAX]", "x75 Starlight [MAX]", "x6 Glory [MAX]", "x25k Coin [MAX]", "x126 Tier Luck [MAX]", "x2.5k Cash [MAX]"] },
-          { name: "Beyond The Stars", rarity: "Noobinia", chance: "1/9.75DTg", lvl: "LVL 25,000 MAX", color: "card-olive", stats: ["x50k Oof [MAX]", "x2 Rune Bulk [MAX]", "x1.5 Rune Luck [MAX]", "x2k Tier Luck [MAX]", "x3 Tier Bulk [MAX]", "x2 P.Rune Bulk [MAX]", "x2.5M Coin [MAX]", "x1.25 Prism [MAX]"] },
-          { name: "Beyond The Galaxy", rarity: "Noobinia", chance: "1/35DTg", lvl: "LVL 25,000 MAX", color: "card-brown", stats: ["x75k Oof [MAX]", "x1.5 Rune Bulk [MAX]", "x1.35 Rune Luck [MAX]", "x1.5k Tier Luck [MAX]", "x4 Tier Bulk [MAX]", "x5M Coin [MAX]", "x13.5 Starlight [MAX]", "x26 Radiance [MAX]"] },
-          { name: "Beyond The Multiverse", rarity: "Noobinia", chance: "1/35TTg", lvl: "LVL 25,000 MAX", color: "card-purple", stats: ["x100k Oof [MAX]", "x2 Rune Bulk [MAX]", "x1.5 Rune Luck [MAX]", "x2k Tier Luck [MAX]", "x5 Tier Bulk [MAX]", "x1.25 Prism [MAX]", "x101 Starlight [MAX]", "x250k Coin [MAX]"] }
+          { name: "Beyond The Stars", rarity: "Noobinial", chance: "1/9.75DTg", lvl: "LVL 25,000 MAX", color: "card-olive", stats: ["x50k Oof [MAX]", "x2 Rune Bulk [MAX]", "x1.5 Rune Luck [MAX]", "x2k Tier Luck [MAX]", "x3 Tier Bulk [MAX]", "x2 P.Rune Bulk [MAX]", "x2.5M Coin [MAX]", "x1.25 Prism [MAX]"] },
+          { name: "Beyond The Galaxy", rarity: "Noobinial", chance: "1/35DTg", lvl: "LVL 25,000 MAX", color: "card-brown", stats: ["x75k Oof [MAX]", "x1.5 Rune Bulk [MAX]", "x1.35 Rune Luck [MAX]", "x1.5k Tier Luck [MAX]", "x4 Tier Bulk [MAX]", "x5M Coin [MAX]", "x13.5 Starlight [MAX]", "x26 Radiance [MAX]"] },
+          { name: "Beyond The Multiverse", rarity: "Noobinial", chance: "1/35TTg", lvl: "LVL 25,000 MAX", color: "card-purple", stats: ["x100k Oof [MAX]", "x2 Rune Bulk [MAX]", "x1.5 Rune Luck [MAX]", "x2k Tier Luck [MAX]", "x5 Tier Bulk [MAX]", "x1.25 Prism [MAX]", "x101 Starlight [MAX]", "x250k Coin [MAX]"] }
         ],
         "Zeus": [
           { name: "Bolt", rarity: "Basic", chance: "1/1.01", lvl: "LVL 25,000 MAX", color: "card-olive", stats: ["x1k Oof [MAX]", "x251 Coin [MAX]", "x5 Glory [MAX]", "x11 Thunder [MAX]", "x31 Radiance [MAX]", "x11 Starlight [MAX]", "x2 Tier Luck [MAX]"] },
@@ -1407,9 +1402,9 @@
           { name: "Tempest", rarity: "Basic", chance: "1/50TQg", lvl: "LVL 25,000 MAX", color: "card-green", stats: ["x7k Oof [MAX]", "x1.75k Coin [MAX]", "x6 Thunder [MAX]", "x41 Radiance [MAX]", "x7 Burden [MAX]", "x1.1 Rune Luck [MAX]", "x1.05 Prism [MAX]", "x3.5 Authority [MAX]"] },
           { name: "Skyking", rarity: "Basic", chance: "1/1QdQg", lvl: "LVL 25,000 MAX", color: "card-slate", stats: ["x8k Oof [MAX]", "x2k Coin [MAX]", "x8.5 Thunder [MAX]", "x8.5 Radiance [MAX]", "x8.5 Burden [MAX]", "x3 Authority [MAX]", "x1.25 Rune Luck [MAX]"] },
           { name: "Olympian", rarity: "Basic", chance: "1/20QdQg", lvl: "LVL 25,000 MAX", color: "card-teal", stats: ["x9k Oof [MAX]", "x2.5k Coin [MAX]", "x11 Glory [MAX]", "x11 Starlight [MAX]", "x11 Thunder [MAX]", "x2.5 Authority [MAX]", "x1.2 Rune Luck [MAX]", "x1.2 Rune Bulk [MAX]"] },
-          { name: "Thunder Lord", rarity: "Noobinia", chance: "1/3.5TTg", lvl: "LVL 5,000 MAX", color: "card-brown", stats: ["x10k Oof [MAX]", "x10k Tier Luck [MAX]", "x3 Tier Bulk [MAX]", "x1.3 Prism [MAX]", "x1.5 Rune Luck [MAX]", "x1.5 Rune Bulk [MAX]", "x11 Thunder [MAX]", "x3 Authority [MAX]"] },
-          { name: "Eternal Thunder", rarity: "Noobinia", chance: "1/150TTg", lvl: "LVL 4,000 MAX", color: "card-brown", stats: ["x20k Oof [MAX]", "x10k Tier Luck [MAX]", "x6 Tier Bulk [MAX]", "x1.35 Prism [MAX]", "x1.5 Rune Luck [MAX]", "x2 Rune Bulk [MAX]", "x21 Thunder [MAX]", "x6 Authority [MAX]"] },
-          { name: "Godlike Lightning", rarity: "Noobinia", chance: "1/100QdTg", lvl: "LVL 5,000 MAX", color: "card-brown", stats: ["x101 Oof [MAX]", "x10k Tier Luck [MAX]", "x10 Tier Bulk [MAX]", "x1.1 Prism [MAX]", "x2 Rune Luck [MAX]", "x2 Rune Bulk [MAX]", "x19 Thunder [MAX]", "x10 Authority [MAX]"] }
+          { name: "Thunder Lord", rarity: "Noobinial", chance: "1/3.5TTg", lvl: "LVL 5,000 MAX", color: "card-brown", stats: ["x10k Oof [MAX]", "x10k Tier Luck [MAX]", "x3 Tier Bulk [MAX]", "x1.3 Prism [MAX]", "x1.5 Rune Luck [MAX]", "x1.5 Rune Bulk [MAX]", "x11 Thunder [MAX]", "x3 Authority [MAX]"] },
+          { name: "Eternal Thunder", rarity: "Noobinial", chance: "1/150TTg", lvl: "LVL 4,000 MAX", color: "card-brown", stats: ["x20k Oof [MAX]", "x10k Tier Luck [MAX]", "x6 Tier Bulk [MAX]", "x1.35 Prism [MAX]", "x1.5 Rune Luck [MAX]", "x2 Rune Bulk [MAX]", "x21 Thunder [MAX]", "x6 Authority [MAX]"] },
+          { name: "Godlike Lightning", rarity: "Noobinial", chance: "1/100QdTg", lvl: "LVL 5,000 MAX", color: "card-brown", stats: ["x101 Oof [MAX]", "x10k Tier Luck [MAX]", "x10 Tier Bulk [MAX]", "x1.1 Prism [MAX]", "x2 Rune Luck [MAX]", "x2 Rune Bulk [MAX]", "x19 Thunder [MAX]", "x10 Authority [MAX]"] }
         ],
         "Colosseum": [
           { name: "Strength", rarity: "Basic", chance: "1/1.01", lvl: "LVL 55 MAX", color: "card-maroon", note: "Found by Colosseum Milestones", stats: ["x5 Oof [MAX]", "x12.5k Thunder [MAX]", "x276 Radiance [MAX]", "x4 Glory [MAX]", "x111 Hack Points [MAX]", "x56 Wheat [MAX]", "x28.5 Bread [MAX]"] },
@@ -1418,11 +1413,11 @@
           { name: "Defence", rarity: "Basic", chance: "1/22.5Qg", lvl: "LVL 70 MAX", color: "card-teal", stats: ["x25 Oof [MAX]", "x3 Colosseum Damage [MAX]", "x3 Colosseum HP [MAX]", "x3.5 Glory [MAX]", "x150k Thunder [MAX]", "x176 Hack Points [MAX]", "x36 Bread [MAX]", "x8 Wheat [MAX]"] },
           { name: "Combat", rarity: "Basic", chance: "1/35OcQg", lvl: "LVL 175 MAX", color: "card-brown", stats: ["x9.75 Tier Luck [MAX]", "x1.5 Tier Bulk [MAX]", "x3 Rune Luck [MAX]", "x44.7 Colosseum Damage [MAX]", "x44.7 Colosseum HP [MAX]", "x44.7 Glory [MAX]", "x876 Thunder [MAX]", "x876 Hack Points [MAX]"] },
           { name: "Battle", rarity: "Basic", chance: "1/2.75NoQg", lvl: "LVL 160 MAX", color: "card-slate", stats: ["x17 Tier Luck [MAX]", "x1.75 Tier Bulk [MAX]", "x1.2 Rune Luck [MAX]", "x9 Colosseum Damage [MAX]", "x9 Colosseum HP [MAX]", "x41 Glory [MAX]", "x801 Thunder [MAX]", "x801 Hack Points [MAX]"] },
-          { name: "Showdown", rarity: "Basic", chance: "1/200NoQg", lvl: "LVL 135", color: "card-brown", stats: ["x17.89 Tier Luck", "x1.1 Tier Bulk [MAX]", "x1.2 Rune Luck [MAX]", "x14.5 Glory", "x7.75 Wheat", "x68.5 Bread", "x13.5k Thunder", "x3 Hack Points [MAX]"] },
-          { name: "Powerful Chakra", rarity: "Noobinia", chance: "1/7.5SxTg", lvl: "LVL 54", color: "card-purple", stats: ["x11.8 Tier Luck", "x1.75 Tier Bulk [MAX]", "x2 Rune Luck [MAX]", "x1.75 Rune Bulk [MAX]", "x82 Glory", "x11.8 Milk", "x11.8 Egg", "x11.8 Bacon"] },
-          { name: "Powerful Aura", rarity: "Noobinia", chance: "1/50SxTg", lvl: "LVL 34", color: "card-purple", stats: ["x9.5 Tier Luck", "x1.9 Tier Bulk [MAX]", "x2.5 Rune Luck [MAX]", "x2.25 Rune Bulk [MAX]", "x35 Thunder", "x18 Authority", "x11 Colosseum Damage [MAX]", "x11 Colosseum HP [MAX]"] },
-          { name: "Powerful Duelist", rarity: "Noobinia", chance: "1/350SxTg", lvl: "LVL 18", color: "card-slate", stats: ["x6.4 Tier Luck", "x2.35 Tier Bulk", "x1.5 Rune Luck [MAX]", "x1.45 Rune Bulk [MAX]", "x901 Thunder", "x5.5 Hack Points", "x2.8 Wheat", "x10 Bread"] },
-          { name: "Powerful Champion", rarity: "Noobinia", chance: "1/2SpTg", lvl: "LVL 10", color: "card-teal", stats: ["x4.5 Tier Luck", "x2 Tier Bulk", "x1.5 Rune Luck [MAX]", "x2 Rune Bulk [MAX]", "x2k Thunder", "x6 Glory", "x3.5 Colosseum Damage", "x3.5 Colosseum HP"] }
+          { name: "Showdown", rarity: "Basic", chance: "1/200NoQg", lvl: "LVL 145 MAX", color: "card-brown", stats: ["x19.1 Tier Luck [MAX]", "x1.1 Tier Bulk [MAX]", "x1.2 Rune Luck [MAX]", "x15.5 Glory [MAX]", "x8.25 Wheat [MAX]", "x73.5 Bread [MAX]", "x14.5k Thunder [MAX]", "x3 Hack Points [MAX]"] },
+          { name: "Powerful Chakra", rarity: "Noobinial", chance: "1/7.5SxTg", lvl: "LVL 54", color: "card-purple", stats: ["x27 Tier Luck [MAX]", "x1.75 Tier Bulk [MAX]", "x2 Rune Luck [MAX]", "x1.75 Rune Bulk [MAX]", "x196 Glory [MAX]", "x27 Milk [MAX]", "x27 Egg [MAX]", "x27 Bacon [MAX]"] },
+          { name: "Powerful Aura", rarity: "Noobinial", chance: "1/50SxTg", lvl: "LVL 115 MAX", color: "card-purple", stats: ["x29.8 Tier Luck [MAX]", "x1.9 Tier Bulk [MAX]", "x2.5 Rune Luck [MAX]", "x2.25 Rune Bulk [MAX]", "x116 Thunder [MAX]", "x58.5 Authority [MAX]", "x11 Colosseum Damage [MAX]", "x11 Colosseum HP [MAX]"] },
+          { name: "Powerful Duelist", rarity: "Noobinial", chance: "1/350SxTg", lvl: "LVL 65", color: "card-slate", stats: ["x20.5 Tier Luck", "x2.5 Tier Bulk [MAX]", "x1.5 Rune Luck [MAX]", "x1.45 Rune Bulk [MAX]", "x3.25k Thunder", "x17.3 Hack Points", "x7.5 Wheat", "x33.5 Bread"] },
+          { name: "Powerful Champion", rarity: "Noobinial", chance: "1/2SpTg", lvl: "LVL 37", color: "card-teal", stats: ["x14 Tier Luck", "x3 Tier Bulk [MAX]", "x1.5 Rune Luck [MAX]", "x2 Rune Bulk [MAX]", "x7.4k Thunder", "x19.5 Glory", "x6 Colosseum Damage [MAX]", "x6 Colosseum HP [MAX]"] }
         ]
       },
       "Realm 7": {
@@ -1437,7 +1432,7 @@
           { name: "Eternal Sakura", rarity: "Basic", chance: "1/1UQg", lvl: "LVL 180 MAX", color: "card-olive", stats: ["x2.25k Sakura Petals [MAX]", "x811 Oof [MAX]", "x10 Tier Luck [MAX]"] },
           { name: "Cherry Blossom", rarity: "Basic", chance: "1/1QnQg", lvl: "LVL 185 MAX", color: "card-purple", stats: ["x1.39k Sakura Petals [MAX]", "x926 Oof [MAX]", "x6.55 Tier Bulk [MAX]"] },
           { name: "Divine Petals", rarity: "Basic", chance: "1/25sg", lvl: "LVL 100 MAX", color: "card-olive", stats: ["x2.5k Sakura Petals [MAX]", "x1k Oof [MAX]", "x6.5 Rune Bulk [MAX]", "x2.5 Rune Luck [MAX]"] },
-          { name: "Untouchable Sakura", rarity: "Noobinia", chance: "1/10OcTg", lvl: "LVL 3", color: "card-purple", stats: ["x1.75 Rune Bulk [MAX]", "x1.3 Rune Luck", "x1.01 Prism", "x1.3 Tier Luck", "x7 Sakura Petals", "x4.75 Torii Seals", "x3.25 Dojo Scrolls", "x2.5 Spirit Orbs"] }
+          { name: "Untouchable Sakura", rarity: "Noobinial", chance: "1/10OcTg", lvl: "LVL 3", color: "card-purple", stats: ["x1.75 Rune Bulk [MAX]", "x1.3 Rune Luck", "x1.01 Prism", "x1.3 Tier Luck", "x7 Sakura Petals", "x4.75 Torii Seals", "x3.25 Dojo Scrolls", "x2.5 Spirit Orbs"] }
         ],
         "Torii": [
           { name: "Gate", rarity: "Basic", chance: "1/1.01", lvl: "LVL 425 MAX", color: "card-maroon", stats: ["x2.76k Sakura Petals [MAX]", "x107 Oof [MAX]"] },
@@ -1448,9 +1443,9 @@
           { name: "Kami", rarity: "Basic", chance: "1/52.5Tqg", lvl: "LVL 300 MAX", color: "card-slate", stats: ["x826 Sakura Petals [MAX]", "x676 Torii Seals [MAX]", "x451 Oof [MAX]"] },
           { name: "Divine Gate", rarity: "Basic", chance: "1/75Spqg", lvl: "LVL 275 MAX", color: "card-brown", stats: ["x191 Torii Seals [MAX]", "x466 Sakura Petals [MAX]", "x482 Oof [MAX]"] },
           { name: "Torii Lord", rarity: "Basic", chance: "1/120UQg", lvl: "LVL 250 MAX", color: "card-brown", stats: ["x501 Sakura Petals [MAX]", "x51 Torii Seals [MAX]", "x501 Oof [MAX]"] },
-          { name: "Destiny", rarity: "Basic", chance: "1/175QnQg", lvl: "LVL 220", color: "card-maroon", stats: ["x1.3k Sakura Petals", "x496 Oof"] },
-          { name: "The True Path", rarity: "Basic", chance: "1/250sg", lvl: "LVL 151", color: "card-teal", stats: ["x228 Sakura Petals", "x16.1 Torii Seals", "x379 Oof", "x1.14 Prism"] },
-          { name: "Divine Gates", rarity: "Noobinia", chance: "1/75OcTg", lvl: "LVL 1", color: "card-olive", stats: ["x1.35 Rune Bulk", "x1.12 Rune Luck", "x1.01 Prism", "x1.2 Tier Luck", "x7 Sakura Petals", "x4 Torii Seals", "x2.5 Dojo Scrolls", "x2 Spirit Orbs"] }
+          { name: "Destiny", rarity: "Basic", chance: "1/175QnQg", lvl: "LVL 225 MAX", color: "card-maroon", stats: ["x1.33k Sakura Petals [MAX]", "x507 Oof [MAX]"] },
+          { name: "The True Path", rarity: "Basic", chance: "1/250sg", lvl: "LVL 200 MAX", color: "card-teal", stats: ["x301 Sakura Petals [MAX]", "x21 Torii Seals [MAX]", "x501 Oof [MAX]", "x1.2 Prism [MAX]"] },
+          { name: "Divine Gates", rarity: "Noobinial", chance: "1/75OcTg", lvl: "LVL 4", color: "card-olive", stats: ["x2.04 Rune Bulk [MAX]", "x1.48 Rune Luck", "x1.03 Prism", "x1.8 Tier Luck", "x25 Sakura Petals", "x13 Torii Seals", "x7 Dojo Scrolls", "x5 Spirit Orbs"] }
         ],
         "Bushido": [
           { name: "Honor", rarity: "Basic", chance: "1/1.01", lvl: "LVL 850 MAX", color: "card-slate", stats: ["x1.91k Sakura Petals [MAX]", "x1.06k Dojo Scrolls [MAX]", "x851 Oof [MAX]"] },
@@ -1461,9 +1456,9 @@
           { name: "Ronin", rarity: "Basic", chance: "1/200Ocqg", lvl: "LVL 725 MAX", color: "card-purple", stats: ["x109k Sakura Petals [MAX]", "x3.63k Torii Seals [MAX]", "x9.78k Dojo Scrolls [MAX]", "x2.54k Oof [MAX]"] },
           { name: "Shogun", rarity: "Basic", chance: "1/750TQg", lvl: "LVL 158", color: "card-brown", stats: ["x395k Sakura Petals", "x633 Oof", "x26.5k Torii Seals", "x109k Dojo Scrolls"] },
           { name: "Way of the Warrior", rarity: "Basic", chance: "1/2.75OcQg", lvl: "LVL 26", color: "card-olive", stats: ["x1.45k Torii Seals", "x1.77k Dojo Scrolls", "x182k Sakura Petals", "x118 Oof"] },
-          { name: "Fight Strategy", rarity: "Basic", chance: "1/300Usg", lvl: "LVL 1", color: "card-maroon", stats: ["x6 Oof", "x1.05 Tier Luck", "x1.5 Sakura Petals", "x1.25 Torii Seals", "x1.1 Dojo Scrolls", "x1 Prism"] },
-          { name: "Eternal Style", rarity: "Basic", chance: "1/2.5Dsg", lvl: "LVL 1", color: "card-purple", stats: ["x6.5 Oof", "x1.08 Tier Luck", "x2 Sakura Petals", "x1.5 Torii Seals", "x1.25 Dojo Scrolls", "x1 Prism"] },
-          { name: "Ultimate Weapons", rarity: "Noobinia", chance: "1/625OcTg", lvl: "LVL 2", color: "card-maroon", stats: ["x1.8 Rune Bulk", "x1.3 Rune Luck", "x1.02 Prism", "x1.7 Tier Luck", "x31 Sakura Petals", "x15 Torii Seals", "x8 Dojo Scrolls", "x5 Spirit Orbs"] }
+          { name: "Fight Strategy", rarity: "Basic", chance: "1/125Usg", lvl: "LVL 43", color: "card-maroon", stats: ["x216 Oof", "x3.15 Tier Luck", "x22.5 Sakura Petals", "x11.8 Torii Seals", "x5.3 Dojo Scrolls", "x1.05 Prism [MAX]"] },
+          { name: "Eternal Style", rarity: "Basic", chance: "1/1Dsg", lvl: "LVL 27", color: "card-purple", stats: ["x150 Oof", "x3.03 Tier Luck", "x28 Sakura Petals", "x14.5 Torii Seals", "x7.75 Dojo Scrolls", "x1.1 Prism [MAX]"] },
+          { name: "Ultimate Weapons", rarity: "Noobinial", chance: "1/625OcTg", lvl: "LVL 2", color: "card-maroon", stats: ["x1.8 Rune Bulk", "x1.3 Rune Luck", "x1.02 Prism", "x1.7 Tier Luck", "x31 Sakura Petals", "x15 Torii Seals", "x8 Dojo Scrolls", "x5 Spirit Orbs"] }
         ],
         "Oni": [
           { name: "Horn", rarity: "Basic", chance: "1/1.01", lvl: "LVL 100 MAX", color: "card-brown", stats: ["x451 Spirit Orbs [MAX]", "x501 Oof [MAX]"] },
@@ -1476,7 +1471,7 @@
           { name: "Oni King", rarity: "Basic", chance: "1/30NoQg", lvl: "LVL 11", color: "card-maroon", stats: ["x17.5 Torii Seals", "x4.3 Dojo Scrolls", "x3.75 Training XP", "x25.8 Spirit Orbs", "x249 Oof"] },
           { name: "Oni of Darkness", rarity: "Basic", chance: "1/10Dsg", lvl: "LVL 2", color: "card-slate", stats: ["x1.3 Spirit Orbs", "x1.4 Training XP", "x1.6 Torii Seals", "x1.5 Dojo Scrolls", "x51 Oof", "x1.01 Prism", "x1.02 Tier Bulk", "x1.3 Rune Luck"] },
           { name: "Oni of Doom", rarity: "Basic", chance: "1/50Dsg", lvl: "LVL 24", color: "card-green", stats: ["x661 Oof", "x1.1 Prism [MAX]", "x8.19 Spirit Orbs", "x9.4 Training XP", "x11.8 Torii Seals", "x10.6 Dojo Scrolls", "x13 Sakura Petals", "x1.48 Tier Bulk"] },
-          { name: "Oni Supreme", rarity: "Noobinia", chance: "1/5NoTg", lvl: "LVL 1", color: "card-olive", stats: ["x1.5 Rune Bulk", "x1.2 Rune Luck", "x1.02 Prism", "x1.5 Tier Luck", "x51 Sakura Petals", "x23.5 Torii Seals", "x11 Dojo Scrolls", "x5.5 Spirit Orbs"] }
+          { name: "Oni Supreme", rarity: "Noobinial", chance: "1/5NoTg", lvl: "LVL 1", color: "card-olive", stats: ["x1.5 Rune Bulk", "x1.2 Rune Luck", "x1.02 Prism", "x1.5 Tier Luck", "x51 Sakura Petals", "x23.5 Torii Seals", "x11 Dojo Scrolls", "x5.5 Spirit Orbs"] }
         ]
       },
       "Events": {
@@ -1490,9 +1485,9 @@
           { name: "Corner", rarity: "Basic", chance: "1/100Qd", lvl: "LVL 150 MAX", color: "card-brown", stats: ["x5 Goals [MAX]", "x13 Gem [MAX]", "x13 Bread [MAX]", "+300 F.Rune Bulk [MAX]"] },
           { name: "Volley", rarity: "Basic", chance: "1/10Sx", lvl: "LVL 100 MAX", color: "card-purple", stats: ["x41 Goals [MAX]", "x5 Ash [MAX]", "x4 F.Rune Luck [MAX]"] },
           { name: "Header", rarity: "Basic", chance: "1/100No", lvl: "LVL 150 MAX", color: "card-olive", stats: ["x106 Goals [MAX]", "x42.2 Tier Luck [MAX]", "x34.79 Tier Bulk [MAX]", "x4 F.Rune Luck [MAX]", "x9 F.Rune Bulk [MAX]"] },
-          { name: "Finale", rarity: "Noobinia", chance: "1/1Sx", lvl: "LVL 20 MAX", color: "card-brown", stats: ["x25 Goals [MAX]", "x21 Oof [MAX]", "x7 Cash [MAX]", "x17 Fire [MAX]", "x71 F.Rune Bulk [MAX]"] },
-          { name: "Victory", rarity: "Noobinia", chance: "1/100Sx", lvl: "LVL 20 MAX", color: "card-olive", stats: ["x21 Goals [MAX]", "x21 Wheat [MAX]", "x7 Coin [MAX]", "x17 Bread [MAX]", "x16 F.Rune Bulk [MAX]"] },
-          { name: "Iconic", rarity: "Noobinia", chance: "1/2.5Sp", lvl: "LVL 20 MAX", color: "card-teal", stats: ["x36 Goals [MAX]", "x2 Ore Damage [MAX]", "x2 Gem [MAX]", "x3 Ores Stats [MAX]", "x1.2 Prism [MAX]", "x5 F.Rune Bulk [MAX]"] }
+          { name: "Finale", rarity: "Noobinial", chance: "1/1Sx", lvl: "LVL 20 MAX", color: "card-brown", stats: ["x25 Goals [MAX]", "x21 Oof [MAX]", "x7 Cash [MAX]", "x17 Fire [MAX]", "x71 F.Rune Bulk [MAX]"] },
+          { name: "Victory", rarity: "Noobinial", chance: "1/100Sx", lvl: "LVL 20 MAX", color: "card-olive", stats: ["x21 Goals [MAX]", "x21 Wheat [MAX]", "x7 Coin [MAX]", "x17 Bread [MAX]", "x16 F.Rune Bulk [MAX]"] },
+          { name: "Iconic", rarity: "Noobinial", chance: "1/2.5Sp", lvl: "LVL 20 MAX", color: "card-teal", stats: ["x36 Goals [MAX]", "x2 Ore Damage [MAX]", "x2 Gem [MAX]", "x3 Ores Stats [MAX]", "x1.2 Prism [MAX]", "x5 F.Rune Bulk [MAX]"] }
         ],
         "Spooky": [
           { name: "Creepy", rarity: "Basic", chance: "1/1.11", lvl: "LVL 155,000,000 MAX", color: "card-slate", stats: ["x31M Ghost [MAX]"] },
@@ -1504,10 +1499,10 @@
           { name: "Zombie", rarity: "Basic", chance: "1/500M", lvl: "LVL 4,500,000,000 MAX", color: "card-green", stats: ["x3.38B Spooky Oof [MAX]", "x1.12B Ghost [MAX]", "+50 H.Rune Bulk [MAX]"] },
           { name: "Treats", rarity: "Basic", chance: "1/20B", lvl: "LVL 14,000,000,000 MAX", color: "card-purple", stats: ["x7B Spooky Oof [MAX]", "x14B Ghost [MAX]", "+100 H.Rune Bulk [MAX]"] },
           { name: "Spooky", rarity: "Basic", chance: "1/500B", lvl: "LVL 37,500,000,000 MAX", color: "card-slate", stats: ["x46.9B Spooky Oof [MAX]", "x28.1B Ghost [MAX]", "+125 H.Rune Bulk [MAX]", "x1.5 H.Rune Luck [MAX]"] },
-          { name: "Revenant", rarity: "Noobinia", chance: "1/333Qd", lvl: "LVL 65,000,000,000,000 MAX", color: "card-olive", stats: ["x195T Spooky Oof [MAX]", "x65T Ghost [MAX]", "x1.25 Candy Corn [MAX]", "x3.5 H.Rune Bulk [MAX]", "x1.25 H.Rune Luck [MAX]"] },
-          { name: "Lich", rarity: "Noobinia", chance: "1/125Qn", lvl: "LVL 17,000,000,000,000,000 MAX", color: "card-slate", stats: ["x68T Spooky Oof [MAX]", "x51T Ghost [MAX]", "x34T Pumpkin [MAX]", "x1.75 Candy Corn [MAX]", "x12.8T Pumpkin XP [MAX]", "x4.5 H.Rune Bulk [MAX]", "x1.75 H.Rune Luck [MAX]"] },
-          { name: "Necromancer", rarity: "Noobinia", chance: "1/250Sx", lvl: "LVL 1,500,000,000,000,000,000 MAX", color: "card-green", stats: ["x7.5T Spooky Oof [MAX]", "x6T Ghost [MAX]", "x4.5T Pumpkin [MAX]", "x2.5 Candy Corn [MAX]", "x3T Pumpkin XP [MAX]", "x1.5T Sweets [MAX]", "x5.5 H.Rune Bulk [MAX]", "x2.25 H.Rune Luck [MAX]"] },
-          { name: "Banshee", rarity: "Noobinia", chance: "1/5UDe", lvl: "LVL 777,777 MAX", color: "card-teal", stats: ["x7.78M Spooky Oof [MAX]", "x7.78M Ghost [MAX]", "x5.83M Pumpkin [MAX]", "x5.83M Pumpkin XP [MAX]", "x19.39M Sweets [MAX]", "x4.5 Candy Corn [MAX]", "x11.5 H.Rune Bulk [MAX]", "x3 H.Rune Luck [MAX]"] }
+          { name: "Revenant", rarity: "Noobinial", chance: "1/333Qd", lvl: "LVL 65,000,000,000,000 MAX", color: "card-olive", stats: ["x195T Spooky Oof [MAX]", "x65T Ghost [MAX]", "x1.25 Candy Corn [MAX]", "x3.5 H.Rune Bulk [MAX]", "x1.25 H.Rune Luck [MAX]"] },
+          { name: "Lich", rarity: "Noobinial", chance: "1/125Qn", lvl: "LVL 17,000,000,000,000,000 MAX", color: "card-slate", stats: ["x68T Spooky Oof [MAX]", "x51T Ghost [MAX]", "x34T Pumpkin [MAX]", "x1.75 Candy Corn [MAX]", "x12.8T Pumpkin XP [MAX]", "x4.5 H.Rune Bulk [MAX]", "x1.75 H.Rune Luck [MAX]"] },
+          { name: "Necromancer", rarity: "Noobinial", chance: "1/250Sx", lvl: "LVL 1,500,000,000,000,000,000 MAX", color: "card-green", stats: ["x7.5T Spooky Oof [MAX]", "x6T Ghost [MAX]", "x4.5T Pumpkin [MAX]", "x2.5 Candy Corn [MAX]", "x3T Pumpkin XP [MAX]", "x1.5T Sweets [MAX]", "x5.5 H.Rune Bulk [MAX]", "x2.25 H.Rune Luck [MAX]"] },
+          { name: "Banshee", rarity: "Noobinial", chance: "1/5UDe", lvl: "LVL 777,777 MAX", color: "card-teal", stats: ["x7.78M Spooky Oof [MAX]", "x7.78M Ghost [MAX]", "x5.83M Pumpkin [MAX]", "x5.83M Pumpkin XP [MAX]", "x19.39M Sweets [MAX]", "x4.5 Candy Corn [MAX]", "x11.5 H.Rune Bulk [MAX]", "x3 H.Rune Luck [MAX]"] }
         ],
         "Pumpkin": [
           { name: "Nightfall", rarity: "Basic", chance: "1/1.01", lvl: "LVL 12,500,000 MAX", color: "card-slate", stats: ["x1.88M Spooky Oof [MAX]", "x6.25M Ghost [MAX]", "x6.25M Pumpkin [MAX]"] },
@@ -1519,10 +1514,10 @@
           { name: "Coven", rarity: "Basic", chance: "1/1Qn", lvl: "LVL 160,000,000,000 MAX", color: "card-purple", stats: ["x80B Sweets [MAX]", "x480B Pumpkin XP [MAX]", "x1.3 H.Rune Bulk [MAX]", "x1.3 H.Rune Luck [MAX]"] },
           { name: "Cobweb", rarity: "Basic", chance: "1/20Qn", lvl: "LVL 315,000,000,000 MAX", color: "card-slate", stats: ["x315B Spooky Oof [MAX]", "x158B Pumpkin XP [MAX]", "x394B Pumpkin [MAX]", "x189B Sweets [MAX]", "x1.75 H.Rune Bulk [MAX]", "x1.75 H.Rune Luck [MAX]"] },
           { name: "Scarecrow", rarity: "Basic", chance: "1/400Qn", lvl: "LVL 415,000,000,000 MAX", color: "card-maroon", stats: ["x249B Ghost [MAX]", "x415B Pumpkin XP [MAX]", "x311B Pumpkin [MAX]", "x332B Sweets [MAX]", "x3 H.Rune Bulk [MAX]", "x3 H.Rune Luck [MAX]"] },
-          { name: "Coffin", rarity: "Noobinia", chance: "1/6.5Qn", lvl: "LVL 45,000,000,000,000 MAX", color: "card-olive", stats: ["x180T Spooky Oof [MAX]", "x90T Ghost [MAX]", "x33.79T Pumpkin [MAX]", "x1.5 Candy Corn [MAX]", "x4 H.Rune Bulk [MAX]", "x1.5 H.Rune Luck [MAX]"] },
-          { name: "Witch Fire", rarity: "Noobinia", chance: "1/5Sx", lvl: "LVL 7,500,000,000,000 MAX", color: "card-purple", stats: ["x37.5T Spooky Oof [MAX]", "x30T Ghost [MAX]", "x22.5T Pumpkin [MAX]", "x2 Candy Corn [MAX]", "x15T Pumpkin XP [MAX]", "x7.5T Sweets [MAX]", "x5 H.Rune Bulk [MAX]", "x2 H.Rune Luck [MAX]"] },
-          { name: "Ghost Rider", rarity: "Noobinia", chance: "1/25Sp", lvl: "LVL 360,000,000,000,000 MAX", color: "card-maroon", stats: ["x4.5T Spooky Oof [MAX]", "x3.6T Ghost [MAX]", "x2.7T Pumpkin [MAX]", "x3 Candy Corn [MAX]", "x1.8T Pumpkin XP [MAX]", "x900B Sweets [MAX]", "x11 H.Rune Bulk [MAX]", "x1.2 Prism [MAX]"] },
-          { name: "Headless Horseman", rarity: "Noobinia", chance: "1/200DDe", lvl: "LVL 2,500 MAX", color: "card-brown", stats: ["x125k Spooky Oof [MAX]", "x125k Ghost [MAX]", "x62.5k Pumpkin [MAX]", "x7.5 H.Rune Speed [MAX]", "x250k Sweets [MAX]", "x251 Candy Corn [MAX]", "x18.5 H.Rune Bulk [MAX]", "x10 H.Rune Luck [MAX]"] }
+          { name: "Coffin", rarity: "Noobinial", chance: "1/6.5Qn", lvl: "LVL 45,000,000,000,000 MAX", color: "card-olive", stats: ["x180T Spooky Oof [MAX]", "x90T Ghost [MAX]", "x33.79T Pumpkin [MAX]", "x1.5 Candy Corn [MAX]", "x4 H.Rune Bulk [MAX]", "x1.5 H.Rune Luck [MAX]"] },
+          { name: "Witch Fire", rarity: "Noobinial", chance: "1/5Sx", lvl: "LVL 7,500,000,000,000 MAX", color: "card-purple", stats: ["x37.5T Spooky Oof [MAX]", "x30T Ghost [MAX]", "x22.5T Pumpkin [MAX]", "x2 Candy Corn [MAX]", "x15T Pumpkin XP [MAX]", "x7.5T Sweets [MAX]", "x5 H.Rune Bulk [MAX]", "x2 H.Rune Luck [MAX]"] },
+          { name: "Ghost Rider", rarity: "Noobinial", chance: "1/25Sp", lvl: "LVL 360,000,000,000,000 MAX", color: "card-maroon", stats: ["x4.5T Spooky Oof [MAX]", "x3.6T Ghost [MAX]", "x2.7T Pumpkin [MAX]", "x3 Candy Corn [MAX]", "x1.8T Pumpkin XP [MAX]", "x900B Sweets [MAX]", "x11 H.Rune Bulk [MAX]", "x1.2 Prism [MAX]"] },
+          { name: "Headless Horseman", rarity: "Noobinial", chance: "1/200DDe", lvl: "LVL 2,500 MAX", color: "card-brown", stats: ["x125k Spooky Oof [MAX]", "x125k Ghost [MAX]", "x62.5k Pumpkin [MAX]", "x7.5 H.Rune Speed [MAX]", "x250k Sweets [MAX]", "x251 Candy Corn [MAX]", "x18.5 H.Rune Bulk [MAX]", "x10 H.Rune Luck [MAX]"] }
         ],
         "Witch": [
           { name: "Broomstick", rarity: "Basic", chance: "1/1.01", lvl: "LVL 2,750 MAX", color: "card-brown", stats: ["x2.06k Pumpkin [MAX]", "x8.25k Pumpkin XP [MAX]", "x689 Sweets [MAX]", "x1.38k Dark Magic [MAX]"] },
@@ -1534,9 +1529,9 @@
           { name: "Moonhex", rarity: "Basic", chance: "1/30DDe", lvl: "LVL 95,000 MAX", color: "card-olive", stats: ["x119k Ghost [MAX]", "x95k Spooky Oof [MAX]", "x71.3k Pumpkin [MAX]", "x47.5k Pumpkin XP [MAX]", "x23.79k Sweets [MAX]", "x9.5k Dark Magic [MAX]"] },
           { name: "Spell Book", rarity: "Basic", chance: "1/240DDe", lvl: "LVL 111,111 MAX", color: "card-purple", stats: ["x111k Spells [MAX]", "x111k Spooky Oof [MAX]", "x11.1k Spell Luck [MAX]", "x2.22k Spell Bulk [MAX]", "x556k Sweets [MAX]", "x556k Pumpkin [MAX]", "x55.59k Dark Magic [MAX]", "+60k H.Rune Bulk [MAX]"] },
           { name: "Covenmist", rarity: "Basic", chance: "1/1.75TDe", lvl: "LVL 125,000 MAX", color: "card-maroon", stats: ["x188k Spells [MAX]", "x250k Spooky Oof [MAX]", "x25k Spell Luck [MAX]", "x6.25k Spell Bulk [MAX]", "x1.25M Sweets [MAX]", "x938k Pumpkin [MAX]", "x125k Dark Magic [MAX]", "+90k H.Rune Bulk [MAX]"] },
-          { name: "Hagshadow", rarity: "Noobinia", chance: "1/75De", lvl: "LVL 19,500,000 MAX", color: "card-olive", stats: ["x6.25 Candy Corn [MAX]", "x293M Spooky Oof [MAX]", "x975k Eyeballs [MAX]", "x11 Spell Bulk [MAX]", "x9.75M Spell Luck [MAX]", "x58.5M Spells [MAX]", "x29.3M Dark Magic [MAX]", "x8 H.Rune Bulk [MAX]"] },
-          { name: "Witchbane", rarity: "Noobinia", chance: "1/750UDe", lvl: "LVL 60,000 MAX", color: "card-purple", stats: ["x4.5 Candy Corn [MAX]", "x3M Spooky Oof [MAX]", "x601 Item Generator Amount [MAX]", "x6 Spell Bulk [MAX]", "x300k Spell Luck [MAX]", "x600k Spells [MAX]", "x1.2M Dark Magic [MAX]", "x15 H.Rune Bulk [MAX]"] },
-          { name: "Eldritch", rarity: "Noobinia", chance: "1/150TDe", lvl: "LVL 100 MAX", color: "card-green", stats: ["x51 Candy Corn [MAX]", "x5 H.Rune Speed [MAX]", "x6 Item Generator Amount [MAX]", "x2 Spell Bulk [MAX]", "x1k Spell Luck [MAX]", "x10k Spells [MAX]", "x20k Dark Magic [MAX]", "x36 H.Rune Bulk [MAX]"] }
+          { name: "Hagshadow", rarity: "Noobinial", chance: "1/75De", lvl: "LVL 19,500,000 MAX", color: "card-olive", stats: ["x6.25 Candy Corn [MAX]", "x293M Spooky Oof [MAX]", "x975k Eyeballs [MAX]", "x11 Spell Bulk [MAX]", "x9.75M Spell Luck [MAX]", "x58.5M Spells [MAX]", "x29.3M Dark Magic [MAX]", "x8 H.Rune Bulk [MAX]"] },
+          { name: "Witchbane", rarity: "Noobinial", chance: "1/750UDe", lvl: "LVL 60,000 MAX", color: "card-purple", stats: ["x4.5 Candy Corn [MAX]", "x3M Spooky Oof [MAX]", "x601 Item Generator Amount [MAX]", "x6 Spell Bulk [MAX]", "x300k Spell Luck [MAX]", "x600k Spells [MAX]", "x1.2M Dark Magic [MAX]", "x15 H.Rune Bulk [MAX]"] },
+          { name: "Eldritch", rarity: "Noobinial", chance: "1/150TDe", lvl: "LVL 100 MAX", color: "card-green", stats: ["x51 Candy Corn [MAX]", "x5 H.Rune Speed [MAX]", "x6 Item Generator Amount [MAX]", "x2 Spell Bulk [MAX]", "x1k Spell Luck [MAX]", "x10k Spells [MAX]", "x20k Dark Magic [MAX]", "x36 H.Rune Bulk [MAX]"] }
         ],
         "Thanksgiving": [
           { name: "Harvest", rarity: "Basic", chance: "1/1.05", lvl: "LVL 225 MAX", color: "card-brown", stats: ["x79.7 Turkey Oof [MAX]"] },
@@ -1545,8 +1540,8 @@
           { name: "Gravy", rarity: "Basic", chance: "1/500k", lvl: "LVL 175 MAX", color: "card-brown", stats: ["+50 T.Rune Bulk [MAX]", "x1.75k Turkey Oof [MAX]", "x614 Feathers [MAX]", "x3 Turkey Damage [MAX]"] },
           { name: "Pilgrim", rarity: "Basic", chance: "1/15M", lvl: "LVL 225 MAX", color: "card-purple", stats: ["x2.7k Turkey Oof [MAX]", "x282 Feathers [MAX]", "+100 T.Rune Bulk [MAX]"] },
           { name: "Maple", rarity: "Basic", chance: "1/850M", lvl: "LVL 225 MAX", color: "card-brown", stats: ["x1.58k Turkey Oof [MAX]", "x395 Feathers [MAX]", "x2 Turkey Damage [MAX]", "+100 T.Rune Bulk [MAX]"] },
-          { name: "Harvest King", rarity: "Noobinia", chance: "1/1Qn", lvl: "LVL 49", color: "card-olive", stats: ["x246 Turkey Oof", "x25.5 Turkey Damage", "x74.5 Feathers", "x3.45 Pies", "x3.5 T.Rune Bulk [MAX]", "x1.25 T.Rune Luck [MAX]"] },
-          { name: "Harvest Lord", rarity: "Noobinia", chance: "1/200Qn", lvl: "LVL 6", color: "card-brown", stats: ["x151 Turkey Oof", "x10 Turkey Damage", "x61 Feathers", "x3.1 Pies", "x6 T.Rune Bulk [MAX]", "x1.75 T.Rune Luck [MAX]", "x1.3 Glory", "x1.3 Oof"] }
+          { name: "Harvest King", rarity: "Noobinial", chance: "1/1Qn", lvl: "LVL 49", color: "card-olive", stats: ["x246 Turkey Oof", "x25.5 Turkey Damage", "x74.5 Feathers", "x3.45 Pies", "x3.5 T.Rune Bulk [MAX]", "x1.25 T.Rune Luck [MAX]"] },
+          { name: "Harvest Lord", rarity: "Noobinial", chance: "1/200Qn", lvl: "LVL 51", color: "card-brown", stats: ["x1.28K Turkey Oof", "x77.5 Turkey Damage", "x511 Feathers", "x18.8 Pies", "x8.5 T.Rune Bulk [MAX]", "x1.75 T.Rune Luck [MAX]", "x1.5 Glory [MAX]", "x1.75 Oof [MAX]"] }
         ],
         "Turkey": [
           { name: "Gobbler", rarity: "Basic", chance: "1/1.01", lvl: "LVL 60 MAX", color: "card-green", stats: ["x73 Turkey Oof [MAX]", "x2.5 Pies [MAX]"] },
@@ -1557,16 +1552,47 @@
           { name: "Turkey Lord", rarity: "Basic", chance: "1/35T", lvl: "LVL 75 MAX", color: "card-teal", stats: ["x46 Feathers [MAX]", "+200 T.Rune Bulk [MAX]", "x38.5 Turkey Oof [MAX]"] },
           { name: "Eternal Feast", rarity: "Basic", chance: "1/750T", lvl: "LVL 65 MAX", color: "card-brown", stats: ["x131 Feathers [MAX]", "x33.5 Turkey Damage [MAX]", "x66 Turkey Oof [MAX]"] },
           { name: "Harvest Crown", rarity: "Basic", chance: "1/15Qd", lvl: "LVL 50 MAX", color: "card-olive", stats: ["x176 Feathers [MAX]", "x6 Turkey Damage [MAX]", "x126 Turkey Oof [MAX]", "+350 T.Rune Bulk [MAX]"] },
-          { name: "Thanksgiving", rarity: "Noobinia", chance: "1/12.5Qn", lvl: "LVL 56", color: "card-olive", stats: ["x561 Turkey Oof", "x57 Turkey Damage", "x281 Feathers", "x12.2 Pies", "x4.75 T.Rune Bulk [MAX]", "x1.5 T.Rune Luck [MAX]"] },
-          { name: "Gratitude", rarity: "Noobinia", chance: "1/3.5Sx", lvl: "LVL 5", color: "card-purple", stats: ["x251 Turkey Oof", "x13.5 Turkey Damage", "x76 Feathers", "x3.5 Pies", "x7.25 T.Rune Bulk [MAX]", "x2 T.Rune Luck [MAX]", "x1.05 Prism [MAX]", "x1.1 Rune Bulk"] }
+          { name: "Thanksgiving", rarity: "Noobinial", chance: "1/12.5Qn", lvl: "LVL 56", color: "card-olive", stats: ["x561 Turkey Oof", "x57 Turkey Damage", "x281 Feathers", "x12.2 Pies", "x4.75 T.Rune Bulk [MAX]", "x1.5 T.Rune Luck [MAX]"] },
+          { name: "Gratitude", rarity: "Noobinial", chance: "1/3.5Sx", lvl: "LVL 15", color: "card-purple", stats: ["x751 Turkey Oof", "x38.5 Turkey Damage", "x226 Feathers", "x8.5 Pies", "x15 T.Rune Bulk [MAX]", "x2 T.Rune Luck [MAX]", "x1.05 Prism [MAX]", "x1.2 Rune Bulk [MAX]"] }
         ]
       },
-      "Others": {
-        "Minions": [],
-        "Equipment": [],
-        "Omamori": []
-      }
+      "Equipment": {},
+      "Minions": {},
+      "Omamori": {},
+      "Codes": {},
+      "Updates": {}
     };
+
+    
+    const CODES_DATA = [
+      { code: "ARIGATOGOZAIMASU", tag: "Realm 7" },
+      { code: "REALM7ISHERE", tag: "Realm 7" },
+      { code: "JAPANWORLD", tag: "Realm 7" },
+      { code: "BAZALRIGHT", tag: "" },
+      { code: "GetBetterSon", tag: "" },
+      { code: "YouFoundMe", tag: "" },
+      { code: "HAPPYTHANKSGIVING", tag: "Event" },
+      { code: "HAPPYSHUTDOWN", tag: "" },
+      { code: "SHUTDOWNSORRY", tag: "" },
+      { code: "MINIUPDATEAGAIN", tag: "" },
+      { code: "HAPPYHALLOWEEN2!", tag: "Event" },
+      { code: "CHANGESSHUTDOWN", tag: "" },
+      { code: "HAPPYHALLOWEEN!", tag: "Event" },
+      { code: "ZEUSAPPEARED", tag: "Realm 6" },
+      { code: "SUMMONGHOULAXGOD", tag: "" },
+      { code: "FIXINGSTUFF", tag: "" },
+      { code: "ANOTHERMINIUPDATE", tag: "" },
+      { code: "YINYANG", tag: "Realm 4" },
+      { code: "UPDATEFIX", tag: "" },
+      { code: "UNDERWATERISFINALLYHERE", tag: "Realm 5" },
+      { code: "MASTERIESAREHERE!", tag: "" },
+      { code: "SPACEREALMISOUT!", tag: "Realm 4" },
+      { code: "500KGROUPMEMBERS!!!", tag: "" },
+      { code: "FOOTBALLEVENT", tag: "Event" },
+      { code: "LABUPDATE", tag: "" },
+      { code: "RELEASE", tag: "" },
+      { code: "THANKS4JOINING", tag: "" }
+    ];
 
     const CREATOR_CONFIG = {
       robloxNick: "Csawa10109v1",
@@ -1578,88 +1604,88 @@
 
     const UI_TEXT = {
       ru: {
-        searchPlaceholder: "Поиск руны или стата...",
-        metaPill: "Wiki • Realms 1–7 + Events",
-        codesTitle: "🎁 Active Codes (Redeem in Shop)",
-        codesBadge: "27 Active • Click to Copy",
-        codesHint: "Нажми на код, чтобы скопировать • Updated: Thanksgiving / Realm 7",
-        selectRealm: "Выбери мир или категорию (Realm / Events)",
+        searchPlaceholder: "Поиск: руна, предмет, миньон, код...",
+        selectRealm: "Навигация: Миры и разделы",
         eventsBtnLabel: "Events",
-        othersBtnLabel: "Others",
         supportBtnLabel: "Support",
-        selectTab: "Выбери вкладку",
-        selectEventTab: "Выбери ивент (Категория Events)",
-        eventBannerHtml: "<strong>Категория Events:</strong> выбери нужный ивент выше — <strong>Football</strong>, <strong>Spooky</strong>, <strong>Pumpkin</strong>, <strong>Witch</strong>, <strong>Thanksgiving</strong> или <strong>Turkey</strong>.",
-        eventCount: (eventsCount, totalRunes) => `Ивентов: ${eventsCount} • Всего ивентовых рун: ${totalRunes}`,
-        boardHint: "Показаны значения со скринов и документов (включая [MAX] и текущие уровни)",
+        selectTab: "Локация / Капсула",
+        selectEventTab: "Ивент",
+        eventBannerHtml: "<strong>Events:</strong> выбери ивент — <strong>Football</strong>, <strong>Spooky</strong>, <strong>Pumpkin</strong>, <strong>Witch</strong>, <strong>Thanksgiving</strong> или <strong>Turkey</strong>.",
+        eventCount: (eventsCount, totalRunes) => `${eventsCount} ивентов • ${totalRunes} рун`,
         runesWord: "Runes",
-        emptyTab: (q) => `Ничего не найдено по запросу «${q}» в этой вкладке.`,
+        emptyTab: (q) => `По запросу «${q}» ничего не найдено.`,
         statusOnline: "В сети",
         statusOffline: "Не в сети",
         discordBtn: "Discord",
-        discordNote: "(связь с создателем обращайтесь если нашли багги ),",
-        discordCopied: (tag) => `Открыт Discord • Ник для инвайта скопирован: ${tag}`,
+        discordNote: "Нашли баг или неточность в статах? Напишите в Discord:",
+        discordCopied: (tag) => `Ник скопирован: ${tag}`,
         creatorBadge: "Creator",
-        creatorRobloxLabel: "Roblox ник: Csawa10109v1",
-        creatorDesc: "Нажми кнопку Discord, чтобы открыть ссылку и скопировать ник suprem_ta6letka для отправки инвайта в друзья.",
-        discordPending: "Переход по ссылке Discord выполнен.",
-        toggleStatusBtn: "Переключить статус сети",
+        creatorRobloxLabel: "Roblox: Csawa10109v1",
+        discordPending: "Переход в Discord выполнен.",
         creatorBoardTitle: "",
-        creatorBoardHint: "",
-        petsTitle: "Pets",
+        petsTitle: "Minions",
         petFilterAll: "All",
-        petFilterSecret: "Secret Minions",
-        petFilterDivine: "Divine Minions",
+        petFilterSecret: "Secret",
+        petFilterDivine: "Divine",
         petFilterGiveaway: "Giveaway (Pack 2)",
         petFilterDev: "Developer (Pack 1)",
-        petChancePrefix: "Chance:",
+        petChancePrefix: "Шанс:",
         eqTitle: "Equipment",
-        eqEmpty: (q) => `Ничего не найдено по запросу «${q}» в Equipment.`,
+        eqFilterAll: "All",
+        eqFilterExpedition: "Expeditions",
+        eqFilterShop: "Market & Bundles",
+        eqFilterGarden: "Garden Incremental",
+        eqEmpty: (q) => `По запросу «${q}» в Equipment ничего не найдено.`,
         omamoriTitle: "Omamori",
-        omamoriEmpty: (q) => `Ничего не найдено по запросу «${q}» в Omamori.`,
-        realm7Soon: "🚧 Информация по Realm 7 появится сразу после выхода следующего обновления!"
+        omamoriEmpty: (q) => `По запросу «${q}» в Omamori ничего не найдено.`,
+        codesTitle: "Active Codes",
+        codesSubnote: "Вводятся в игровом магазине (Shop). Нажми на карточку, чтобы скопировать код.",
+        codesEmpty: (q) => `Код по запросу «${q}» не найден.`,
+        codeCopyHint: "Copy",
+        updatesTitle: "Updates & Changelog",
+        updatesSubnote: "История обновлений и патчей Noob Incremental. Нажми на код, чтобы скопировать."
       },
       en: {
-        searchPlaceholder: "Search rune or stat...",
-        metaPill: "Wiki • Realms 1–7 + Events",
-        codesTitle: "🎁 Active Codes (Redeem in Shop)",
-        codesBadge: "27 Active • Click to Copy",
-        codesHint: "Click a code to copy • Updated: Thanksgiving / Realm 7",
-        selectRealm: "Select world or category (Realm / Events)",
+        searchPlaceholder: "Search runes, items, minions, codes...",
+        selectRealm: "Navigation: Realms & Sections",
         eventsBtnLabel: "Events",
-        othersBtnLabel: "Others",
         supportBtnLabel: "Support",
-        selectTab: "Select tab",
-        selectEventTab: "Select event (Events category)",
-        eventBannerHtml: "<strong>Events category:</strong> choose an event above — <strong>Football</strong>, <strong>Spooky</strong>, <strong>Pumpkin</strong>, <strong>Witch</strong>, <strong>Thanksgiving</strong>, or <strong>Turkey</strong>.",
-        eventCount: (eventsCount, totalRunes) => `Events: ${eventsCount} • Total event runes: ${totalRunes}`,
-        boardHint: "Showing values from screenshots and docs (including [MAX] and current levels)",
+        selectTab: "Location / Rune Capsule",
+        selectEventTab: "Event",
+        eventBannerHtml: "<strong>Events:</strong> select an event — <strong>Football</strong>, <strong>Spooky</strong>, <strong>Pumpkin</strong>, <strong>Witch</strong>, <strong>Thanksgiving</strong>, or <strong>Turkey</strong>.",
+        eventCount: (eventsCount, totalRunes) => `${eventsCount} events • ${totalRunes} runes`,
         runesWord: "Runes",
-        emptyTab: (q) => `Nothing found for "${q}" in this tab.`,
+        emptyTab: (q) => `Nothing found for "${q}".`,
         statusOnline: "Online",
         statusOffline: "Offline",
         discordBtn: "Discord",
-        discordNote: "(contact the creator, reach out if you found bugs),",
-        discordCopied: (tag) => `Opening Discord • Invite username copied: ${tag}`,
+        discordNote: "Found a bug or outdated stat? Message on Discord:",
+        discordCopied: (tag) => `Copied username: ${tag}`,
         creatorBadge: "Creator",
-        creatorRobloxLabel: "Roblox handle: Csawa10109v1",
-        creatorDesc: "Click Discord to open the link and copy suprem_ta6letka to send a friend invite.",
-        discordPending: "Discord link opened.",
-        toggleStatusBtn: "Toggle online status",
+        creatorRobloxLabel: "Roblox: Csawa10109v1",
+        discordPending: "Opened Discord link.",
         creatorBoardTitle: "",
-        creatorBoardHint: "",
-        petsTitle: "Pets",
+        petsTitle: "Minions",
         petFilterAll: "All",
-        petFilterSecret: "Secret Minions",
-        petFilterDivine: "Divine Minions",
+        petFilterSecret: "Secret",
+        petFilterDivine: "Divine",
         petFilterGiveaway: "Giveaway (Pack 2)",
         petFilterDev: "Developer (Pack 1)",
         petChancePrefix: "Chance:",
         eqTitle: "Equipment",
+        eqFilterAll: "All",
+        eqFilterExpedition: "Expeditions",
+        eqFilterShop: "Market & Bundles",
+        eqFilterGarden: "Garden Incremental",
         eqEmpty: (q) => `Nothing found for "${q}" in Equipment.`,
         omamoriTitle: "Omamori",
         omamoriEmpty: (q) => `Nothing found for "${q}" in Omamori.`,
-        realm7Soon: "🚧 Realm 7 info will be added right after the next update releases!"
+        codesTitle: "Active Codes",
+        codesSubnote: "Redeem in the in-game Shop. Click any code card to copy.",
+        codesEmpty: (q) => `No code matching "${q}".`,
+        codeCopyHint: "Copy",
+        updatesTitle: "Updates & Changelog",
+        updatesSubnote: "Noob Incremental update and patch history. Click any code badge to copy."
       }
     };
 
@@ -1726,7 +1752,7 @@
     }
 
     function isMaxRune(item) {
-      return / MAX /i.test(String(item.lvl || ""));
+      return /\bMAX\b/i.test(String(item.lvl || ""));
     }
 
     function parseLevelNumber(lvlText) {
@@ -1941,6 +1967,28 @@
       },
       {
         group: 'secret',
+        name: 'Reaper',
+        chance: '',
+        source: 'Halloween Capsule Inside Halloween Event',
+        img: './pets/reaper.png',
+        stats: [
+          { text: 'x12 Spell Luck', color: '#22c55e' },
+          { text: 'x61.5 Pumpkin XP', color: '#eab308' },
+          { text: 'x221 Ghost', color: '#60a5fa' },
+          { text: 'x20.3 Spells', color: '#22c55e' },
+          { text: 'x1.17 H.Rune Bulk', color: '#f59e0b' },
+          { text: 'x61.5 Pumpkin', color: '#ea580c' },
+          { text: 'x6.5 Spell Bulk', color: '#84cc16' },
+          { text: 'x9.25 Dark Magic', color: '#a855f7' },
+          { text: 'x1.11 Item Generator Amount', color: '#f97316' },
+          { text: 'x1.11 Candy Corn', color: '#f59e0b' },
+          { text: 'x1.17 H.Rune Luck', color: '#4ade80' },
+          { text: 'x34 Sweets', color: '#c084fc' },
+          { text: 'x249 Spooky Oof', color: '#cbd5e1' }
+        ]
+      },
+      {
+        group: 'secret',
         name: 'Ghostdeer',
         chance: '1/25k',
         source: 'Halloween Capsule Inside Halloween Event',
@@ -2086,7 +2134,7 @@
       {
         group: 'divine',
         name: 'Zero Two',
-        chance: '1/250b',
+        chance: '1/100B',
         source: 'Shrine Capsule in Realm 7',
         img: './pets/Zero Two.png',
         stats: [
@@ -2107,6 +2155,24 @@
           { text: 'x3.2 Fire', color: '#ef4444' },
           { text: 'x72.5 Sakura Petals', color: '#f472b6' },
           { text: 'x3.2 Spirit Orbs', color: '#4ade80' }
+        ]
+      },
+      {
+        group: 'secret',
+        name: 'Kaniki',
+        chance: '',
+        source: 'Shrine Capsule in Realm 7',
+        img: './pets/Kaniki.png',
+        stats: [
+          { text: 'x7.88 Training XP', color: '#60a5fa' },
+          { text: 'x2.76 Rune Speed', color: '#38bdf8' },
+          { text: 'x1.61 Prism', color: '#22d3ee' },
+          { text: 'x1.1k Oof', color: '#facc15' },
+          { text: 'x20.3 Torii Seals', color: '#ef4444' },
+          { text: 'x12 Dojo Scrolls', color: '#d6b48a' },
+          { text: 'x34 Sakura Petals', color: '#f472b6' },
+          { text: 'x1.55 Spirit Orbs', color: '#4ade80' },
+          { text: 'x5.4 Rune Bulk', color: '#f59e0b' }
         ]
       },
       {
@@ -2332,7 +2398,7 @@
 
       const titleEl = document.createElement("div");
       titleEl.className = "pets-title";
-      titleEl.textContent = t.petsTitle || "Pets";
+      titleEl.textContent = (t.petsTitle || "Minions") + " (" + PETS_DATA.length + ")";
       header.appendChild(titleEl);
 
       const filters = document.createElement("div");
@@ -2340,8 +2406,8 @@
 
       const filterDefs = [
         { group: "all", label: t.petFilterAll || "All" },
-        { group: "secret", label: t.petFilterSecret || "Secret Minions" },
-        { group: "divine", label: t.petFilterDivine || "Divine Minions" },
+        { group: "secret", label: t.petFilterSecret || "Secret" },
+        { group: "divine", label: t.petFilterDivine || "Divine" },
         { group: "giveaway", label: t.petFilterGiveaway || "Giveaway (Pack 2)" },
         { group: "dev", label: t.petFilterDev || "Developer (Pack 1)" }
       ];
@@ -2350,31 +2416,61 @@
       const petsGrid = document.createElement("div");
       petsGrid.className = "pets-grid";
 
+      function getPetCardVariant(group) {
+        if (group === "secret") return " is-secret";
+        if (group === "divine") return " is-divine";
+        if (group === "giveaway") return " is-giveaway";
+        if (group === "dev") return " is-dev";
+        return "";
+      }
+
+      function getPetBadgeLabel(group) {
+        if (group === "secret") return "Secret";
+        if (group === "divine") return "Divine";
+        if (group === "giveaway") return "Giveaway";
+        if (group === "dev") return "Developer";
+        return "Realm 7";
+      }
+
       function drawPetsCards() {
-        const list = currentGroup === "all"
-          ? PETS_DATA
-          : PETS_DATA.filter(function (p) { return p.group === currentGroup; });
+        const q = searchQuery.trim().toLowerCase();
+        const list = PETS_DATA.filter(function (p) {
+          const groupOk = currentGroup === "all" || p.group === currentGroup;
+          if (!groupOk) return false;
+          if (!q) return true;
+          return (
+            p.name.toLowerCase().includes(q) ||
+            (p.source || "").toLowerCase().includes(q) ||
+            (p.chance || "").toLowerCase().includes(q) ||
+            (p.stats || []).some(function (s) {
+              return String(s.text || s).toLowerCase().includes(q);
+            })
+          );
+        });
+
+        if (list.length === 0) {
+          petsGrid.innerHTML = `<div class="empty-state">${t.emptyTab(searchQuery)}</div>`;
+          return;
+        }
 
         petsGrid.innerHTML = list.map(function (pet) {
           const chanceHtml = pet.chance
-            ? `<span class="pet-chance">${t.petChancePrefix || "Chance:"} ${pet.chance}</span>`
+            ? `<div class="item-chance">${pet.chance}</div>`
             : "";
-          const sourceHtml = pet.source
-            ? `<span class="pet-source">${pet.source}</span>`
-            : "";
+          const sourceHtml = pet.source || "";
           const statsHtml = (pet.stats || []).map(function (s) {
-            if (typeof s === "string") {
-              return `<div>${s}</div>`;
-            }
+            if (typeof s === "string") return `<div>${s}</div>`;
             const styleAttr = s.color ? ` style="color: ${s.color};"` : "";
             return `<div${styleAttr}>${s.text}</div>`;
           }).join("");
 
           return `
-            <article class="pet-card">
-              <div class="pet-top-meta">${chanceHtml}${sourceHtml}</div>
-              <img class="pet-portrait" src="${pet.img}" alt="${pet.name}" loading="lazy">
+            <article class="pet-card${getPetCardVariant(pet.group)}">
+              <span class="item-badge">${getPetBadgeLabel(pet.group)}</span>
               <div class="pet-name">${pet.name}</div>
+              ${chanceHtml}
+              <img class="card-portrait" src="${pet.img}" alt="${pet.name}" loading="lazy">
+              <div class="item-source">${sourceHtml}</div>
               <div class="pet-stats">${statsHtml}</div>
             </article>
           `;
@@ -2694,6 +2790,8 @@
       }
     ];
 
+    let currentEqCategory = "all";
+
     function renderEquipmentSection(grid, t) {
       const wrap = document.createElement("div");
       wrap.style.gridColumn = "1 / -1";
@@ -2704,17 +2802,35 @@
 
       const titleEl = document.createElement("div");
       titleEl.className = "eq-title";
-      titleEl.textContent = t.eqTitle || "Equipment";
+      titleEl.textContent = (t.eqTitle || "Equipment") + " (" + EQUIPMENT_DATA.length + ")";
       header.appendChild(titleEl);
 
-      wrap.appendChild(header);
+      const filters = document.createElement("div");
+      filters.className = "eq-filters";
+
+      const filterDefs = [
+        { key: "all", label: t.eqFilterAll || "All" },
+        { key: "expedition", label: t.eqFilterExpedition || "Expeditions" },
+        { key: "shop", label: t.eqFilterShop || "Market & Bundles" },
+        { key: "garden", label: t.eqFilterGarden || "Garden Incremental" }
+      ];
 
       const eqGrid = document.createElement("div");
       eqGrid.className = "eq-grid";
 
+      function matchEqCategory(item, cat) {
+        if (cat === "all") return true;
+        const s = item.slot.toLowerCase();
+        if (cat === "expedition") return s.includes("expedition");
+        if (cat === "shop") return s.includes("market") || s.includes("bundle");
+        if (cat === "garden") return s.includes("garden");
+        return true;
+      }
+
       function drawEquipmentCards() {
         const q = searchQuery.trim().toLowerCase();
         const list = EQUIPMENT_DATA.filter(function (item) {
+          if (!matchEqCategory(item, currentEqCategory)) return false;
           if (!q) return true;
           return (
             item.name.toLowerCase().includes(q) ||
@@ -2732,6 +2848,7 @@
         }
 
         eqGrid.innerHTML = list.map(function (item) {
+          const isBundle = item.slot.toLowerCase().includes("bundle");
           const statsHtml = (item.stats || []).map(function (s) {
             if (typeof s === "string") return `<div>${s}</div>`;
             const styleAttr = s.color ? ` style="color: ${s.color};"` : "";
@@ -2739,17 +2856,35 @@
           }).join("");
 
           return `
-            <article class="eq-card">
-              <span class="eq-slot-badge">${item.slot}</span>
-              <div class="eq-source">${item.source}</div>
-              <img class="eq-portrait" src="${item.img}" alt="${item.name}" loading="lazy">
+            <article class="eq-card${isBundle ? " is-bundle" : ""}">
+              <span class="item-badge">${item.slot}</span>
               <div class="eq-name">${item.name}</div>
+              <img class="card-portrait" src="${item.img}" alt="${item.name}" loading="lazy">
+              <div class="item-source">${item.source}</div>
               <div class="eq-stats">${statsHtml}</div>
             </article>
           `;
         }).join("");
       }
 
+      filterDefs.forEach(function (fd) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "eq-filter-btn" + (fd.key === currentEqCategory ? " active" : "");
+        btn.dataset.key = fd.key;
+        btn.textContent = fd.label;
+        btn.addEventListener("click", function () {
+          currentEqCategory = fd.key;
+          filters.querySelectorAll(".eq-filter-btn").forEach(function (b) {
+            b.classList.toggle("active", b.dataset.key === currentEqCategory);
+          });
+          drawEquipmentCards();
+        });
+        filters.appendChild(btn);
+      });
+
+      header.appendChild(filters);
+      wrap.appendChild(header);
       drawEquipmentCards();
       wrap.appendChild(eqGrid);
       grid.appendChild(wrap);
@@ -2862,7 +2997,7 @@
 
       const titleEl = document.createElement("div");
       titleEl.className = "eq-title";
-      titleEl.textContent = t.omamoriTitle || "Omamori";
+      titleEl.textContent = (t.omamoriTitle || "Omamori") + " (" + OMAMORI_DATA.length + ")";
       header.appendChild(titleEl);
 
       wrap.appendChild(header);
@@ -2886,7 +3021,7 @@
       });
 
       if (list.length === 0) {
-        omamoriGrid.innerHTML = `<div class="empty-state">${q ? (t.omamoriEmpty ? t.omamoriEmpty(searchQuery) : "Nothing found.") : "Omamori — скоро будут добавлены."}</div>`;
+        omamoriGrid.innerHTML = `<div class="empty-state">${t.omamoriEmpty ? t.omamoriEmpty(searchQuery) : "Nothing found."}</div>`;
       } else {
         list.forEach(function (item) {
           const levels = item.levels && item.levels.length ? item.levels : [{ lvl: 1, stats: [] }];
@@ -2897,17 +3032,22 @@
           const card = document.createElement("article");
           card.className = "omamori-card";
 
-          const imgEl = document.createElement("img");
-          imgEl.className = "omamori-portrait";
-          imgEl.src = item.img;
-          imgEl.alt = item.name;
-          imgEl.loading = "lazy";
-          card.appendChild(imgEl);
+          const badgeEl = document.createElement("span");
+          badgeEl.className = "item-badge";
+          badgeEl.textContent = "Realm 7 • Shrine";
+          card.appendChild(badgeEl);
 
           const nameEl = document.createElement("div");
           nameEl.className = "omamori-name";
           nameEl.textContent = item.name;
           card.appendChild(nameEl);
+
+          const imgEl = document.createElement("img");
+          imgEl.className = "card-portrait";
+          imgEl.src = item.img;
+          imgEl.alt = item.name;
+          imgEl.loading = "lazy";
+          card.appendChild(imgEl);
 
           const statsEl = document.createElement("div");
           statsEl.className = "omamori-stats";
@@ -2944,6 +3084,426 @@
       grid.appendChild(wrap);
     }
 
+    function renderCodesSection(grid, t) {
+      const wrap = document.createElement("div");
+      wrap.className = "codes-board-wrap";
+
+      const sub = document.createElement("div");
+      sub.className = "codes-subnote";
+      sub.textContent = t.codesSubnote;
+      wrap.appendChild(sub);
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = CODES_DATA.filter(function (c) {
+        if (!q) return true;
+        return c.code.toLowerCase().includes(q) || (c.tag || "").toLowerCase().includes(q);
+      });
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = t.codesEmpty(searchQuery);
+        wrap.appendChild(empty);
+        grid.appendChild(wrap);
+        return;
+      }
+
+      const codesGrid = document.createElement("div");
+      codesGrid.className = "codes-grid-cards";
+
+      const toast = document.getElementById("codeCursorToast");
+      let hideTimer = null;
+
+      filtered.forEach(function (item) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "code-card-btn" + (item.tag === "Realm 7" ? " is-new" : "");
+
+        const codeSpan = document.createElement("span");
+        codeSpan.className = "code-str";
+        codeSpan.textContent = item.code;
+        btn.appendChild(codeSpan);
+
+        if (item.tag) {
+          const tagSpan = document.createElement("span");
+          tagSpan.className = "code-tag-new";
+          tagSpan.textContent = item.tag;
+          btn.appendChild(tagSpan);
+        } else {
+          const copySpan = document.createElement("span");
+          copySpan.className = "code-copy-icon";
+          copySpan.textContent = t.codeCopyHint || "Copy";
+          btn.appendChild(copySpan);
+        }
+
+        btn.addEventListener("click", function (e) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(item.code).catch(function () {});
+          } else {
+            copyTextFallback(item.code);
+          }
+          if (toast) {
+            const x = Math.min(window.innerWidth - 90, Math.max(90, e.clientX));
+            const y = Math.min(window.innerHeight - 20, Math.max(36, e.clientY));
+            toast.textContent = currentLang === "en" ? ("Copied: " + item.code) : ("Скопировано: " + item.code);
+            toast.style.left = x + "px";
+            toast.style.top = y + "px";
+            toast.classList.add("show");
+            clearTimeout(hideTimer);
+            hideTimer = setTimeout(function () {
+              toast.classList.remove("show");
+            }, 1100);
+          }
+        });
+
+        codesGrid.appendChild(btn);
+      });
+
+      wrap.appendChild(codesGrid);
+      grid.appendChild(wrap);
+    }
+
+    const UPDATES_DATA = [
+      {
+        title: "Version 724+",
+        date: "01.12.2026 23:58",
+        author: "luckyyy_666",
+        type: "patch",
+        sections: [
+          {
+            heading: "Fixes & Additions",
+            items: [
+              "Fixed claiming the <strong>Xmas Calendar</strong> on console",
+              "Fixed Expeditions auto-claimed on Prestige not using your best <strong>Prism boosts</strong>",
+              "Fixed Xmas Calendar sometimes showing a wrong <strong>\"Opens in\" timer</strong>",
+              "Fixed <strong>titles</strong> unequipping when you auto-rejoin",
+              "Fixed <strong>Dojo XP</strong> not resetting on Prestige",
+              "Added <strong>Realm 7 teleports</strong>: Dojo, Training Mats, Oni Boss, Omamori Charms and Omamori Upgrades"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Realm 7 Expansion — Part 2",
+        date: "01.12.2026 23:09",
+        author: "Ghoulax",
+        type: "major",
+        codes: ["ARIGATOGOZAIMASU"],
+        sections: [
+          {
+            heading: "New Content",
+            items: [
+              "Added <strong>2 New Noobs</strong>",
+              "Added <strong>2 New Currencies</strong>",
+              "Added <strong>1 New Prestige</strong>",
+              "Added <strong>Omamori Charms</strong>",
+              "Added <strong>Oni Boss</strong>",
+              "Added <strong>1 New Rune</strong>",
+              "Added <strong>1 New Capsule</strong> and <strong>10 New Minions</strong>",
+              "Added <strong>3 New Equipments</strong>",
+              "Added <strong>1 New Torii Gate</strong>",
+              "Added more <strong>Dojo Scroll Upgrades</strong>",
+              "Added <strong>3 New Training Mats</strong>",
+              "Added more <strong>Belt Milestones</strong>",
+              "Added <strong>XMAS Calendar</strong> (Includes <strong>3 New Equipment</strong> and <strong>2 More Minions</strong>)"
+             ]
+          },
+          {
+            heading: "Improvements",
+            items: [
+              "Added <strong>Realm 6</strong> to <strong>Weekend Boosts</strong>",
+              "Expeditions are now automatically claimed when you Prestige, giving you the <strong>highest possible Prism reward</strong>",
+              "<strong>Dojo XP</strong> is now saved when upgrading Noobs"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Realm 7 Hotfix Note",
+        date: "30.11.2026 23:13",
+        author: "Connor",
+        type: "patch",
+        sections: [
+          {
+            heading: "Changes",
+            items: [
+              "Keep <strong>Sea Points upgrades</strong> added on <strong>P25</strong> &amp; auto-generate <strong>Momentum</strong> on <strong>P28</strong>"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Realm 7: Japan Update",
+        date: "29.11.2026 00:33",
+        author: "Ghoulax",
+        type: "major",
+        codes: ["REALM7ISHERE", "JAPANWORLD"],
+        sections: [
+          {
+            heading: "New Content",
+            items: [
+              "Added <strong>Realm 7: Japan World</strong>",
+              "Added <strong>3 New Currencies</strong>",
+              "Added <strong>6 New Noobs</strong>",
+              "Added <strong>3 New Runes</strong>",
+              "Added <strong>1 New Physical Upgrade Tree</strong>",
+              "Added new <strong>UI Upgrade Tree Upgrades</strong>",
+              "Added <strong>2 New Prestiges</strong>",
+              "Added <strong>1 New Expedition</strong>",
+              "Added <strong>Sakura Trees</strong>",
+              "Added <strong>Torii Ascension</strong>",
+              "Added <strong>Dojo Training</strong>",
+              "Added a lot of <strong>New Features &amp; Upgrades</strong>"
+            ]
+          },
+          {
+            heading: "Improvements",
+            items: [
+              "Added buttons to easily switch between <strong>UI Upgrade Trees</strong>",
+            ]
+          },
+          {
+            heading: "Balance Changes",
+            items: [
+              "Made some <strong>Balance Changes</strong>",
+              "Increased <strong>Card Token &amp; Chi</strong> amounts from purchases"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Version 716+",
+        date: "23.11.2026 18:33",
+        author: "luckyyy_666",
+        type: "patch",
+        sections: [
+          {
+            heading: "Changes",
+            items: [
+              "Event enchant warnings now always show, even if <strong>\"Skip Mythic Warn.\"</strong> or <strong>\"Skip Secret Warn.\"</strong> is turned on"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Version 715+",
+        date: "23.11.2026 17:58",
+        author: "luckyyy_666",
+        type: "patch",
+        sections: [
+          {
+            heading: "Fixes & Additions",
+            items: [
+              "Fixed <strong>roast shards</strong> from codes being lost when redeemed during a fasting challenge",
+              "Added <strong>2 more turkey oof milestones</strong>"
+            ]
+          }
+        ]
+      },
+      {
+        title: "SHUTDOWN (Thanksgiving Balance & Fixes)",
+        date: "23.11.2026 16:12",
+        author: "Connor",
+        type: "patch",
+        codes: ["HAPPYSHUTDOWN"],
+        sections: [
+          {
+            heading: "Changes & Fixes",
+            items: [
+              "Made so <strong>everyone can use teleporter</strong>",
+              "Made some balance changes",
+              "Made it so you can see <strong>in which realms the turkeys are</strong>",
+              "Fixed a <strong>Turkey Respawn Timer</strong> bug",
+              "Increased <strong>Roast Shard</strong> drop chance by <strong>8 times</strong>",
+              "Added <strong>RuneBulk boosts</strong> to best enchants",
+              "Added <strong>2 new boosts</strong> inside the last 2 thanksgiving noobinialls"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Version 694+",
+        date: "23.11.2026 01:42",
+        author: "luckyyy_666",
+        type: "patch",
+        sections: [
+          {
+            heading: "Fixes",
+            items: [
+              "Fixed auto roll thanksgiving <strong>secret and mythical pity</strong>"
+            ]
+          }
+        ]
+      },
+      {
+        title: "VERSION 693+",
+        date: "22.11.2026 20:10",
+        author: "Connor",
+        type: "patch",
+        sections: [
+          {
+            heading: "Changes",
+            items: [
+              "Made the <strong>hidden turkeys</strong> more obvious and easier"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Thanksgiving Update",
+        date: "22.11.2026 18:06",
+        author: "Ghoulax",
+        type: "major",
+        codes: ["HAPPYTHANKSGIVING"],
+        sections: [
+          {
+            heading: "New Content",
+            items: [
+              "Added <strong>Thanksgiving Event</strong>",
+              "Added <strong>4 New Currencies</strong>",
+              "Added <strong>8 New Noobs</strong>",
+              "Added <strong>Thanksgiving Noob Enchants</strong>",
+              "Added <strong>2 New Runes</strong>",
+              "Added <strong>1 New Capsule</strong>",
+              "Added <strong>1 New Physical Upgrade Tree</strong>",
+              "Added <strong>3 New Upgrade Boards</strong>",
+              "Added <strong>2 New Milestone Systems</strong>",
+              "Added <strong>3 New Reset Systems</strong>",
+              "Added a lot of <strong>New Features</strong>",
+              "Added <strong>Hidden Turkeys</strong> throughout the Realms (Find them to get permanent boosts!)",
+              "Added <strong>Limited-Time Leaderboard</strong> (Ends with the next update)",
+              "Halloween event portal moved to Realm 1 Teleport menu (still accessible alongside Thanksgiving)"
+            ]
+          },
+          {
+            heading: "Fixes",
+            items: [
+              "Fixed <strong>Minions being deleted</strong> before unlocking the Lab upgrade"
+            ]
+          }
+        ]
+      }
+    ];
+
+    function renderUpdatesSection(grid, t) {
+      const wrap = document.createElement("div");
+      wrap.className = "updates-board-wrap";
+
+      const sub = document.createElement("div");
+      sub.className = "codes-subnote";
+      sub.textContent = t.updatesSubnote || "";
+      wrap.appendChild(sub);
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = UPDATES_DATA.filter(function (upd) {
+        if (!q) return true;
+        const inTitle = upd.title.toLowerCase().includes(q);
+        const inAuthor = (upd.author || "").toLowerCase().includes(q);
+        const inDate = (upd.date || "").toLowerCase().includes(q);
+        const inCodes = (upd.codes || []).some(function (c) {
+          return c.toLowerCase().includes(q);
+        });
+        const inItems = (upd.sections || []).some(function (sec) {
+          return (sec.items || []).some(function (it) {
+            return it.replace(/<[^>]*>/g, "").toLowerCase().includes(q);
+          });
+        });
+        return inTitle || inAuthor || inDate || inCodes || inItems;
+      });
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = t.emptyTab(searchQuery);
+        wrap.appendChild(empty);
+        grid.appendChild(wrap);
+        return;
+      }
+
+      const toast = document.getElementById("codeCursorToast");
+      let hideTimer = null;
+
+      filtered.forEach(function (upd) {
+        const card = document.createElement("article");
+        card.className = "update-card" + (upd.type === "major" ? " is-major" : "");
+
+        const head = document.createElement("div");
+        head.className = "update-head";
+
+        const titleGroup = document.createElement("div");
+        titleGroup.className = "update-title-group";
+
+        const badge = document.createElement("span");
+        badge.className = "update-badge" + (upd.type === "patch" ? " is-patch" : "");
+        badge.textContent = upd.type === "major" ? "UPDATE" : "PATCH";
+        titleGroup.appendChild(badge);
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "update-title";
+        titleEl.textContent = upd.title;
+        titleGroup.appendChild(titleEl);
+
+        if (upd.codes && upd.codes.length) {
+          upd.codes.forEach(function (codeStr) {
+            const codePill = document.createElement("button");
+            codePill.type = "button";
+            codePill.className = "update-code-pill";
+            codePill.textContent = "Code: " + codeStr;
+            codePill.addEventListener("click", function (e) {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(codeStr).catch(function () {});
+              } else {
+                copyTextFallback(codeStr);
+              }
+              if (toast) {
+                const x = Math.min(window.innerWidth - 90, Math.max(90, e.clientX));
+                const y = Math.min(window.innerHeight - 20, Math.max(36, e.clientY));
+                toast.textContent = currentLang === "en" ? ("Copied: " + codeStr) : ("Скопировано: " + codeStr);
+                toast.style.left = x + "px";
+                toast.style.top = y + "px";
+                toast.classList.add("show");
+                clearTimeout(hideTimer);
+                hideTimer = setTimeout(function () {
+                  toast.classList.remove("show");
+                }, 1100);
+              }
+            });
+            titleGroup.appendChild(codePill);
+          });
+        }
+
+        head.appendChild(titleGroup);
+
+        const meta = document.createElement("div");
+        meta.className = "update-meta";
+        meta.textContent = (upd.author ? upd.author + " • " : "") + (upd.date || "");
+        head.appendChild(meta);
+
+        card.appendChild(head);
+
+        (upd.sections || []).forEach(function (sec) {
+          if (sec.heading) {
+            const secTitle = document.createElement("div");
+            secTitle.className = "update-group-title";
+            secTitle.textContent = sec.heading;
+            card.appendChild(secTitle);
+          }
+          const ul = document.createElement("ul");
+          ul.className = "update-list";
+          (sec.items || []).forEach(function (itemHtml) {
+            const li = document.createElement("li");
+            li.innerHTML = itemHtml;
+            ul.appendChild(li);
+          });
+          card.appendChild(ul);
+        });
+
+        wrap.appendChild(card);
+      });
+
+      grid.appendChild(wrap);
+    }
+
     function draw() {
       const t = UI_TEXT[currentLang] || UI_TEXT.ru;
       document.documentElement.lang = currentLang;
@@ -2967,15 +3527,30 @@
       const grid = document.getElementById("runesGrid");
 
       realmRow.innerHTML = "";
+      const sectionTabs = ["Equipment", "Minions", "Omamori", "Codes", "Updates"];
       realmKeys.forEach(function (rKey) {
+        if (rKey === "Equipment") {
+          const div = document.createElement("div");
+          div.className = "nav-divider";
+          realmRow.appendChild(div);
+        }
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "game-btn" + (rKey === "Events" ? " event-main" : "") + (rKey === activeRealm ? " active" : "");
-        b.textContent = rKey === "Events" ? t.eventsBtnLabel : (rKey === "Others" ? t.othersBtnLabel : rKey);
+        const isSection = sectionTabs.includes(rKey);
+        b.className =
+          "game-btn" +
+          (rKey === "Events" ? " event-main" : "") +
+          (isSection ? " section-btn" : "") +
+          (rKey === activeRealm ? " active" : "");
+        b.textContent = rKey === "Events" ? t.eventsBtnLabel : rKey;
         b.onclick = function () {
           activeRealm = rKey;
-          activeSub = Object.keys(RUNE_DATA[activeRealm])[0];
+          const nextSubs = Object.keys(RUNE_DATA[activeRealm]);
+          activeSub = nextSubs.length ? nextSubs[0] : "";
           discordFeedbackMsg = "";
+          if (history.replaceState) {
+            history.replaceState(null, "", "#" + encodeURIComponent(rKey.toLowerCase()));
+          }
           draw();
         };
         realmRow.appendChild(b);
@@ -2994,6 +3569,56 @@
         boardTitle.textContent = t.creatorBoardTitle;
         grid.innerHTML = "";
         renderCreatorSection(grid, t);
+        return;
+      }
+
+      if (activeRealm === "Minions") {
+        subLabel.style.display = "none";
+        subRow.style.display = "none";
+        eventBanner.style.display = "none";
+        boardTitle.textContent = "Minions (" + PETS_DATA.length + ")";
+        grid.innerHTML = "";
+        renderMinionsSection(grid, t);
+        return;
+      }
+
+      if (activeRealm === "Equipment") {
+        subLabel.style.display = "none";
+        subRow.style.display = "none";
+        eventBanner.style.display = "none";
+        boardTitle.textContent = "Equipment (" + EQUIPMENT_DATA.length + ")";
+        grid.innerHTML = "";
+        renderEquipmentSection(grid, t);
+        return;
+      }
+
+      if (activeRealm === "Omamori") {
+        subLabel.style.display = "none";
+        subRow.style.display = "none";
+        eventBanner.style.display = "none";
+        boardTitle.textContent = "Omamori (" + OMAMORI_DATA.length + ")";
+        grid.innerHTML = "";
+        renderOmamoriSection(grid, t);
+        return;
+      }
+
+      if (activeRealm === "Codes") {
+        subLabel.style.display = "none";
+        subRow.style.display = "none";
+        eventBanner.style.display = "none";
+        boardTitle.textContent = (t.codesTitle || "Active Codes") + " (" + CODES_DATA.length + ")";
+        grid.innerHTML = "";
+        renderCodesSection(grid, t);
+        return;
+      }
+
+      if (activeRealm === "Updates") {
+        subLabel.style.display = "none";
+        subRow.style.display = "none";
+        eventBanner.style.display = "none";
+        boardTitle.textContent = (t.updatesTitle || "Updates & Changelog") + " (" + UPDATES_DATA.length + ")";
+        grid.innerHTML = "";
+        renderUpdatesSection(grid, t);
         return;
       }
 
@@ -3026,27 +3651,6 @@
         };
         subRow.appendChild(b);
       });
-
-      if (activeRealm === "Others" && activeSub === "Minions") {
-        boardTitle.textContent = activeRealm + " • " + activeSub;
-        grid.innerHTML = "";
-        renderMinionsSection(grid, t);
-        return;
-      }
-
-      if (activeRealm === "Others" && activeSub === "Equipment") {
-        boardTitle.textContent = activeRealm + " • " + activeSub;
-        grid.innerHTML = "";
-        renderEquipmentSection(grid, t);
-        return;
-      }
-
-      if (activeRealm === "Others" && activeSub === "Omamori") {
-        boardTitle.textContent = activeRealm + " • " + activeSub;
-        grid.innerHTML = "";
-        renderOmamoriSection(grid, t);
-        return;
-      }
 
       const rawList = RUNE_DATA[activeRealm][activeSub] || [];
       const q = searchQuery.trim().toLowerCase();
@@ -3164,12 +3768,28 @@
 
       if (savedRealm === CREATOR_TAB_KEY) {
         activeRealm = CREATOR_TAB_KEY;
+      } else if (savedRealm === "Others" && savedSub && RUNE_DATA[savedSub]) {
+        activeRealm = savedSub;
+        activeSub = "";
       } else if (savedRealm && RUNE_DATA[savedRealm]) {
         activeRealm = savedRealm;
+        const subKeys = Object.keys(RUNE_DATA[savedRealm]);
         if (savedSub && RUNE_DATA[savedRealm][savedSub]) {
           activeSub = savedSub;
         } else {
-          activeSub = Object.keys(RUNE_DATA[savedRealm])[0];
+          activeSub = subKeys.length ? subKeys[0] : "";
+        }
+      }
+
+      const rawHash = decodeURIComponent((window.location.hash || "").replace(/^#/, "")).trim().toLowerCase();
+      if (rawHash) {
+        const matchedKey = realmKeys.find(function (k) {
+          return k.toLowerCase() === rawHash || k.toLowerCase().replace(/\s+/g, "-") === rawHash;
+        });
+        if (matchedKey) {
+          activeRealm = matchedKey;
+          const subKeys = Object.keys(RUNE_DATA[matchedKey]);
+          activeSub = subKeys.length ? subKeys[0] : "";
         }
       }
     })();
