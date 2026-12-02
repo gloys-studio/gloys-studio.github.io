@@ -747,6 +747,79 @@
     .eq-stats div {
       margin: 2px 0;
     }
+    .omamori-card {
+      background: linear-gradient(180deg, #1b1830 0%, #0e1118 80%);
+      border: 1px solid #2b2642;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+    }
+    .omamori-portrait {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #161a24;
+      padding: 4px;
+    }
+    .omamori-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .omamori-stats {
+      width: 100%;
+      flex: 1;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #e5e7eb;
+      border-top: 1px solid #1e2333;
+      padding-top: 8px;
+    }
+    .omamori-stats div {
+      margin: 2px 0;
+    }
+    .omamori-lvl-btn {
+      width: 100%;
+      margin-top: auto;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #7c3aed;
+      background: linear-gradient(180deg, #31255a 0%, #1d1638 100%);
+      color: #f3e8ff;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .omamori-lvl-btn:hover {
+      border-color: #c4b5fd;
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
+      color: #ffffff;
+    }
+    .omamori-lvl-btn:active {
+      transform: scale(0.98);
+    }
+    .omamori-lvl-btn.is-single {
+      cursor: default;
+      border-color: #3f3763;
+      background: linear-gradient(180deg, #231f3a 0%, #151324 100%);
+      color: #cbd5e1;
+      box-shadow: none;
+    }
+    .omamori-lvl-btn.is-single:hover {
+      border-color: #3f3763;
+      box-shadow: none;
+      color: #cbd5e1;
+    }
     .seo-footer {
       margin-top: 18px;
       padding: 12px 16px;
@@ -2664,7 +2737,102 @@
       grid.appendChild(wrap);
     }
 
-    const OMAMORI_DATA = [];
+    const OMAMORI_DATA = [
+      {
+        name: "Kenko",
+        img: "./Omamori/kenko.png",
+        levels: [
+          {
+            lvl: "2/100",
+            stats: [
+              { text: "x1.1 Oof", color: "#facc15" },
+              { text: "x1.1 Fire", color: "#ef4444" },
+              { text: "x1.1 Cash", color: "#22c55e" },
+              { text: "x1 Rune Luck", color: "#4ade80" }
+            ]
+          }
+        ]
+      },
+      {
+        name: "Hissho",
+        img: "./Omamori/hissho.png",
+        levels: [
+          {
+            lvl: "1/300",
+            stats: [
+              { text: "x1.02 Tier Bulk", color: "#eab308" },
+              { text: "x1 Prism", color: "#38bdf8" },
+              { text: "x1.02 Torii Seals", color: "#ef4444" },
+              { text: "x1 Minion Capsule Luck", color: "#4ade80" },
+              { text: "x1 Tier Luck", color: "#22c55e" }
+            ]
+          }
+        ]
+      },
+      {
+        name: "Kaiun",
+        img: "./Omamori/kaiun.png",
+        levels: [
+          {
+            lvl: "1/200",
+            stats: [
+              { text: "x1.02 Tier Luck", color: "#22c55e" },
+              { text: "x1.02 Sakura Petals", color: "#f472b6" },
+              { text: "x1 Expedition Luck", color: "#4ade80" },
+              { text: "x1 Tier Bulk", color: "#eab308" }
+            ]
+          }
+        ]
+      },
+      {
+        name: "Yakuyoke",
+        img: "./Omamori/yakuyoke.png",
+        levels: [
+          {
+            lvl: "1/150",
+            stats: [
+              { text: "x1.1 Coin", color: "#f59e0b" },
+              { text: "x1.2 Egg", color: "#eab308" },
+              { text: "x1.04 Milk", color: "#67e8f9" },
+              { text: "x2 Bacon", color: "#d6b48a" },
+              { text: "x1 Stats", color: "#38bdf8" }
+            ]
+          }
+        ]
+      },
+      {
+        name: "Shobai",
+        img: "./Omamori/shobai.png",
+        levels: [
+          {
+            lvl: "1/125",
+            stats: [
+              { text: "x1.1 Wheat", color: "#eab308" },
+              { text: "x1.1 Bread", color: "#fb923c" },
+              { text: "x1.1 Hack Points", color: "#22c55e" },
+              { text: "x1.04 Blaze", color: "#38bdf8" },
+              { text: "x1 Prism", color: "#22d3ee" }
+            ]
+          }
+        ]
+      },
+      {
+        name: "Gakugyo",
+        img: "./Omamori/gakugyo.png",
+        levels: [
+          {
+            lvl: "1/100",
+            stats: [
+              { text: "x1.1 Yang", color: "#ffffff" },
+              { text: "x1.1 Yin", color: "#94a3b8" },
+              { text: "x1 Rune Bulk", color: "#f59e0b" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const omamoriLvlState = {};
 
     function renderOmamoriSection(grid, t) {
       const wrap = document.createElement("div");
@@ -2687,36 +2855,71 @@
       const q = searchQuery.trim().toLowerCase();
       const list = OMAMORI_DATA.filter(function (item) {
         if (!q) return true;
-        return (
-          (item.name || "").toLowerCase().includes(q) ||
-          (item.slot || "").toLowerCase().includes(q) ||
-          (item.source || "").toLowerCase().includes(q) ||
-          (item.stats || []).some(function (s) {
-            return String(s.text || s).toLowerCase().includes(q);
-          })
-        );
+        const nameMatch = (item.name || "").toLowerCase().includes(q);
+        const lvlMatch = (item.levels || []).some(function (lv) {
+          return (
+            ("lvl " + lv.lvl).includes(q) ||
+            (lv.stats || []).some(function (s) {
+              return String(s.text || s).toLowerCase().includes(q);
+            })
+          );
+        });
+        return nameMatch || lvlMatch;
       });
 
       if (list.length === 0) {
         omamoriGrid.innerHTML = `<div class="empty-state">${q ? (t.omamoriEmpty ? t.omamoriEmpty(searchQuery) : "Nothing found.") : "Omamori — скоро будут добавлены."}</div>`;
       } else {
-        omamoriGrid.innerHTML = list.map(function (item) {
-          const statsHtml = (item.stats || []).map(function (s) {
-            if (typeof s === "string") return `<div>${s}</div>`;
-            const styleAttr = s.color ? ` style="color: ${s.color};"` : "";
-            return `<div${styleAttr}>${s.text}</div>`;
-          }).join("");
+        list.forEach(function (item) {
+          const levels = item.levels && item.levels.length ? item.levels : [{ lvl: 1, stats: [] }];
+          if (typeof omamoriLvlState[item.name] !== "number" || omamoriLvlState[item.name] >= levels.length) {
+            omamoriLvlState[item.name] = 0;
+          }
 
-          return `
-            <article class="eq-card">
-              ${item.slot ? `<span class="eq-slot-badge">${item.slot}</span>` : ""}
-              ${item.source ? `<div class="eq-source">${item.source}</div>` : ""}
-              ${item.img ? `<img class="eq-portrait" src="${item.img}" alt="${item.name}" loading="lazy">` : ""}
-              <div class="eq-name">${item.name}</div>
-              <div class="eq-stats">${statsHtml}</div>
-            </article>
-          `;
-        }).join("");
+          const card = document.createElement("article");
+          card.className = "omamori-card";
+
+          const imgEl = document.createElement("img");
+          imgEl.className = "omamori-portrait";
+          imgEl.src = item.img;
+          imgEl.alt = item.name;
+          imgEl.loading = "lazy";
+          card.appendChild(imgEl);
+
+          const nameEl = document.createElement("div");
+          nameEl.className = "omamori-name";
+          nameEl.textContent = item.name;
+          card.appendChild(nameEl);
+
+          const statsEl = document.createElement("div");
+          statsEl.className = "omamori-stats";
+          card.appendChild(statsEl);
+
+          const btnEl = document.createElement("button");
+          btnEl.type = "button";
+          btnEl.className = "omamori-lvl-btn" + (levels.length <= 1 ? " is-single" : "");
+          card.appendChild(btnEl);
+
+          function updateCardLevel() {
+            const idx = omamoriLvlState[item.name] || 0;
+            const currentData = levels[idx];
+            statsEl.innerHTML = (currentData.stats || []).map(function (s) {
+              if (typeof s === "string") return `<div>${s}</div>`;
+              const styleAttr = s.color ? ` style="color: ${s.color};"` : "";
+              return `<div${styleAttr}>${s.text}</div>`;
+            }).join("");
+            btnEl.textContent = "LVL " + currentData.lvl;
+          }
+
+          btnEl.addEventListener("click", function () {
+            if (levels.length <= 1) return;
+            omamoriLvlState[item.name] = ((omamoriLvlState[item.name] || 0) + 1) % levels.length;
+            updateCardLevel();
+          });
+
+          updateCardLevel();
+          omamoriGrid.appendChild(card);
+        });
       }
 
       wrap.appendChild(omamoriGrid);
