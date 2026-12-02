@@ -539,8 +539,8 @@
     }
 
 
-    /* Unified Card System (Minions, Equipment, Omamori match Rune Cards) */
-    .pet-card, .eq-card, .omamori-card {
+    /* Unified Card System (Minions, Equipment,  match Rune Cards) */
+    .pet-card, .eq-card, .-card {
       position: relative;
       border-radius: 10px;
       padding: 12px 11px 13px;
@@ -557,7 +557,7 @@
       border-color: #ec4899;
       background: linear-gradient(180deg, #3b1739 0%, #12111c 75%);
     }
-    .pet-card.is-secret, .eq-card.is-bundle, .omamori-card {
+    .pet-card.is-secret, .eq-card.is-bundle, .-card {
       border-color: #7c3aed;
       background: linear-gradient(180deg, #2d1b4e 0%, #12111c 75%);
     }
@@ -573,13 +573,13 @@
       border-color: #eab308;
       background: linear-gradient(180deg, #3c3514 0%, #12111c 75%);
     }
-    .pet-name, .eq-name, .omamori-name {
+    .pet-name, .eq-name, .-name {
       font-size: 16px;
       font-weight: 900;
       color: #ffffff;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
     }
-    .pet-stats, .eq-stats, .omamori-stats {
+    .pet-stats, .eq-stats, .-stats {
       width: 100%;
       display: flex;
       flex-direction: column;
@@ -591,7 +591,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding-top: 7px;
     }
-    .pet-stats div, .eq-stats div, .omamori-stats div {
+    .pet-stats div, .eq-stats div, .-stats div {
       margin: 0;
     }
     .item-badge {
@@ -778,7 +778,7 @@
       flex-wrap: wrap;
       gap: 6px;
     }
-    .omamori-lvl-btn {
+    .-lvl-btn {
       width: 100%;
       margin-top: auto;
       padding: 7px 10px;
@@ -792,22 +792,22 @@
       cursor: pointer;
       transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .omamori-lvl-btn:hover {
+    .-lvl-btn:hover {
       border-color: #c4b5fd;
       box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
       color: #ffffff;
     }
-    .omamori-lvl-btn:active {
+    .-lvl-btn:active {
       transform: scale(0.98);
     }
-    .omamori-lvl-btn.is-single {
+    .-lvl-btn.is-single {
       cursor: default;
       border-color: #3f3763;
       background: linear-gradient(180deg, #231f3a 0%, #151324 100%);
       color: #cbd5e1;
       box-shadow: none;
     }
-    .omamori-lvl-btn.is-single:hover {
+    .-lvl-btn.is-single:hover {
       border-color: #3f3763;
       box-shadow: none;
       color: #cbd5e1;
@@ -1500,7 +1500,7 @@
       },
       "Equipment": {},
       "Minions": {},
-      "Omamori": {},
+      "": {},
       "Codes": {},
       "Updates": {}
     };
@@ -1579,8 +1579,8 @@
         eqFilterShop: "Market & Bundles",
         eqFilterGarden: "Garden Incremental",
         eqEmpty: (q) => `По запросу «${q}» в Equipment ничего не найдено.`,
-        omamoriTitle: "Omamori",
-        omamoriEmpty: (q) => `По запросу «${q}» в Omamori ничего не найдено.`,
+        Title: "",
+        Empty: (q) => `По запросу «${q}» в  ничего не найдено.`,
         codesTitle: "Active Codes",
         codesSubnote: "Вводятся в игровом магазине (Shop). Нажми на карточку, чтобы скопировать код.",
         codesEmpty: (q) => `Код по запросу «${q}» не найден.`,
@@ -1622,7 +1622,7 @@
         eqFilterShop: "Market & Bundles",
         eqFilterGarden: "Garden Incremental",
         eqEmpty: (q) => `Nothing found for "${q}" in Equipment.`,
-        omamoriTitle: "Omamori",
+        Title: "",
         omamoriEmpty: (q) => `Nothing found for "${q}" in Omamori.`,
         codesTitle: "Active Codes",
         codesSubnote: "Redeem in the in-game Shop. Click any code card to copy.",
@@ -2885,7 +2885,26 @@
             ]
           }
         ]
+      },
+      {
+    name: "Amaterasu",
+    img: "./Omamori/Amaterasu.png",
+    lvlRange: "1/500",
+    levels: [
+      {
+        lvl: "1/500",
+        stats: [
+          { text: "x1 Oof", color: "#facc15" },
+          { text: "x1 Rune Luck", color: "#22c55e" },
+          { text: "x1 Rune Bulk", color: "#f59e0b" },
+          { text: "x1 Prism", color: "#38bdf8" },
+          { text: "x1 Stats", color: "#3b82f6" },
+          { text: "x1 Spirit Orbs", color: "#4ade80" },
+          { text: "x1 Oni Damage", color: "#ef4444" }
+        ]
       }
+    ]
+  },
     ];
 
     const omamoriLevelIndexMap = {};
