@@ -1472,7 +1472,8 @@
       },
       "Others": {
         "Minions": [],
-        "Equipment": []
+        "Equipment": [],
+        "Omamori": []
       }
     };
 
@@ -1517,11 +1518,14 @@
         petsTitle: "Pets",
         petFilterAll: "All",
         petFilterSecret: "Secret Minions",
+        petFilterDivine: "Divine Minions",
         petFilterGiveaway: "Giveaway (Pack 2)",
         petFilterDev: "Developer (Pack 1)",
         petChancePrefix: "Chance:",
         eqTitle: "Equipment",
         eqEmpty: (q) => `Ничего не найдено по запросу «${q}» в Equipment.`,
+        omamoriTitle: "Omamori",
+        omamoriEmpty: (q) => `Ничего не найдено по запросу «${q}» в Omamori.`,
         realm7Soon: "🚧 Информация по Realm 7 появится сразу после выхода следующего обновления!"
       },
       en: {
@@ -1556,11 +1560,14 @@
         petsTitle: "Pets",
         petFilterAll: "All",
         petFilterSecret: "Secret Minions",
+        petFilterDivine: "Divine Minions",
         petFilterGiveaway: "Giveaway (Pack 2)",
         petFilterDev: "Developer (Pack 1)",
         petChancePrefix: "Chance:",
         eqTitle: "Equipment",
         eqEmpty: (q) => `Nothing found for "${q}" in Equipment.`,
+        omamoriTitle: "Omamori",
+        omamoriEmpty: (q) => `Nothing found for "${q}" in Omamori.`,
         realm7Soon: "🚧 Realm 7 info will be added right after the next update releases!"
       }
     };
@@ -1617,6 +1624,7 @@
         const grp = btn.dataset.group;
         if (grp === "all") btn.textContent = t.petFilterAll;
         else if (grp === "secret") btn.textContent = t.petFilterSecret;
+        else if (grp === "divine") btn.textContent = t.petFilterDivine;
         else if (grp === "giveaway") btn.textContent = t.petFilterGiveaway;
         else if (grp === "dev") btn.textContent = t.petFilterDev;
       });
@@ -1985,10 +1993,10 @@
         ]
       },
       {
-        group: 'secret',
+        group: 'divine',
         name: 'Zero Two',
-        chance: '',
-        source: 'Realm 7 Minions',
+        chance: '1/250b',
+        source: 'Shrine Capsule in Realm 7',
         img: './pets/Zero Two.png',
         stats: [
           { text: 'x4.3 Wheat', color: '#d97706' },
@@ -2011,10 +2019,10 @@
         ]
       },
       {
-        group: 'secret',
+        group: 'divine',
         name: 'Shadoe',
         chance: '',
-        source: 'Realm 7 Minions',
+        source: 'Shrine Capsule in Realm 7',
         img: './pets/Shadoe.png',
         stats: [
           { text: 'x3.75 Training XP', color: '#60a5fa' },
@@ -2029,10 +2037,10 @@
         ]
       },
       {
-        group: 'secret',
+        group: 'divine',
         name: 'Astus',
         chance: '',
-        source: 'Realm 7 Minions',
+        source: 'Shrine Capsule in Realm 7',
         img: './pets/Astus.png',
         stats: [
           { text: 'x194 Oof', color: '#facc15' },
@@ -2041,10 +2049,10 @@
         ]
       },
       {
-        group: 'secret',
+        group: 'divine',
         name: 'Zaruto',
         chance: '',
-        source: 'Realm 7 Minions',
+        source: 'Shrine Capsule in Realm 7',
         img: './pets/Zaruto.png',
         stats: [
           { text: 'x2.1 Torii Seals', color: '#ef4444' },
@@ -2055,10 +2063,10 @@
         ]
       },
       {
-        group: 'secret',
+        group: 'divine',
         name: 'Jogo',
         chance: '',
-        source: 'Realm 7 Minions',
+        source: 'Shrine Capsule in Realm 7',
         img: './pets/Jogo.png',
         stats: [
           { text: 'x1.22 Dojo Scrolls', color: '#d6b48a' },
@@ -2068,10 +2076,10 @@
         ]
       },
       {
-        group: 'secret',
+        group: 'divine',
         name: 'Kugo',
         chance: '',
-        source: 'Realm 7 Minions',
+        source: 'Shrine Capsule in Realm 7',
         img: './pets/Kugo.png',
         stats: [
           { text: 'x3.2 Torii Seals', color: '#ef4444' },
@@ -2242,6 +2250,7 @@
       const filterDefs = [
         { group: "all", label: t.petFilterAll || "All" },
         { group: "secret", label: t.petFilterSecret || "Secret Minions" },
+        { group: "divine", label: t.petFilterDivine || "Divine Minions" },
         { group: "giveaway", label: t.petFilterGiveaway || "Giveaway (Pack 2)" },
         { group: "dev", label: t.petFilterDev || "Developer (Pack 1)" }
       ];
@@ -2655,6 +2664,65 @@
       grid.appendChild(wrap);
     }
 
+    const OMAMORI_DATA = [];
+
+    function renderOmamoriSection(grid, t) {
+      const wrap = document.createElement("div");
+      wrap.style.gridColumn = "1 / -1";
+      wrap.style.width = "100%";
+
+      const header = document.createElement("div");
+      header.className = "eq-header";
+
+      const titleEl = document.createElement("div");
+      titleEl.className = "eq-title";
+      titleEl.textContent = t.omamoriTitle || "Omamori";
+      header.appendChild(titleEl);
+
+      wrap.appendChild(header);
+
+      const omamoriGrid = document.createElement("div");
+      omamoriGrid.className = "eq-grid";
+
+      const q = searchQuery.trim().toLowerCase();
+      const list = OMAMORI_DATA.filter(function (item) {
+        if (!q) return true;
+        return (
+          (item.name || "").toLowerCase().includes(q) ||
+          (item.slot || "").toLowerCase().includes(q) ||
+          (item.source || "").toLowerCase().includes(q) ||
+          (item.stats || []).some(function (s) {
+            return String(s.text || s).toLowerCase().includes(q);
+          })
+        );
+      });
+
+      if (list.length === 0) {
+        omamoriGrid.innerHTML = `<div class="empty-state">${q ? (t.omamoriEmpty ? t.omamoriEmpty(searchQuery) : "Nothing found.") : "Omamori — скоро будут добавлены."}</div>`;
+      } else {
+        omamoriGrid.innerHTML = list.map(function (item) {
+          const statsHtml = (item.stats || []).map(function (s) {
+            if (typeof s === "string") return `<div>${s}</div>`;
+            const styleAttr = s.color ? ` style="color: ${s.color};"` : "";
+            return `<div${styleAttr}>${s.text}</div>`;
+          }).join("");
+
+          return `
+            <article class="eq-card">
+              ${item.slot ? `<span class="eq-slot-badge">${item.slot}</span>` : ""}
+              ${item.source ? `<div class="eq-source">${item.source}</div>` : ""}
+              ${item.img ? `<img class="eq-portrait" src="${item.img}" alt="${item.name}" loading="lazy">` : ""}
+              <div class="eq-name">${item.name}</div>
+              <div class="eq-stats">${statsHtml}</div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      wrap.appendChild(omamoriGrid);
+      grid.appendChild(wrap);
+    }
+
     function draw() {
       const t = UI_TEXT[currentLang] || UI_TEXT.ru;
       document.documentElement.lang = currentLang;
@@ -2749,6 +2817,13 @@
         boardTitle.textContent = activeRealm + " • " + activeSub;
         grid.innerHTML = "";
         renderEquipmentSection(grid, t);
+        return;
+      }
+
+      if (activeRealm === "Others" && activeSub === "Omamori") {
+        boardTitle.textContent = activeRealm + " • " + activeSub;
+        grid.innerHTML = "";
+        renderOmamoriSection(grid, t);
         return;
       }
 
