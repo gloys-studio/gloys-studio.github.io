@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Noob Incremental Wiki &amp; Guide — Runes, Codes, Minions &amp; Equipment | Gloys</title>
-  <link rel="icon" type="image/jpeg" href="https://gloys-studio.github.io/favicon.jpg" sizes="192x192" />
-  <link rel="shortcut icon" type="image/jpeg" href="https://gloys-studio.github.io/favicon.jpg" />
-  <link rel="apple-touch-icon" href="https://gloys-studio.github.io/favicon.jpg" />
+  <link rel="icon" type="image/png" href="https://gloys-studio.github.io/favicon.png" sizes="192x192" />
+  <link rel="icon" type="image/png" href="./favicon.png" sizes="192x192" />
+  <link rel="shortcut icon" type="image/png" href="https://gloys-studio.github.io/favicon.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="https://gloys-studio.github.io/favicon.png" />
+  <link rel="icon" type="image/jpeg" href="https://gloys-studio.github.io/favicon.jpg" />
   <meta name="application-name" content="Noob Incremental Wiki" />
   <meta name="google-site-verification" content="V7WXU_9UVOLHH4cE3oO4O0MXI8BTxN3hIMydmgB6ufA" />
   <meta name="description" content="Complete Noob Incremental Wiki and database: all runes stats, drop chances, max levels for Realms 1–7 and Events, active Roblox codes, minions, pets, and equipment." />
@@ -17,7 +19,11 @@
   <meta property="og:title" content="Noob Incremental Wiki &amp; Guide — Runes, Codes, Minions &amp; Equipment | Gloys" />
   <meta property="og:description" content="Complete Noob Incremental Wiki: all rune stats, chances, max levels across Realms 1–7 and Events, active codes, minions, and equipment." />
   <meta property="og:url" content="https://gloys-studio.github.io/" />
-  <meta property="og:image" content="https://gloys-studio.github.io/favicon.jpg" />
+  <meta property="og:image" content="https://gloys-studio.github.io/favicon.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="192" />
+  <meta property="og:image:height" content="192" />
+  <meta name="twitter:image" content="https://gloys-studio.github.io/favicon.png" />
   <meta name="theme-color" content="#7c3aed" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Noob Incremental Wiki &amp; Guide — Runes, Codes, Minions &amp; Equipment | Gloys" />
@@ -36,7 +42,19 @@
       "Noob Incremental Database",
       "Roblox Noob Incremental Wiki"
     ],
-    "url": "https://gloys-studio.github.io/"
+    "url": "https://gloys-studio.github.io/",
+    "image": "https://gloys-studio.github.io/favicon.png",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Gloys Studio",
+      "url": "https://gloys-studio.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://gloys-studio.github.io/favicon.png",
+        "width": 192,
+        "height": 192
+      }
+    }
   }
   </script>
   <script src="https://cdn.counter.dev/script.js" data-id="ebb74d9a-9135-4358-8935-8877c241c7b9" data-utcoffset="2"></script>
@@ -82,15 +100,15 @@
       color: #ffffff;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
     }
-    .gem {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      background: linear-gradient(135deg, #e879f9, #7c3aed);
-      border: 2px solid #f5d0fe;
-      display: inline-block;
-      transform: rotate(45deg);
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 2px solid #a78bfa;
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.55);
       flex-shrink: 0;
+      display: inline-block;
     }
     .meta-group {
       display: flex;
@@ -836,7 +854,7 @@
   <div class="wrap">
     <div class="header-box">
       <h1 class="brand">
-        <span class="gem"></span>
+        <img class="brand-icon" src="./favicon.png" onerror="this.onerror=null;this.src='./favicon.jpg';" alt="Gloys Logo" />
         <span>Noob Incremental Wiki</span>
       </h1>
       <div class="meta-group">
@@ -2743,11 +2761,11 @@
         img: "./Omamori/kenko.png",
         levels: [
           {
-            lvl: "1/100",
+            lvl: "2/100",
             stats: [
-              { text: "x1 Oof", color: "#facc15" },
-              { text: "x1 Fire", color: "#ef4444" },
-              { text: "x1 Cash", color: "#22c55e" },
+              { text: "x1.1 Oof", color: "#facc15" },
+              { text: "x1.1 Fire", color: "#ef4444" },
+              { text: "x1.1 Cash", color: "#22c55e" },
               { text: "x1 Rune Luck", color: "#4ade80" }
             ]
           }
