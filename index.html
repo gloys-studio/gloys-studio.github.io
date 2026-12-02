@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -115,6 +115,16 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+    }
+    .meta-pill {
+      background: rgba(10, 12, 20, 0.75);
+      border: 1px solid #4c1d95;
+      color: #c4b5fd;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
     .search-input {
       background: rgba(10, 12, 20, 0.85);
@@ -247,6 +257,14 @@
       border-color: #bae6fd;
       box-shadow: 0 0 14px rgba(14, 165, 233, 0.45);
     }
+    .game-btn.creator-main {
+      border-color: #6366f1;
+    }
+    .game-btn.creator-main.active {
+      background: linear-gradient(180deg, #4f46e5 0%, #312e81 100%);
+      border-color: #c7d2fe;
+      box-shadow: 0 0 16px rgba(99, 102, 241, 0.55);
+    }
     .event-picker-banner {
       background: linear-gradient(90deg, rgba(88, 28, 135, 0.45) 0%, rgba(30, 27, 75, 0.7) 100%);
       border: 1px solid #a855f7;
@@ -282,6 +300,17 @@
       font-size: 20px;
       font-weight: 900;
       color: #ffffff;
+    }
+    .board-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .board-hint {
+      font-size: 12px;
+      font-weight: 700;
+      color: #9ca3af;
     }
     .runes-grid {
       display: grid;
@@ -499,6 +528,17 @@
     .status-pill.is-offline .status-dot {
       background: #94a3b8;
     }
+    .creator-info-box {
+      width: 100%;
+      background: rgba(10, 12, 22, 0.75);
+      border: 1px solid #312e81;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
     .discord-btn {
       width: 100%;
       background: linear-gradient(180deg, #5865f2 0%, #4752c4 100%);
@@ -537,6 +577,21 @@
       color: #fde047;
       min-height: 18px;
     }
+    .status-toggle-mini {
+      background: transparent;
+      border: 1px dashed #4f46e5;
+      color: #a5b4fc;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .status-toggle-mini:hover {
+      border-color: #c7d2fe;
+      color: #ffffff;
+    }
 
 
     /* Unified Card System (Minions, Equipment, Omamori match Rune Cards) */
@@ -552,10 +607,6 @@
       align-items: center;
       text-align: center;
       gap: 6px;
-    }
-        .pet-card.is-realm7 {
-      border-color: #ec4899;
-      background: linear-gradient(180deg, #3b1739 0%, #12111c 75%);
     }
     .pet-card.is-secret, .eq-card.is-bundle, .omamori-card {
       border-color: #7c3aed;
@@ -624,6 +675,13 @@
       background: rgba(10, 12, 20, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.08);
       padding: 4px;
+    }
+    .nav-bar-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
     .nav-divider {
       width: 2px;
@@ -1567,7 +1625,6 @@
         creatorBoardTitle: "",
         petsTitle: "Minions",
         petFilterAll: "All",
-        petFilterRealm7: "Realm 7",
         petFilterSecret: "Secret",
         petFilterDivine: "Divine",
         petFilterGiveaway: "Giveaway (Pack 2)",
@@ -1595,22 +1652,21 @@
         supportBtnLabel: "Support",
         selectTab: "Location / Rune Capsule",
         selectEventTab: "Event",
-        eventBannerHtml: "<strong>Events:</strong> choose an event — <strong>Football</strong>, <strong>Spooky</strong>, <strong>Pumpkin</strong>, <strong>Witch</strong>, <strong>Thanksgiving</strong>, or <strong>Turkey</strong>.",
+        eventBannerHtml: "<strong>Events:</strong> select an event — <strong>Football</strong>, <strong>Spooky</strong>, <strong>Pumpkin</strong>, <strong>Witch</strong>, <strong>Thanksgiving</strong>, or <strong>Turkey</strong>.",
         eventCount: (eventsCount, totalRunes) => `${eventsCount} events • ${totalRunes} runes`,
         runesWord: "Runes",
-        emptyTab: (q) => `No results found for "${q}".`,
+        emptyTab: (q) => `Nothing found for "${q}".`,
         statusOnline: "Online",
         statusOffline: "Offline",
         discordBtn: "Discord",
-        discordNote: "Spot a bug or outdated stat? Reach out on Discord:",
-        discordCopied: (tag) => `Username copied: ${tag}`,
+        discordNote: "Found a bug or outdated stat? Message on Discord:",
+        discordCopied: (tag) => `Copied username: ${tag}`,
         creatorBadge: "Creator",
         creatorRobloxLabel: "Roblox: Csawa10109v1",
-        discordPending: "Discord link opened.",
+        discordPending: "Opened Discord link.",
         creatorBoardTitle: "",
         petsTitle: "Minions",
         petFilterAll: "All",
-        petFilterRealm7: "Realm 7",
         petFilterSecret: "Secret",
         petFilterDivine: "Divine",
         petFilterGiveaway: "Giveaway (Pack 2)",
@@ -1661,8 +1717,39 @@
     let activeRealm = realmKeys[0];
     let activeSub = Object.keys(RUNE_DATA[activeRealm])[0];
     let searchQuery = "";
-    let currentLang = "en";
+    let currentLang = "ru";
     let discordFeedbackMsg = "";
+
+    function applyStaticTranslations(t) {
+      const metaPill = document.getElementById("metaPill");
+      if (metaPill) metaPill.textContent = t.metaPill;
+
+      const codesTitleText = document.getElementById("codesTitleText");
+      if (codesTitleText) codesTitleText.textContent = t.codesTitle;
+
+      const codesBadgeText = document.getElementById("codesBadgeText");
+      if (codesBadgeText) codesBadgeText.textContent = t.codesBadge;
+
+      const codesHintText = document.getElementById("codesHintText");
+      if (codesHintText) codesHintText.textContent = t.codesHint;
+
+      const petsTitleText = document.getElementById("petsTitleText");
+      if (petsTitleText) petsTitleText.textContent = t.petsTitle;
+
+      const filterBtns = document.querySelectorAll("#petFilters .pet-filter-btn");
+      filterBtns.forEach((btn) => {
+        const grp = btn.dataset.group;
+        if (grp === "all") btn.textContent = t.petFilterAll;
+        else if (grp === "secret") btn.textContent = t.petFilterSecret;
+        else if (grp === "divine") btn.textContent = t.petFilterDivine;
+        else if (grp === "giveaway") btn.textContent = t.petFilterGiveaway;
+        else if (grp === "dev") btn.textContent = t.petFilterDev;
+      });
+
+      if (typeof window.refreshPetsLang === "function") {
+        window.refreshPetsLang(t);
+      }
+    }
 
     function isMaxRune(item) {
       return /\bMAX\b/i.test(String(item.lvl || ""));
@@ -2089,7 +2176,7 @@
         ]
       },
       {
-        group: 'realm7',
+        group: 'all-only',
         name: 'Shadoe',
         chance: '',
         source: 'Shrine Capsule in Realm 7',
@@ -2107,7 +2194,7 @@
         ]
       },
       {
-        group: 'realm7',
+        group: 'all-only',
         name: 'Astus',
         chance: '',
         source: 'Shrine Capsule in Realm 7',
@@ -2119,7 +2206,7 @@
         ]
       },
       {
-        group: 'realm7',
+        group: 'all-only',
         name: 'Zaruto',
         chance: '',
         source: 'Shrine Capsule in Realm 7',
@@ -2133,7 +2220,7 @@
         ]
       },
       {
-        group: 'realm7',
+        group: 'all-only',
         name: 'Jogo',
         chance: '',
         source: 'Shrine Capsule in Realm 7',
@@ -2146,7 +2233,7 @@
         ]
       },
       {
-        group: 'realm7',
+        group: 'all-only',
         name: 'Kugo',
         chance: '',
         source: 'Shrine Capsule in Realm 7',
@@ -2319,7 +2406,6 @@
 
       const filterDefs = [
         { group: "all", label: t.petFilterAll || "All" },
-        { group: "realm7", label: t.petFilterRealm7 || "Realm 7" },
         { group: "secret", label: t.petFilterSecret || "Secret" },
         { group: "divine", label: t.petFilterDivine || "Divine" },
         { group: "giveaway", label: t.petFilterGiveaway || "Giveaway (Pack 2)" },
@@ -2331,7 +2417,6 @@
       petsGrid.className = "pets-grid";
 
       function getPetCardVariant(group) {
-        if (group === "realm7") return " is-realm7";
         if (group === "secret") return " is-secret";
         if (group === "divine") return " is-divine";
         if (group === "giveaway") return " is-giveaway";
@@ -2340,12 +2425,11 @@
       }
 
       function getPetBadgeLabel(group) {
-        if (group === "realm7") return "Realm 7";
         if (group === "secret") return "Secret";
         if (group === "divine") return "Divine";
         if (group === "giveaway") return "Giveaway";
         if (group === "dev") return "Developer";
-        return "Minion";
+        return "Realm 7";
       }
 
       function drawPetsCards() {
@@ -2460,218 +2544,253 @@
         ]
       },
       {
-        slot: "Expedition",
-        name: "Tinker's Hammer",
-        source: "Expeditions",
-        img: "./Equipment/tinkers-hammer.png",
+        slot: "Shop Bundles",
+        name: "Wizard Staff",
+        source: "small chance of being obtained while mining the Infinity Ore and Dragonvein Ore.",
+        img: "./Equipment/wizard-staff.png",
         stats: [
-          { text: "+x1.15 Tier Bulk", color: "#eab308" },
-          { text: "+x1.15 Rune Bulk", color: "#f59e0b" },
-          { text: "+x1.02 Prism", color: "#22d3ee" }
+          { text: "x10 Tier Bulk", color: "#f59e0b" },
+          { text: "+x2.08 Pickaxe Damage", color: "#ef4444" },
+          { text: "+x7.3 Gem", color: "#e879f9" },
+          { text: "+x11.8 Hack Points", color: "#4ade80" }
         ]
       },
       {
-        slot: "Expedition",
-        name: "Sunken Crown",
-        source: "Expeditions",
-        img: "./Equipment/sunken-crown.png",
+        slot: "Shop Bundles",
+        name: "Dragon Shuriken",
+        source: "small chance of being obtained while mining the Infinity Ore and Dragonvein Ore.",
+        img: "./Equipment/dragon-shuriken.png",
         stats: [
-          { text: "+x1.2 Tier Bulk", color: "#eab308" },
-          { text: "+x1.03 Prism", color: "#22d3ee" },
-          { text: "+x2.5 Coral", color: "#f472b6" }
+          { text: "x20 Tier Bulk", color: "#f59e0b" },
+          { text: "x1.25 Prism", color: "#38bdf8" },
+          { text: "x5 Tier Luck", color: "#4ade80" },
+          { text: "+x12.3 Hack Points", color: "#4ade80" },
+          { text: "+x2.5 Pickaxe Damage", color: "#ef4444" }
         ]
       },
       {
-        slot: "Expedition",
-        name: "Brimstone Axe",
-        source: "Expeditions",
-        img: "./Equipment/brimstone-axe.png",
+        slot: "Shop Bundles",
+        name: "Divine Totem",
+        source: "Unique equipment from Shop bundles",
+        img: "./Equipment/divine-totem.png",
         stats: [
-          { text: "+x1.18 Tier Bulk", color: "#eab308" },
-          { text: "+x1.18 Rune Bulk", color: "#f59e0b" },
-          { text: "+x1.18 Rune Luck", color: "#4ade80" },
-          { text: "+x1.02 Prism", color: "#22d3ee" }
+          { text: "x1.75 Goals", color: "#93c5fd" },
+          { text: "x1.25 Prism", color: "#38bdf8" },
+          { text: "+x2.98 Fire", color: "#ef4444" },
+          { text: "+x8.19 Oof", color: "#facc15" },
+          { text: "+x4.59 Rebirth", color: "#f472b6" },
+          { text: "+x1.18 Rune Bulk", color: "#f59e0b" }
         ]
       },
       {
-        slot: "Expedition",
-        name: "Cursed Talisman",
-        source: "Expeditions",
-        img: "./Equipment/cursed-talisman.png",
+        slot: "Easy Expedition",
+        name: "Aether Sigil",
+        source: "Easy Expedition equipment",
+        img: "./Equipment/aether-sigil.png",
         stats: [
-          { text: "+x1.2 Tier Bulk", color: "#eab308" },
-          { text: "+x1.03 Prism", color: "#22d3ee" },
-          { text: "+x2.5 Coral", color: "#f472b6" }
+          { text: "+x2.35 Coin", color: "#f59e0b" },
+          { text: "+x1.9 Tier Bulk", color: "#eab308" }
         ]
       },
       {
-        slot: "Expedition",
-        name: "Starlight Staff",
-        source: "Expeditions",
-        img: "./Equipment/starlight-staff.png",
+        slot: "Easy Expedition",
+        name: "Mythos Mark",
+        source: "Easy Expedition equipment",
+        img: "./Equipment/mythos-mark.png",
         stats: [
-          { text: "+x1.15 Rune Luck", color: "#4ade80" },
-          { text: "+x1.02 Prism", color: "#22d3ee" },
-          { text: "+x2.5 Coral", color: "#f472b6" }
+          { text: "+x3.7 Coin", color: "#f59e0b" },
+          { text: "+x2.8 Tier Bulk", color: "#eab308" }
         ]
       },
       {
-        slot: "Expedition",
-        name: "Phoenix Feather",
-        source: "Expeditions",
-        img: "./Equipment/phoenix-feather.png",
+        slot: "Medium Expedition",
+        name: "Elder Glyph",
+        source: "Medium Expedition equipment",
+        img: "./Equipment/elder-glyph.png",
         stats: [
-          { text: "+x1.2 Tier Bulk", color: "#eab308" },
-          { text: "+x1.15 Rune Bulk", color: "#f59e0b" },
-          { text: "+x1.02 Prism", color: "#22d3ee" }
+          { text: "+x6.4 Coin", color: "#f59e0b" },
+          { text: "+x4.59 Tier Bulk", color: "#eab308" }
         ]
       },
       {
-        slot: "Expedition",
-        name: "Abyssal Blade",
-        source: "Expeditions",
-        img: "./Equipment/abyssal-blade.png",
+        slot: "Medium Expedition",
+        name: "Axe",
+        source: "Medium Expedition equipment",
+        img: "./Equipment/axe.png",
         stats: [
-          { text: "+x1.25 Rune Luck", color: "#4ade80" },
-          { text: "+x1.25 Rune Bulk", color: "#f59e0b" },
-          { text: "+x1.04 Prism", color: "#22d3ee" }
+          { text: "+x7.3 Tier Bulk", color: "#eab308" },
+          { text: "+x11.8 Coin", color: "#f59e0b" },
+          { text: "+x1.27 Prism Rune Speed", color: "#38bdf8" }
         ]
       },
       {
-        slot: "Expedition",
-        name: "Elder Signet",
-        source: "Expeditions",
-        img: "./Equipment/elder-signet.png",
+        slot: "Medium Expedition",
+        name: "Dagger",
+        source: "Medium Expedition equipment",
+        img: "./Equipment/dagger.png",
         stats: [
-          { text: "+x1.2 Tier Bulk", color: "#eab308" },
-          { text: "+x1.03 Prism", color: "#22d3ee" },
-          { text: "+x1.25 Rune Luck", color: "#4ade80" }
+          { text: "+x4.59 Tier Luck", color: "#4ade80" },
+          { text: "+x8.19 Coin", color: "#f59e0b" },
+          { text: "+x1.9 Prism Rune Bulk", color: "#eab308" }
         ]
       },
       {
-        slot: "Expedition",
-        name: "Solaris Shield",
-        source: "Expeditions",
-        img: "./Equipment/solaris-shield.png",
+        slot: "Hard Expedition",
+        name: "Spear",
+        source: "Hard Expedition equipment",
+        img: "./Equipment/spear.png",
         stats: [
-          { text: "+x1.25 Rune Bulk", color: "#f59e0b" },
-          { text: "+x1.04 Prism", color: "#22d3ee" },
-          { text: "+x2.5 Coral", color: "#f472b6" }
+          { text: "+x2.17 Prism", color: "#38bdf8" },
+          { text: "+x3.39 Rune Bulk", color: "#f59e0b" },
+          { text: "+x2.52 Gem", color: "#e879f9" },
+          { text: "+x8.19 Hack Points", color: "#4ade80" }
         ]
       },
       {
-        slot: "Expedition",
-        name: "Chrono Hourglass",
-        source: "Expeditions",
-        img: "./Equipment/chrono-hourglass.png",
+        slot: "Extreme Expedition",
+        name: "Amethyst Geode",
+        source: "Extreme Expedition equipment",
+        img: "./Equipment/amethyst-geode.png",
         stats: [
-          { text: "+x1.3 Rune Bulk", color: "#f59e0b" },
-          { text: "+x1.3 Rune Luck", color: "#4ade80" },
-          { text: "+x1.05 Prism", color: "#22d3ee" }
+          { text: "+x10 Tier Bulk", color: "#f59e0b" },
+          { text: "+x17.2 Coin", color: "#f59e0b" },
+          { text: "+x1.27 Bones", color: "#d6b48a" }
         ]
       },
       {
-        slot: "Expedition",
-        name: "Voidheart Pendant",
-        source: "Expeditions",
-        img: "./Equipment/voidheart-pendant.png",
+        slot: "Extreme Expedition",
+        name: "Light Sword",
+        source: "Extreme Expedition equipment",
+        img: "./Equipment/light-sword.png",
         stats: [
-          { text: "+x1.35 Tier Bulk", color: "#eab308" },
-          { text: "+x1.06 Prism", color: "#22d3ee" },
-          { text: "+x1.35 Rune Luck", color: "#4ade80" }
+          { text: "x1.1 Stats", color: "#38bdf8" },
+          { text: "+x2.17 Prism Rune Bulk", color: "#f59e0b" },
+          { text: "x1.25 Prism", color: "#38bdf8" }
         ]
       },
       {
-        slot: "Expedition",
-        name: "Aetherial Greaves",
-        source: "Expeditions",
-        img: "./Equipment/aetherial-greaves.png",
+        slot: "Galaxy Expedition",
+        name: "Elemental Relic",
+        source: "Galaxy Expedition equipment",
+        img: "./Equipment/elemental-relic.png",
         stats: [
-          { text: "+x1.35 Rune Bulk", color: "#f59e0b" },
-          { text: "+x1.06 Prism", color: "#22d3ee" },
-          { text: "+x2.5 Coral", color: "#f472b6" }
+          { text: "+x22.6 Tier Bulk", color: "#f59e0b" },
+          { text: "x1.8 Rune Speed", color: "#38bdf8" },
+          { text: "+x53.2 Coin", color: "#f59e0b" },
+          { text: "+x1.9 Alien Cash", color: "#3b82f6" }
         ]
       },
       {
-        slot: "Expedition",
-        name: "Astral Prism",
-        source: "Expeditions",
-        img: "./Equipment/astral-prism.png",
+        slot: "Galaxy Expedition",
+        name: "Pluto",
+        source: "Galaxy Expedition equipment",
+        img: "./Equipment/pluto.png",
         stats: [
-          { text: "+x1.4 Rune Luck", color: "#4ade80" },
-          { text: "+x1.4 Rune Bulk", color: "#f59e0b" },
-          { text: "+x1.07 Prism", color: "#22d3ee" }
+          { text: "x1.14 Stats", color: "#38bdf8" },
+          { text: "+x2.8 Knowledge", color: "#f472b6" },
+          { text: "+x3.88 Rune Bulk", color: "#f59e0b" }
         ]
       },
       {
-        slot: "Expedition",
-        name: "Celestial Band",
-        source: "Expeditions",
-        img: "./Equipment/celestial-band.png",
+        slot: "Yin Yang Expedition",
+        name: "Infinite Void",
+        source: "Yin Yang Expedition (or Market for 75sx prisms)",
+        img: "./Equipment/infinite-void.png",
         stats: [
-          { text: "+x1.4 Tier Bulk", color: "#eab308" },
-          { text: "+x1.07 Prism", color: "#22d3ee" },
-          { text: "+x1.4 Rune Luck", color: "#4ade80" }
+          { text: "+x29.8 Tier Bulk", color: "#f59e0b" },
+          { text: "x1.75 Yang", color: "#f8fafc" },
+          { text: "+x145 Coin", color: "#f59e0b" },
+          { text: "x1.35 Yin", color: "#94a3b8" },
+          { text: "x1.95 Rune Speed", color: "#38bdf8" }
         ]
       },
       {
-        slot: "Expedition",
-        name: "Primeval Core",
-        source: "Expeditions",
-        img: "./Equipment/primeval-core.png",
+        slot: "Yin Yang Expedition",
+        name: "Dual Chi Scythe",
+        source: "Yin Yang Expedition equipment",
+        img: "./Equipment/dual-chi-scythe.png",
         stats: [
-          { text: "+x1.5 Rune Bulk", color: "#f59e0b" },
-          { text: "+x1.5 Rune Luck", color: "#4ade80" },
-          { text: "+x1.08 Prism", color: "#22d3ee" }
+          { text: "x2 Yin", color: "#94a3b8" },
+          { text: "x3 Yang", color: "#f8fafc" },
+          { text: "x7.5 Coin", color: "#f59e0b" },
+          { text: "x1.25 Stats", color: "#38bdf8" }
         ]
       },
       {
-        slot: "Bundle",
-        name: "Stormblade",
-        source: "Stormblade Bundle",
-        img: "./Equipment/stormblade.png",
+        slot: "Underwater Expedition",
+        name: "Atlantic Treasure",
+        source: "Underwater Expedition equipment",
+        img: "./Equipment/atlantic-treasure.png",
         stats: [
-          { text: "+x1.25 Stats", color: "#38bdf8" },
-          { text: "+x1.1 Prism", color: "#22d3ee" },
-          { text: "+x1.25 Rune Luck", color: "#4ade80" }
+          { text: "+x58.6 Tier Bulk", color: "#f59e0b" },
+          { text: "x3 Sea Points", color: "#67e8f9" },
+          { text: "+x451 Coin", color: "#f59e0b" },
+          { text: "x2.15 Rune Speed", color: "#38bdf8" }
         ]
       },
       {
-        slot: "Bundle",
-        name: "Mythic Crown",
-        source: "Mythic Crown Bundle",
-        img: "./Equipment/mythic-crown.png",
+        slot: "Underwater Expedition",
+        name: "Trident",
+        source: "Underwater Expedition equipment",
+        img: "./Equipment/trident.png",
         stats: [
-          { text: "+x1.35 Stats", color: "#38bdf8" },
-          { text: "+x1.12 Prism", color: "#22d3ee" },
-          { text: "+x1.3 Rune Bulk", color: "#f59e0b" }
+          { text: "x5 Bubbles", color: "#38bdf8" },
+          { text: "+x1.18 Prism Rune Luck", color: "#4ade80" },
+          { text: "+x2.62 Prism Rune Bulk", color: "#f59e0b" },
+          { text: "x1.45 Minion Capsule Luck", color: "#22c55e" }
         ]
       },
       {
-        slot: "Bundle",
-        name: "Void Reaper",
-        source: "Void Reaper Bundle",
-        img: "./Equipment/void-reaper.png",
+        slot: "Godly Expedition",
+        name: "Bolder Fragment",
+        source: "Godly Expedition equipment",
+        img: "./Equipment/bolder-fragment.png",
         stats: [
-          { text: "+x1.5 Stats", color: "#38bdf8" },
-          { text: "+x1.15 Prism", color: "#22d3ee" },
-          { text: "+x1.4 Rune Luck", color: "#4ade80" },
-          { text: "+x1.4 Rune Bulk", color: "#f59e0b" }
+          { text: "+x116 Tier Bulk", color: "#f59e0b" },
+          { text: "+x18k Coin", color: "#f59e0b" },
+          { text: "x2.35 Rune Speed", color: "#38bdf8" }
         ]
       },
       {
-        slot: "Bundle",
-        name: "Celestial Aegis",
-        source: "Celestial Aegis Bundle",
-        img: "./Equipment/celestial-aegis.png",
+        slot: "Godly Expedition",
+        name: "Thunder of Zeus",
+        source: "Godly Expedition equipment",
+        img: "./Equipment/thunder-of-zeus.png",
         stats: [
-          { text: "+x1.75 Stats", color: "#38bdf8" },
-          { text: "+x1.2 Prism", color: "#22d3ee" },
-          { text: "+x1.5 Rune Luck", color: "#4ade80" },
-          { text: "+x1.5 Rune Bulk", color: "#f59e0b" }
+          { text: "x10 Blaze", color: "#38bdf8" },
+          { text: "x3 Radiance", color: "#facc15" },
+          { text: "x3 Starlight", color: "#f97316" },
+          { text: "x1.65 Prism", color: "#38bdf8" },
+          { text: "x10 Fire", color: "#ef4444" },
+          { text: "x10 Coin", color: "#f59e0b" },
+          { text: "x10 Cash", color: "#4ade80" }
+        ]
+      },
+      {
+        slot: "Dojo Expedition",
+        name: "Sai",
+        source: "Dojo Expedition equipment",
+        img: "./Equipment/sai.png",
+        stats: [
+          { text: "+x4.59 Rune Bulk", color: "#f59e0b" },
+          { text: "+x1.9 Rune Luck", color: "#4ade80" },
+          { text: "x1.45 Prism", color: "#38bdf8" }
+        ]
+      },
+      {
+        slot: "Dojo Expedition",
+        name: "Sakura Crystal",
+        source: "Dojo Expedition equipment",
+        img: "./Equipment/sakura.png",
+        stats: [
+          { text: "+x231 Tier Bulk", color: "#eab308" },
+          { text: "+x900k Coin", color: "#f59e0b" },
+          { text: "x2.54 Rune Speed", color: "#38bdf8" }
         ]
       }
     ];
+
+    let currentEqCategory = "all";
 
     function renderEquipmentSection(grid, t) {
       const wrap = document.createElement("div");
@@ -2686,17 +2805,37 @@
       titleEl.textContent = (t.eqTitle || "Equipment") + " (" + EQUIPMENT_DATA.length + ")";
       header.appendChild(titleEl);
 
+      const filters = document.createElement("div");
+      filters.className = "eq-filters";
+
+      const filterDefs = [
+        { key: "all", label: t.eqFilterAll || "All" },
+        { key: "expedition", label: t.eqFilterExpedition || "Expeditions" },
+        { key: "shop", label: t.eqFilterShop || "Market & Bundles" },
+        { key: "garden", label: t.eqFilterGarden || "Garden Incremental" }
+      ];
+
       const eqGrid = document.createElement("div");
       eqGrid.className = "eq-grid";
 
-      function drawEqCards() {
+      function matchEqCategory(item, cat) {
+        if (cat === "all") return true;
+        const s = item.slot.toLowerCase();
+        if (cat === "expedition") return s.includes("expedition");
+        if (cat === "shop") return s.includes("market") || s.includes("bundle");
+        if (cat === "garden") return s.includes("garden");
+        return true;
+      }
+
+      function drawEquipmentCards() {
         const q = searchQuery.trim().toLowerCase();
         const list = EQUIPMENT_DATA.filter(function (item) {
+          if (!matchEqCategory(item, currentEqCategory)) return false;
           if (!q) return true;
           return (
             item.name.toLowerCase().includes(q) ||
-            (item.slot || "").toLowerCase().includes(q) ||
-            (item.source || "").toLowerCase().includes(q) ||
+            item.slot.toLowerCase().includes(q) ||
+            item.source.toLowerCase().includes(q) ||
             (item.stats || []).some(function (s) {
               return String(s.text || s).toLowerCase().includes(q);
             })
@@ -2704,171 +2843,149 @@
         });
 
         if (list.length === 0) {
-          eqGrid.innerHTML = `<div class="empty-state">${t.eqEmpty(searchQuery)}</div>`;
+          eqGrid.innerHTML = `<div class="empty-state">${t.eqEmpty ? t.eqEmpty(searchQuery) : "Nothing found."}</div>`;
           return;
         }
 
         eqGrid.innerHTML = list.map(function (item) {
+          const isBundle = item.slot.toLowerCase().includes("bundle");
           const statsHtml = (item.stats || []).map(function (s) {
             if (typeof s === "string") return `<div>${s}</div>`;
             const styleAttr = s.color ? ` style="color: ${s.color};"` : "";
             return `<div${styleAttr}>${s.text}</div>`;
           }).join("");
-          const isBundle = item.slot === "Bundle";
-          const cardClass = isBundle ? "eq-card is-bundle" : "eq-card";
-          const badgeText = item.slot || "Equipment";
 
           return `
-            <article class="${cardClass}">
-              <span class="item-badge">${badgeText}</span>
+            <article class="eq-card${isBundle ? " is-bundle" : ""}">
+              <span class="item-badge">${item.slot}</span>
               <div class="eq-name">${item.name}</div>
               <img class="card-portrait" src="${item.img}" alt="${item.name}" loading="lazy">
-              <div class="item-source">${item.source || ""}</div>
+              <div class="item-source">${item.source}</div>
               <div class="eq-stats">${statsHtml}</div>
             </article>
           `;
         }).join("");
       }
 
+      filterDefs.forEach(function (fd) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "eq-filter-btn" + (fd.key === currentEqCategory ? " active" : "");
+        btn.dataset.key = fd.key;
+        btn.textContent = fd.label;
+        btn.addEventListener("click", function () {
+          currentEqCategory = fd.key;
+          filters.querySelectorAll(".eq-filter-btn").forEach(function (b) {
+            b.classList.toggle("active", b.dataset.key === currentEqCategory);
+          });
+          drawEquipmentCards();
+        });
+        filters.appendChild(btn);
+      });
+
+      header.appendChild(filters);
       wrap.appendChild(header);
-      drawEqCards();
+      drawEquipmentCards();
       wrap.appendChild(eqGrid);
       grid.appendChild(wrap);
     }
 
-
     const OMAMORI_DATA = [
       {
-        id: "kuro-neko",
-        name: "Kuro Neko",
-        img: "./Omamori/Kuro Neko.png",
+        name: "Kenko",
+        img: "./Omamori/kenko.png",
         levels: [
           {
-            label: "LVL 1",
+            lvl: "1/100",
             stats: [
-              { text: "+1.12x Oof", color: "#facc15" },
-              { text: "+1.12x Fire", color: "#ef4444" }
-            ]
-          },
-          {
-            label: "LVL 5",
-            stats: [
-              { text: "+1.35x Oof", color: "#facc15" },
-              { text: "+1.35x Fire", color: "#ef4444" }
+              { text: "x1 Oof", color: "#facc15" },
+              { text: "x1 Fire", color: "#ef4444" },
+              { text: "x1 Cash", color: "#22c55e" },
+              { text: "x1 Rune Luck", color: "#4ade80" }
             ]
           }
         ]
       },
       {
-        id: "kitsune",
-        name: "Kitsune",
-        img: "./Omamori/Kitsune.png",
+        name: "Hissho",
+        img: "./Omamori/hissho.png",
         levels: [
           {
-            label: "LVL 1",
+            lvl: "1/300",
             stats: [
-              { text: "+1.15x Rune Bulk", color: "#f59e0b" },
-              { text: "+1.15x Rune Luck", color: "#4ade80" },
-              { text: "+1.08x Cash", color: "#22c55e" }
-            ]
-          },
-          {
-            label: "LVL 5",
-            stats: [
-              { text: "+1.40x Rune Bulk", color: "#f59e0b" },
-              { text: "+1.40x Rune Luck", color: "#4ade80" },
-              { text: "+1.25x Cash", color: "#22c55e" }
+              { text: "x1.02 Tier Bulk", color: "#eab308" },
+              { text: "x1 Prism", color: "#38bdf8" },
+              { text: "x1.02 Torii Seals", color: "#ef4444" },
+              { text: "x1 Minion Capsule Luck", color: "#4ade80" },
+              { text: "x1 Tier Luck", color: "#22c55e" }
             ]
           }
         ]
       },
       {
-        id: "tanuki",
-        name: "Tanuki",
-        img: "./Omamori/Tanuki.png",
+        name: "Kaiun",
+        img: "./Omamori/kaiun.png",
         levels: [
           {
-            label: "LVL 1",
+            lvl: "1/200",
             stats: [
-              { text: "+1.18x Tier Bulk", color: "#eab308" },
-              { text: "+1.18x Tier Luck", color: "#4ade80" }
-            ]
-          },
-          {
-            label: "LVL 5",
-            stats: [
-              { text: "+1.45x Tier Bulk", color: "#eab308" },
-              { text: "+1.45x Tier Luck", color: "#4ade80" }
+              { text: "x1.02 Tier Luck", color: "#22c55e" },
+              { text: "x1.02 Sakura Petals", color: "#f472b6" },
+              { text: "x1 Expedition Luck", color: "#4ade80" },
+              { text: "x1 Tier Bulk", color: "#eab308" }
             ]
           }
         ]
       },
       {
-        id: "daruma",
-        name: "Daruma",
-        img: "./Omamori/Daruma.png",
+        name: "Yakuyoke",
+        img: "./Omamori/yakuyoke.png",
         levels: [
           {
-            label: "LVL 1",
+            lvl: "1/150",
             stats: [
-              { text: "+1.10x Prism", color: "#22d3ee" },
-              { text: "+1.12x Rune Speed", color: "#38bdf8" }
-            ]
-          },
-          {
-            label: "LVL 5",
-            stats: [
-              { text: "+1.30x Prism", color: "#22d3ee" },
-              { text: "+1.35x Rune Speed", color: "#38bdf8" }
+              { text: "x1.1 Coin", color: "#f59e0b" },
+              { text: "x1.2 Egg", color: "#eab308" },
+              { text: "x1.04 Milk", color: "#67e8f9" },
+              { text: "x2 Bacon", color: "#d6b48a" },
+              { text: "x1 Stats", color: "#38bdf8" }
             ]
           }
         ]
       },
       {
-        id: "sakura-charm",
-        name: "Sakura Charm",
-        img: "./Omamori/Sakura Charm.png",
+        name: "Shobai",
+        img: "./Omamori/shobai.png",
         levels: [
           {
-            label: "LVL 1",
+            lvl: "1/125",
             stats: [
-              { text: "+1.20x Sakura Petals", color: "#f472b6" },
-              { text: "+1.15x Torii Seals", color: "#ef4444" }
-            ]
-          },
-          {
-            label: "LVL 5",
-            stats: [
-              { text: "+1.50x Sakura Petals", color: "#f472b6" },
-              { text: "+1.40x Torii Seals", color: "#ef4444" }
+              { text: "x1.1 Wheat", color: "#eab308" },
+              { text: "x1.1 Bread", color: "#fb923c" },
+              { text: "x1.1 Hack Points", color: "#22c55e" },
+              { text: "x1.04 Blaze", color: "#38bdf8" },
+              { text: "x1 Prism", color: "#22d3ee" }
             ]
           }
         ]
       },
       {
-        id: "oni-ward",
-        name: "Oni Ward",
-        img: "./Omamori/Oni Ward.png",
+        name: "Gakugyo",
+        img: "./Omamori/gakugyo.png",
         levels: [
           {
-            label: "LVL 1",
+            lvl: "1/100",
             stats: [
-              { text: "+1.15x Oni Damage", color: "#ef4444" },
-              { text: "+1.15x Spirit Orbs", color: "#4ade80" }
-            ]
-          },
-          {
-            label: "LVL 5",
-            stats: [
-              { text: "+1.42x Oni Damage", color: "#ef4444" },
-              { text: "+1.42x Spirit Orbs", color: "#4ade80" }
+              { text: "x1.1 Yang", color: "#ffffff" },
+              { text: "x1.1 Yin", color: "#94a3b8" },
+              { text: "x1 Rune Bulk", color: "#f59e0b" }
             ]
           }
         ]
       }
     ];
 
-    const omamoriLevelIndexMap = {};
+    const omamoriLvlState = {};
 
     function renderOmamoriSection(grid, t) {
       const wrap = document.createElement("div");
@@ -2882,44 +2999,43 @@
       titleEl.className = "eq-title";
       titleEl.textContent = (t.omamoriTitle || "Omamori") + " (" + OMAMORI_DATA.length + ")";
       header.appendChild(titleEl);
+
       wrap.appendChild(header);
 
       const omamoriGrid = document.createElement("div");
       omamoriGrid.className = "eq-grid";
 
-      function drawOmamoriCards() {
-        const q = searchQuery.trim().toLowerCase();
-        const list = OMAMORI_DATA.filter(function (item) {
-          if (!q) return true;
-          const matchesName = (item.name || "").toLowerCase().includes(q);
-          const matchesAnyLevel = (item.levels || []).some(function (lv) {
-            return (lv.label || "").toLowerCase().includes(q) ||
-              (lv.stats || []).some(function (s) {
-                return String(s.text || s).toLowerCase().includes(q);
-              });
-          });
-          return matchesName || matchesAnyLevel;
+      const q = searchQuery.trim().toLowerCase();
+      const list = OMAMORI_DATA.filter(function (item) {
+        if (!q) return true;
+        const nameMatch = (item.name || "").toLowerCase().includes(q);
+        const lvlMatch = (item.levels || []).some(function (lv) {
+          return (
+            ("lvl " + lv.lvl).includes(q) ||
+            (lv.stats || []).some(function (s) {
+              return String(s.text || s).toLowerCase().includes(q);
+            })
+          );
         });
+        return nameMatch || lvlMatch;
+      });
 
-        if (list.length === 0) {
-          omamoriGrid.innerHTML = `<div class="empty-state">${t.omamoriEmpty(searchQuery)}</div>`;
-          return;
-        }
-
-        omamoriGrid.innerHTML = "";
+      if (list.length === 0) {
+        omamoriGrid.innerHTML = `<div class="empty-state">${t.omamoriEmpty ? t.omamoriEmpty(searchQuery) : "Nothing found."}</div>`;
+      } else {
         list.forEach(function (item) {
-          const levels = item.levels && item.levels.length > 0 ? item.levels : [{ label: "LVL 1", stats: [] }];
-          const idx = (omamoriLevelIndexMap[item.id] || 0) % levels.length;
-          const activeLvl = levels[idx];
-          const hasMultipleLevels = levels.length > 1;
+          const levels = item.levels && item.levels.length ? item.levels : [{ lvl: 1, stats: [] }];
+          if (typeof omamoriLvlState[item.name] !== "number" || omamoriLvlState[item.name] >= levels.length) {
+            omamoriLvlState[item.name] = 0;
+          }
 
           const card = document.createElement("article");
           card.className = "omamori-card";
 
-          const badge = document.createElement("span");
-          badge.className = "item-badge";
-          badge.textContent = "Omamori";
-          card.appendChild(badge);
+          const badgeEl = document.createElement("span");
+          badgeEl.className = "item-badge";
+          badgeEl.textContent = "Realm 7 • Shrine";
+          card.appendChild(badgeEl);
 
           const nameEl = document.createElement("div");
           nameEl.className = "omamori-name";
@@ -2933,257 +3049,39 @@
           imgEl.loading = "lazy";
           card.appendChild(imgEl);
 
-          const statsWrap = document.createElement("div");
-          statsWrap.className = "omamori-stats";
-          (activeLvl.stats || []).forEach(function (s) {
-            const row = document.createElement("div");
-            if (typeof s === "string") {
-              row.textContent = s;
-            } else {
-              if (s.color) row.style.color = s.color;
-              row.textContent = s.text;
-            }
-            statsWrap.appendChild(row);
-          });
-          card.appendChild(statsWrap);
+          const statsEl = document.createElement("div");
+          statsEl.className = "omamori-stats";
+          card.appendChild(statsEl);
 
-          const lvlBtn = document.createElement("button");
-          lvlBtn.type = "button";
-          lvlBtn.className = "omamori-lvl-btn" + (hasMultipleLevels ? "" : " is-single");
-          lvlBtn.textContent = activeLvl.label;
-          if (hasMultipleLevels) {
-            lvlBtn.title = "Click to toggle level";
-            lvlBtn.addEventListener("click", function () {
-              omamoriLevelIndexMap[item.id] = (idx + 1) % levels.length;
-              drawOmamoriCards();
-            });
+          const btnEl = document.createElement("button");
+          btnEl.type = "button";
+          btnEl.className = "omamori-lvl-btn" + (levels.length <= 1 ? " is-single" : "");
+          card.appendChild(btnEl);
+
+          function updateCardLevel() {
+            const idx = omamoriLvlState[item.name] || 0;
+            const currentData = levels[idx];
+            statsEl.innerHTML = (currentData.stats || []).map(function (s) {
+              if (typeof s === "string") return `<div>${s}</div>`;
+              const styleAttr = s.color ? ` style="color: ${s.color};"` : "";
+              return `<div${styleAttr}>${s.text}</div>`;
+            }).join("");
+            btnEl.textContent = "LVL " + currentData.lvl;
           }
-          card.appendChild(lvlBtn);
 
+          btnEl.addEventListener("click", function () {
+            if (levels.length <= 1) return;
+            omamoriLvlState[item.name] = ((omamoriLvlState[item.name] || 0) + 1) % levels.length;
+            updateCardLevel();
+          });
+
+          updateCardLevel();
           omamoriGrid.appendChild(card);
         });
       }
 
-      drawOmamoriCards();
       wrap.appendChild(omamoriGrid);
       grid.appendChild(wrap);
-    }
-
-    const UPDATES_DATA = [
-      {
-        version: "Realm 7 Update",
-        type: "major",
-        date: "Nov 2026",
-        titleRu: "Realm 7 (Japan World) — Sakura, Torii, Bushido & Oni",
-        titleEn: "Realm 7 (Japan World) — Sakura, Torii, Bushido & Oni",
-        codes: ["ARIGATOGOZAIMASU", "REALM7ISHERE", "JAPANWORLD"],
-        groups: [
-          {
-            labelRu: "Новые руны и локации",
-            labelEn: "New Runes & Areas",
-            itemsRu: [
-              "Добавлены 4 капсулы рун: <strong>Sakura</strong>, <strong>Torii</strong>, <strong>Bushido</strong> и <strong>Oni</strong>.",
-              "Новые статы и валюты: <strong>Sakura Petals</strong>, <strong>Torii Seals</strong>, <strong>Dojo Scrolls</strong>, <strong>Spirit Orbs</strong>, <strong>Oni Damage</strong> и <strong>Training XP</strong>."
-            ],
-            itemsEn: [
-              "Added 4 rune capsules: <strong>Sakura</strong>, <strong>Torii</strong>, <strong>Bushido</strong>, and <strong>Oni</strong>.",
-              "New stats & currencies: <strong>Sakura Petals</strong>, <strong>Torii Seals</strong>, <strong>Dojo Scrolls</strong>, <strong>Spirit Orbs</strong>, <strong>Oni Damage</strong>, and <strong>Training XP</strong>."
-            ]
-          },
-          {
-            labelRu: "Миньоны, Equipment и Omamori",
-            labelEn: "Minions, Equipment & Omamori",
-            itemsRu: [
-              "Добавлены миньоны из Realm 7 / Shrine Capsule, включая <strong>Zero Two</strong>, <strong>Kaniki</strong>, <strong>Shadoe</strong>, <strong>Astus</strong>, <strong>Zaruto</strong>, <strong>Jogo</strong> и <strong>Kugo</strong>.",
-              "Добавлены разделы <strong>Equipment</strong> (Expeditions, Market, Garden Incremental, Bundles) и <strong>Omamori</strong> с переключением уровней."
-            ],
-            itemsEn: [
-              "Added Realm 7 / Shrine Capsule minions including <strong>Zero Two</strong>, <strong>Kaniki</strong>, <strong>Shadoe</strong>, <strong>Astus</strong>, <strong>Zaruto</strong>, <strong>Jogo</strong>, and <strong>Kugo</strong>.",
-              "Added <strong>Equipment</strong> (Expeditions, Market, Garden Incremental, Bundles) and <strong>Omamori</strong> with level toggles."
-            ]
-          }
-        ]
-      },
-      {
-        version: "Thanksgiving Event",
-        type: "major",
-        date: "Nov 2026",
-        titleRu: "Thanksgiving Event — Harvest, Turkey & Empyreus",
-        titleEn: "Thanksgiving Event — Harvest, Turkey & Empyreus",
-        codes: ["HAPPYTHANKSGIVING"],
-        groups: [
-          {
-            labelRu: "Ивентовые руны и секрет",
-            labelEn: "Event Runes & Secret",
-            itemsRu: [
-              "Добавлены ветки <strong>Thanksgiving</strong> и <strong>Turkey</strong> с бонусами <strong>Turkey Oof</strong>, <strong>Turkey Damage</strong>, <strong>Feathers</strong>, <strong>Pies</strong>, <strong>T.Rune Bulk</strong> и <strong>T.Rune Luck</strong>.",
-              "Добавлен секретный миньон <strong>Empyreus</strong> (Starred & Unstarred)."
-            ],
-            itemsEn: [
-              "Added <strong>Thanksgiving</strong> and <strong>Turkey</strong> rune lines with <strong>Turkey Oof</strong>, <strong>Turkey Damage</strong>, <strong>Feathers</strong>, <strong>Pies</strong>, <strong>T.Rune Bulk</strong>, and <strong>T.Rune Luck</strong>.",
-              "Added secret minion <strong>Empyreus</strong> (Starred & Unstarred)."
-            ]
-          }
-        ]
-      },
-      {
-        version: "Halloween & Earlier Updates",
-        type: "patch",
-        date: "Oct–Nov 2026",
-        titleRu: "Halloween Event, Realm 6 (Olympus), Realm 5 (Underwater) & Codes",
-        titleEn: "Halloween Event, Realm 6 (Olympus), Realm 5 (Underwater) & Codes",
-        codes: ["HAPPYHALLOWEEN2!", "HAPPYHALLOWEEN!", "ZEUSAPPEARED", "UNDERWATERISFINALLYHERE", "SPACEREALMISOUT!"],
-        groups: [
-          {
-            labelRu: "События и миры",
-            labelEn: "Events & Realms",
-            itemsRu: [
-              "В разделе <strong>Events</strong> доступны <strong>Football</strong>, <strong>Spooky</strong>, <strong>Pumpkin</strong>, <strong>Witch</strong>, <strong>Thanksgiving</strong> и <strong>Turkey</strong>.",
-              "Обновлены базы рун и капсул для Realms 1–6 (включая <strong>Ares</strong>, <strong>Apollo</strong>, <strong>Zeus</strong> и <strong>Colosseum</strong> в Realm 6)."
-            ],
-            itemsEn: [
-              "The <strong>Events</strong> category includes <strong>Football</strong>, <strong>Spooky</strong>, <strong>Pumpkin</strong>, <strong>Witch</strong>, <strong>Thanksgiving</strong>, and <strong>Turkey</strong>.",
-              "Updated rune and capsule databases across Realms 1–6 (including <strong>Ares</strong>, <strong>Apollo</strong>, <strong>Zeus</strong>, and <strong>Colosseum</strong> in Realm 6)."
-            ]
-          }
-        ]
-      }
-    ];
-
-    function renderUpdatesSection(grid, t) {
-      const wrap = document.createElement("div");
-      wrap.className = "updates-board-wrap";
-
-      const sub = document.createElement("div");
-      sub.className = "codes-subnote";
-      sub.style.marginBottom = "0";
-      sub.textContent = t.updatesSubnote;
-      wrap.appendChild(sub);
-
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = UPDATES_DATA.filter(function (u) {
-        if (!q) return true;
-        const hay = [
-          u.version,
-          u.date,
-          u.titleRu,
-          u.titleEn,
-          ...(u.codes || []),
-          ...(u.groups || []).flatMap(function (g) {
-            return [g.labelRu, g.labelEn, ...(g.itemsRu || []), ...(g.itemsEn || [])];
-          })
-        ].join(" ").toLowerCase();
-        return hay.includes(q);
-      });
-
-      if (filtered.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.textContent = t.emptyTab(searchQuery);
-        wrap.appendChild(empty);
-        grid.appendChild(wrap);
-        return;
-      }
-
-      filtered.forEach(function (u) {
-        const card = document.createElement("article");
-        card.className = "update-card" + (u.type === "major" ? " is-major" : "");
-
-        const head = document.createElement("div");
-        head.className = "update-head";
-
-        const titleGroup = document.createElement("div");
-        titleGroup.className = "update-title-group";
-
-        const titleEl = document.createElement("div");
-        titleEl.className = "update-title";
-        titleEl.textContent = currentLang === "ru" ? u.titleRu : u.titleEn;
-        titleGroup.appendChild(titleEl);
-
-        const badge = document.createElement("span");
-        badge.className = "update-badge" + (u.type === "patch" ? " is-patch" : "");
-        badge.textContent = u.version;
-        titleGroup.appendChild(badge);
-
-        head.appendChild(titleGroup);
-
-        const metaEl = document.createElement("div");
-        metaEl.className = "update-meta";
-        metaEl.textContent = u.date;
-        head.appendChild(metaEl);
-
-        card.appendChild(head);
-
-        (u.groups || []).forEach(function (g) {
-          const gTitle = document.createElement("div");
-          gTitle.className = "update-group-title";
-          gTitle.textContent = currentLang === "ru" ? g.labelRu : g.labelEn;
-          card.appendChild(gTitle);
-
-          const ul = document.createElement("ul");
-          ul.className = "update-list";
-          const bullets = currentLang === "ru" ? g.itemsRu : g.itemsEn;
-          (bullets || []).forEach(function (htmlStr) {
-            const li = document.createElement("li");
-            li.innerHTML = htmlStr;
-            ul.appendChild(li);
-          });
-          card.appendChild(ul);
-        });
-
-        if (u.codes && u.codes.length > 0) {
-          const codesRow = document.createElement("div");
-          codesRow.style.display = "flex";
-          codesRow.style.flexWrap = "wrap";
-          codesRow.style.gap = "6px";
-          codesRow.style.marginTop = "4px";
-          u.codes.forEach(function (codeStr) {
-            const pill = document.createElement("button");
-            pill.type = "button";
-            pill.className = "update-code-pill";
-            pill.textContent = codeStr;
-            pill.addEventListener("click", function (ev) {
-              copyTextFallback(codeStr);
-              showCodeToastAtCursor(ev, currentLang === "ru" ? "Скопировано: " + codeStr : "Copied: " + codeStr);
-            });
-            codesRow.appendChild(pill);
-          });
-          card.appendChild(codesRow);
-        }
-
-        wrap.appendChild(card);
-      });
-
-      grid.appendChild(wrap);
-    }
-
-    let cursorToastTimer = null;
-    function showCodeToastAtCursor(ev, msg) {
-      const toast = document.getElementById("codeCursorToast");
-      if (!toast) return;
-      toast.textContent = msg;
-      let x = window.innerWidth / 2;
-      let y = window.innerHeight / 2;
-      if (ev && typeof ev.clientX === "number" && typeof ev.clientY === "number" && (ev.clientX !== 0 || ev.clientY !== 0)) {
-        x = ev.clientX;
-        y = ev.clientY;
-      } else if (ev && ev.currentTarget && ev.currentTarget.getBoundingClientRect) {
-        const r = ev.currentTarget.getBoundingClientRect();
-        x = r.left + r.width / 2;
-        y = r.top;
-      }
-      const pad = 12;
-      x = Math.max(pad + 60, Math.min(window.innerWidth - pad - 60, x));
-      y = Math.max(pad + 28, Math.min(window.innerHeight - pad, y));
-      toast.style.left = x + "px";
-      toast.style.top = y + "px";
-      toast.classList.remove("show");
-      void toast.offsetWidth;
-      toast.classList.add("show");
-      if (cursorToastTimer) clearTimeout(cursorToastTimer);
-      cursorToastTimer = setTimeout(function () {
-        toast.classList.remove("show");
-      }, 1350);
     }
 
     function renderCodesSection(grid, t) {
@@ -3196,9 +3094,9 @@
       wrap.appendChild(sub);
 
       const q = searchQuery.trim().toLowerCase();
-      const filtered = CODES_DATA.filter(function (item) {
+      const filtered = CODES_DATA.filter(function (c) {
         if (!q) return true;
-        return item.code.toLowerCase().includes(q) || (item.tag && item.tag.toLowerCase().includes(q));
+        return c.code.toLowerCase().includes(q) || (c.tag || "").toLowerCase().includes(q);
       });
 
       if (filtered.length === 0) {
@@ -3210,287 +3108,582 @@
         return;
       }
 
-      const cardsGrid = document.createElement("div");
-      cardsGrid.className = "codes-grid-cards";
+      const codesGrid = document.createElement("div");
+      codesGrid.className = "codes-grid-cards";
+
+      const toast = document.getElementById("codeCursorToast");
+      let hideTimer = null;
 
       filtered.forEach(function (item) {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "code-card-btn" + (item.tag ? " is-new" : "");
-
-        const left = document.createElement("div");
-        left.style.display = "flex";
-        left.style.alignItems = "center";
-        left.style.gap = "8px";
-        left.style.flexWrap = "wrap";
+        btn.className = "code-card-btn" + (item.tag === "Realm 7" ? " is-new" : "");
 
         const codeSpan = document.createElement("span");
         codeSpan.className = "code-str";
         codeSpan.textContent = item.code;
-        left.appendChild(codeSpan);
+        btn.appendChild(codeSpan);
 
         if (item.tag) {
           const tagSpan = document.createElement("span");
           tagSpan.className = "code-tag-new";
           tagSpan.textContent = item.tag;
-          left.appendChild(tagSpan);
+          btn.appendChild(tagSpan);
+        } else {
+          const copySpan = document.createElement("span");
+          copySpan.className = "code-copy-icon";
+          copySpan.textContent = t.codeCopyHint || "Copy";
+          btn.appendChild(copySpan);
         }
 
-        const copySpan = document.createElement("span");
-        copySpan.className = "code-copy-icon";
-        copySpan.textContent = t.codeCopyHint;
-
-        btn.appendChild(left);
-        btn.appendChild(copySpan);
-
-        btn.addEventListener("click", function (ev) {
-          copyTextFallback(item.code);
-          const msg = currentLang === "ru" ? "Скопировано: " + item.code : "Copied: " + item.code;
-          copySpan.textContent = currentLang === "ru" ? "Copied ✓" : "Copied ✓";
-          copySpan.style.color = "#34d399";
-          showCodeToastAtCursor(ev, msg);
-          setTimeout(function () {
-            copySpan.textContent = t.codeCopyHint;
-            copySpan.style.color = "";
-          }, 1200);
+        btn.addEventListener("click", function (e) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(item.code).catch(function () {});
+          } else {
+            copyTextFallback(item.code);
+          }
+          if (toast) {
+            const x = Math.min(window.innerWidth - 90, Math.max(90, e.clientX));
+            const y = Math.min(window.innerHeight - 20, Math.max(36, e.clientY));
+            toast.textContent = currentLang === "en" ? ("Copied: " + item.code) : ("Скопировано: " + item.code);
+            toast.style.left = x + "px";
+            toast.style.top = y + "px";
+            toast.classList.add("show");
+            clearTimeout(hideTimer);
+            hideTimer = setTimeout(function () {
+              toast.classList.remove("show");
+            }, 1100);
+          }
         });
 
-        cardsGrid.appendChild(btn);
+        codesGrid.appendChild(btn);
       });
 
-      wrap.appendChild(cardsGrid);
+      wrap.appendChild(codesGrid);
       grid.appendChild(wrap);
     }
 
-    function applyStaticLanguage() {
-      const t = UI_TEXT[currentLang];
-      document.documentElement.lang = currentLang;
-      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
-      document.getElementById("langTag").textContent = currentLang.toUpperCase();
-      document.getElementById("realmLabel").textContent = t.selectRealm;
-      document.getElementById("supportBtn").textContent = t.supportBtnLabel;
-      document.getElementById("eventBannerText").innerHTML = t.eventBannerHtml;
-    }
-
-    function renderRealms() {
-      const t = UI_TEXT[currentLang];
-      const row = document.getElementById("realmRow");
-      const supportBtn = document.getElementById("supportBtn");
-      if (supportBtn) {
-        supportBtn.classList.toggle("active", activeRealm === CREATOR_TAB_KEY);
+    const UPDATES_DATA = [
+      {
+        title: "Version 724+",
+        date: "01.12.2026 23:58",
+        author: "luckyyy_666",
+        type: "patch",
+        sections: [
+          {
+            heading: "Fixes & Additions",
+            items: [
+              "Fixed claiming the <strong>Xmas Calendar</strong> on console",
+              "Fixed Expeditions auto-claimed on Prestige not using your best <strong>Prism boosts</strong>",
+              "Fixed Xmas Calendar sometimes showing a wrong <strong>\"Opens in\" timer</strong>",
+              "Fixed <strong>titles</strong> unequipping when you auto-rejoin",
+              "Fixed <strong>Dojo XP</strong> not resetting on Prestige",
+              "Added <strong>Realm 7 teleports</strong>: Dojo, Training Mats, Oni Boss, Omamori Charms and Omamori Upgrades"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Realm 7 Expansion — Part 2",
+        date: "01.12.2026 23:09",
+        author: "Ghoulax",
+        type: "major",
+        codes: ["ARIGATOGOZAIMASU"],
+        sections: [
+          {
+            heading: "New Content",
+            items: [
+              "Added <strong>2 New Noobs</strong>",
+              "Added <strong>2 New Currencies</strong>",
+              "Added <strong>1 New Prestige</strong>",
+              "Added <strong>Omamori Charms</strong>",
+              "Added <strong>Oni Boss</strong>",
+              "Added <strong>1 New Rune</strong>",
+              "Added <strong>1 New Capsule</strong> and <strong>10 New Minions</strong>",
+              "Added <strong>3 New Equipments</strong>",
+              "Added <strong>1 New Torii Gate</strong>",
+              "Added more <strong>Dojo Scroll Upgrades</strong>",
+              "Added <strong>3 New Training Mats</strong>",
+              "Added more <strong>Belt Milestones</strong>",
+              "Added <strong>XMAS Calendar</strong> (Includes <strong>3 New Equipment</strong> and <strong>2 More Minions</strong>)"
+             ]
+          },
+          {
+            heading: "Improvements",
+            items: [
+              "Added <strong>Realm 6</strong> to <strong>Weekend Boosts</strong>",
+              "Expeditions are now automatically claimed when you Prestige, giving you the <strong>highest possible Prism reward</strong>",
+              "<strong>Dojo XP</strong> is now saved when upgrading Noobs"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Realm 7 Hotfix Note",
+        date: "30.11.2026 23:13",
+        author: "Connor",
+        type: "patch",
+        sections: [
+          {
+            heading: "Changes",
+            items: [
+              "Keep <strong>Sea Points upgrades</strong> added on <strong>P25</strong> &amp; auto-generate <strong>Momentum</strong> on <strong>P28</strong>"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Realm 7: Japan Update",
+        date: "29.11.2026 00:33",
+        author: "Ghoulax",
+        type: "major",
+        codes: ["REALM7ISHERE", "JAPANWORLD"],
+        sections: [
+          {
+            heading: "New Content",
+            items: [
+              "Added <strong>Realm 7: Japan World</strong>",
+              "Added <strong>3 New Currencies</strong>",
+              "Added <strong>6 New Noobs</strong>",
+              "Added <strong>3 New Runes</strong>",
+              "Added <strong>1 New Physical Upgrade Tree</strong>",
+              "Added new <strong>UI Upgrade Tree Upgrades</strong>",
+              "Added <strong>2 New Prestiges</strong>",
+              "Added <strong>1 New Expedition</strong>",
+              "Added <strong>Sakura Trees</strong>",
+              "Added <strong>Torii Ascension</strong>",
+              "Added <strong>Dojo Training</strong>",
+              "Added a lot of <strong>New Features &amp; Upgrades</strong>"
+            ]
+          },
+          {
+            heading: "Improvements",
+            items: [
+              "Added buttons to easily switch between <strong>UI Upgrade Trees</strong>",
+            ]
+          },
+          {
+            heading: "Balance Changes",
+            items: [
+              "Made some <strong>Balance Changes</strong>",
+              "Increased <strong>Card Token &amp; Chi</strong> amounts from purchases"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Version 716+",
+        date: "23.11.2026 18:33",
+        author: "luckyyy_666",
+        type: "patch",
+        sections: [
+          {
+            heading: "Changes",
+            items: [
+              "Event enchant warnings now always show, even if <strong>\"Skip Mythic Warn.\"</strong> or <strong>\"Skip Secret Warn.\"</strong> is turned on"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Version 715+",
+        date: "23.11.2026 17:58",
+        author: "luckyyy_666",
+        type: "patch",
+        sections: [
+          {
+            heading: "Fixes & Additions",
+            items: [
+              "Fixed <strong>roast shards</strong> from codes being lost when redeemed during a fasting challenge",
+              "Added <strong>2 more turkey oof milestones</strong>"
+            ]
+          }
+        ]
+      },
+      {
+        title: "SHUTDOWN (Thanksgiving Balance & Fixes)",
+        date: "23.11.2026 16:12",
+        author: "Connor",
+        type: "patch",
+        codes: ["HAPPYSHUTDOWN"],
+        sections: [
+          {
+            heading: "Changes & Fixes",
+            items: [
+              "Made so <strong>everyone can use teleporter</strong>",
+              "Made some balance changes",
+              "Made it so you can see <strong>in which realms the turkeys are</strong>",
+              "Fixed a <strong>Turkey Respawn Timer</strong> bug",
+              "Increased <strong>Roast Shard</strong> drop chance by <strong>8 times</strong>",
+              "Added <strong>RuneBulk boosts</strong> to best enchants",
+              "Added <strong>2 new boosts</strong> inside the last 2 thanksgiving noobinialls"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Version 694+",
+        date: "23.11.2026 01:42",
+        author: "luckyyy_666",
+        type: "patch",
+        sections: [
+          {
+            heading: "Fixes",
+            items: [
+              "Fixed auto roll thanksgiving <strong>secret and mythical pity</strong>"
+            ]
+          }
+        ]
+      },
+      {
+        title: "VERSION 693+",
+        date: "22.11.2026 20:10",
+        author: "Connor",
+        type: "patch",
+        sections: [
+          {
+            heading: "Changes",
+            items: [
+              "Made the <strong>hidden turkeys</strong> more obvious and easier"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Thanksgiving Update",
+        date: "22.11.2026 18:06",
+        author: "Ghoulax",
+        type: "major",
+        codes: ["HAPPYTHANKSGIVING"],
+        sections: [
+          {
+            heading: "New Content",
+            items: [
+              "Added <strong>Thanksgiving Event</strong>",
+              "Added <strong>4 New Currencies</strong>",
+              "Added <strong>8 New Noobs</strong>",
+              "Added <strong>Thanksgiving Noob Enchants</strong>",
+              "Added <strong>2 New Runes</strong>",
+              "Added <strong>1 New Capsule</strong>",
+              "Added <strong>1 New Physical Upgrade Tree</strong>",
+              "Added <strong>3 New Upgrade Boards</strong>",
+              "Added <strong>2 New Milestone Systems</strong>",
+              "Added <strong>3 New Reset Systems</strong>",
+              "Added a lot of <strong>New Features</strong>",
+              "Added <strong>Hidden Turkeys</strong> throughout the Realms (Find them to get permanent boosts!)",
+              "Added <strong>Limited-Time Leaderboard</strong> (Ends with the next update)",
+              "Halloween event portal moved to Realm 1 Teleport menu (still accessible alongside Thanksgiving)"
+            ]
+          },
+          {
+            heading: "Fixes",
+            items: [
+              "Fixed <strong>Minions being deleted</strong> before unlocking the Lab upgrade"
+            ]
+          }
+        ]
       }
-      row.innerHTML = "";
+    ];
 
-      const realmOnlyKeys = realmKeys.filter(function (k) {
-        return k !== "Events" && k !== "Equipment" && k !== "Minions" && k !== "Omamori" && k !== "Codes" && k !== "Updates";
-      });
-      const sectionKeys = ["Events", "Minions", "Equipment", "Omamori", "Codes", "Updates"].filter(function (k) {
-        return realmKeys.includes(k);
-      });
+    function renderUpdatesSection(grid, t) {
+      const wrap = document.createElement("div");
+      wrap.className = "updates-board-wrap";
 
-      realmOnlyKeys.forEach(function (realm) {
-        const btn = document.createElement("button");
-        btn.className = "game-btn" + (realm === activeRealm ? " active" : "");
-        btn.textContent = realm;
-        btn.onclick = function () {
-          activeRealm = realm;
-          const subs = Object.keys(RUNE_DATA[activeRealm]);
-          activeSub = subs[0] || "";
-          draw();
-        };
-        row.appendChild(btn);
-      });
+      const sub = document.createElement("div");
+      sub.className = "codes-subnote";
+      sub.textContent = t.updatesSubnote || "";
+      wrap.appendChild(sub);
 
-      if (realmOnlyKeys.length > 0 && sectionKeys.length > 0) {
-        const divider = document.createElement("div");
-        divider.className = "nav-divider";
-        row.appendChild(divider);
-      }
-
-      sectionKeys.forEach(function (sec) {
-        const btn = document.createElement("button");
-        const isEvent = sec === "Events";
-        btn.className = "game-btn section-btn" + (isEvent ? " event-main" : "") + (sec === activeRealm ? " active" : "");
-        btn.textContent = isEvent ? t.eventsBtnLabel : sec;
-        btn.onclick = function () {
-          activeRealm = sec;
-          const subs = Object.keys(RUNE_DATA[activeRealm]);
-          activeSub = subs[0] || "";
-          draw();
-        };
-        row.appendChild(btn);
-      });
-    }
-
-    function renderSubs() {
-      const t = UI_TEXT[currentLang];
-      const subLabel = document.getElementById("subLabel");
-      const row = document.getElementById("subRow");
-      row.innerHTML = "";
-
-      if (activeRealm === CREATOR_TAB_KEY) {
-        subLabel.style.display = "none";
-        row.style.display = "none";
-        return;
-      }
-
-      if (activeRealm === "Equipment" || activeRealm === "Minions" || activeRealm === "Omamori" || activeRealm === "Codes" || activeRealm === "Updates") {
-        subLabel.style.display = "none";
-        row.style.display = "none";
-        return;
-      }
-
-      subLabel.style.display = "";
-      row.style.display = "";
-      subLabel.textContent = activeRealm === "Events" ? t.selectEventTab : t.selectTab;
-
-      const subs = Object.keys(RUNE_DATA[activeRealm]);
-      if (!subs.includes(activeSub)) {
-        activeSub = subs[0];
-      }
-
-      subs.forEach(function (sub) {
-        const btn = document.createElement("button");
-        btn.className = "game-btn sub-btn" + (sub === activeSub ? " active" : "");
-        btn.textContent = sub;
-        btn.onclick = function () {
-          activeSub = sub;
-          draw();
-        };
-        row.appendChild(btn);
-      });
-    }
-
-    function renderEventBanner() {
-      const t = UI_TEXT[currentLang];
-      const banner = document.getElementById("eventBanner");
-      const info = document.getElementById("eventCountInfo");
-      if (activeRealm === "Events") {
-        banner.style.display = "flex";
-        const evObj = RUNE_DATA["Events"] || {};
-        const evNames = Object.keys(evObj);
-        let total = 0;
-        evNames.forEach(function (k) {
-          total += (evObj[k] || []).length;
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = UPDATES_DATA.filter(function (upd) {
+        if (!q) return true;
+        const inTitle = upd.title.toLowerCase().includes(q);
+        const inAuthor = (upd.author || "").toLowerCase().includes(q);
+        const inDate = (upd.date || "").toLowerCase().includes(q);
+        const inCodes = (upd.codes || []).some(function (c) {
+          return c.toLowerCase().includes(q);
         });
-        info.textContent = t.eventCount(evNames.length, total);
-      } else {
-        banner.style.display = "none";
-      }
-    }
-
-    function createRuneCard(item) {
-      const card = document.createElement("div");
-      card.className = "rune-card " + (item.color || "card-slate");
-
-      if (item.note) {
-        const note = document.createElement("div");
-        note.className = "note-tag";
-        note.textContent = translateNote(item.note);
-        card.appendChild(note);
-      }
-
-      const nameEl = document.createElement("div");
-      nameEl.className = "r-name";
-      nameEl.textContent = item.name;
-      card.appendChild(nameEl);
-
-      const rarEl = document.createElement("div");
-      const isNoob = String(item.rarity).toLowerCase().includes("noob");
-      rarEl.className = "r-rarity " + (isNoob ? "rar-noob" : "rar-basic");
-      rarEl.textContent = item.rarity;
-      card.appendChild(rarEl);
-
-      const chanceEl = document.createElement("div");
-      chanceEl.className = "r-chance";
-      chanceEl.textContent = item.chance;
-      card.appendChild(chanceEl);
-
-      if (item.lvl) {
-        const lvlEl = document.createElement("div");
-        const nonMax = isHighLevelZeroMax(item);
-        lvlEl.className = "r-lvl" + (nonMax ? " is-nonmax" : "");
-        lvlEl.textContent = formatLevelDisplay(item.lvl);
-        card.appendChild(lvlEl);
-      }
-
-      const statsBox = document.createElement("div");
-      statsBox.className = "r-stats";
-      (item.stats || []).forEach(function (st) {
-        statsBox.appendChild(buildStatElement(st));
+        const inItems = (upd.sections || []).some(function (sec) {
+          return (sec.items || []).some(function (it) {
+            return it.replace(/<[^>]*>/g, "").toLowerCase().includes(q);
+          });
+        });
+        return inTitle || inAuthor || inDate || inCodes || inItems;
       });
-      card.appendChild(statsBox);
 
-      return card;
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = t.emptyTab(searchQuery);
+        wrap.appendChild(empty);
+        grid.appendChild(wrap);
+        return;
+      }
+
+      const toast = document.getElementById("codeCursorToast");
+      let hideTimer = null;
+
+      filtered.forEach(function (upd) {
+        const card = document.createElement("article");
+        card.className = "update-card" + (upd.type === "major" ? " is-major" : "");
+
+        const head = document.createElement("div");
+        head.className = "update-head";
+
+        const titleGroup = document.createElement("div");
+        titleGroup.className = "update-title-group";
+
+        const badge = document.createElement("span");
+        badge.className = "update-badge" + (upd.type === "patch" ? " is-patch" : "");
+        badge.textContent = upd.type === "major" ? "UPDATE" : "PATCH";
+        titleGroup.appendChild(badge);
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "update-title";
+        titleEl.textContent = upd.title;
+        titleGroup.appendChild(titleEl);
+
+        if (upd.codes && upd.codes.length) {
+          upd.codes.forEach(function (codeStr) {
+            const codePill = document.createElement("button");
+            codePill.type = "button";
+            codePill.className = "update-code-pill";
+            codePill.textContent = "Code: " + codeStr;
+            codePill.addEventListener("click", function (e) {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(codeStr).catch(function () {});
+              } else {
+                copyTextFallback(codeStr);
+              }
+              if (toast) {
+                const x = Math.min(window.innerWidth - 90, Math.max(90, e.clientX));
+                const y = Math.min(window.innerHeight - 20, Math.max(36, e.clientY));
+                toast.textContent = currentLang === "en" ? ("Copied: " + codeStr) : ("Скопировано: " + codeStr);
+                toast.style.left = x + "px";
+                toast.style.top = y + "px";
+                toast.classList.add("show");
+                clearTimeout(hideTimer);
+                hideTimer = setTimeout(function () {
+                  toast.classList.remove("show");
+                }, 1100);
+              }
+            });
+            titleGroup.appendChild(codePill);
+          });
+        }
+
+        head.appendChild(titleGroup);
+
+        const meta = document.createElement("div");
+        meta.className = "update-meta";
+        meta.textContent = (upd.author ? upd.author + " • " : "") + (upd.date || "");
+        head.appendChild(meta);
+
+        card.appendChild(head);
+
+        (upd.sections || []).forEach(function (sec) {
+          if (sec.heading) {
+            const secTitle = document.createElement("div");
+            secTitle.className = "update-group-title";
+            secTitle.textContent = sec.heading;
+            card.appendChild(secTitle);
+          }
+          const ul = document.createElement("ul");
+          ul.className = "update-list";
+          (sec.items || []).forEach(function (itemHtml) {
+            const li = document.createElement("li");
+            li.innerHTML = itemHtml;
+            ul.appendChild(li);
+          });
+          card.appendChild(ul);
+        });
+
+        wrap.appendChild(card);
+      });
+
+      grid.appendChild(wrap);
     }
 
     function draw() {
-      const t = UI_TEXT[currentLang];
-      applyStaticLanguage();
-      renderRealms();
-      renderSubs();
-      renderEventBanner();
+      const t = UI_TEXT[currentLang] || UI_TEXT.ru;
+      document.documentElement.lang = currentLang;
 
-      const titleEl = document.getElementById("boardTitle");
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+
+      const langTag = document.getElementById("langTag");
+      langTag.textContent = currentLang.toUpperCase();
+
+      applyStaticTranslations(t);
+
+      document.getElementById("realmLabel").textContent = t.selectRealm;
+
+      const realmRow = document.getElementById("realmRow");
+      const subLabel = document.getElementById("subLabel");
+      const subRow = document.getElementById("subRow");
+      const eventBanner = document.getElementById("eventBanner");
+      const eventBannerText = document.getElementById("eventBannerText");
+      const eventCountInfo = document.getElementById("eventCountInfo");
+      const boardTitle = document.getElementById("boardTitle");
       const grid = document.getElementById("runesGrid");
-      grid.innerHTML = "";
+
+      realmRow.innerHTML = "";
+      const sectionTabs = ["Equipment", "Minions", "Omamori", "Codes", "Updates"];
+      realmKeys.forEach(function (rKey) {
+        if (rKey === "Equipment") {
+          const div = document.createElement("div");
+          div.className = "nav-divider";
+          realmRow.appendChild(div);
+        }
+        const b = document.createElement("button");
+        b.type = "button";
+        const isSection = sectionTabs.includes(rKey);
+        b.className =
+          "game-btn" +
+          (rKey === "Events" ? " event-main" : "") +
+          (isSection ? " section-btn" : "") +
+          (rKey === activeRealm ? " active" : "");
+        b.textContent = rKey === "Events" ? t.eventsBtnLabel : rKey;
+        b.onclick = function () {
+          activeRealm = rKey;
+          const nextSubs = Object.keys(RUNE_DATA[activeRealm]);
+          activeSub = nextSubs.length ? nextSubs[0] : "";
+          discordFeedbackMsg = "";
+          if (history.replaceState) {
+            history.replaceState(null, "", "#" + encodeURIComponent(rKey.toLowerCase()));
+          }
+          draw();
+        };
+        realmRow.appendChild(b);
+      });
+
+      const supportBtn = document.getElementById("supportBtn");
+      if (supportBtn) {
+        supportBtn.textContent = t.supportBtnLabel;
+        supportBtn.classList.toggle("active", activeRealm === CREATOR_TAB_KEY);
+      }
 
       if (activeRealm === CREATOR_TAB_KEY) {
-        titleEl.textContent = t.creatorBoardTitle;
+        subLabel.style.display = "none";
+        subRow.style.display = "none";
+        eventBanner.style.display = "none";
+        boardTitle.textContent = t.creatorBoardTitle;
+        grid.innerHTML = "";
         renderCreatorSection(grid, t);
         return;
       }
 
       if (activeRealm === "Minions") {
-        titleEl.textContent = t.petsTitle;
+        subLabel.style.display = "none";
+        subRow.style.display = "none";
+        eventBanner.style.display = "none";
+        boardTitle.textContent = "Minions (" + PETS_DATA.length + ")";
+        grid.innerHTML = "";
         renderMinionsSection(grid, t);
         return;
       }
 
       if (activeRealm === "Equipment") {
-        titleEl.textContent = t.eqTitle;
+        subLabel.style.display = "none";
+        subRow.style.display = "none";
+        eventBanner.style.display = "none";
+        boardTitle.textContent = "Equipment (" + EQUIPMENT_DATA.length + ")";
+        grid.innerHTML = "";
         renderEquipmentSection(grid, t);
         return;
       }
 
       if (activeRealm === "Omamori") {
-        titleEl.textContent = t.omamoriTitle;
+        subLabel.style.display = "none";
+        subRow.style.display = "none";
+        eventBanner.style.display = "none";
+        boardTitle.textContent = "Omamori (" + OMAMORI_DATA.length + ")";
+        grid.innerHTML = "";
         renderOmamoriSection(grid, t);
         return;
       }
 
       if (activeRealm === "Codes") {
-        titleEl.textContent = t.codesTitle;
+        subLabel.style.display = "none";
+        subRow.style.display = "none";
+        eventBanner.style.display = "none";
+        boardTitle.textContent = (t.codesTitle || "Active Codes") + " (" + CODES_DATA.length + ")";
+        grid.innerHTML = "";
         renderCodesSection(grid, t);
         return;
       }
 
       if (activeRealm === "Updates") {
-        titleEl.textContent = t.updatesTitle;
+        subLabel.style.display = "none";
+        subRow.style.display = "none";
+        eventBanner.style.display = "none";
+        boardTitle.textContent = (t.updatesTitle || "Updates & Changelog") + " (" + UPDATES_DATA.length + ")";
+        grid.innerHTML = "";
         renderUpdatesSection(grid, t);
         return;
       }
 
-      const q = searchQuery.trim().toLowerCase();
-      const list = (RUNE_DATA[activeRealm] && RUNE_DATA[activeRealm][activeSub]) || [];
+      subLabel.style.display = "block";
+      subRow.style.display = "flex";
 
-      const filtered = list.filter(function (item) {
-        if (!q) return true;
-        const inName = String(item.name || "").toLowerCase().includes(q);
-        const inRarity = String(item.rarity || "").toLowerCase().includes(q);
-        const inChance = String(item.chance || "").toLowerCase().includes(q);
-        const inLvl = String(item.lvl || "").toLowerCase().includes(q);
-        const inNote = String(translateNote(item.note) || "").toLowerCase().includes(q);
-        const inStats = (item.stats || []).some(function (s) {
-          return String(s).toLowerCase().includes(q);
-        });
-        return inName || inRarity || inChance || inLvl || inNote || inStats;
+      const subs = Object.keys(RUNE_DATA[activeRealm]);
+      if (!subs.includes(activeSub)) activeSub = subs[0];
+
+      const isEvents = activeRealm === "Events";
+      subLabel.textContent = isEvents ? t.selectEventTab : t.selectTab;
+      eventBanner.style.display = isEvents ? "flex" : "none";
+      if (isEvents) {
+        eventBannerText.innerHTML = t.eventBannerHtml;
+        const totalEventRunes = subs.reduce(function (acc, k) {
+          return acc + (RUNE_DATA.Events[k] || []).length;
+        }, 0);
+        eventCountInfo.textContent = t.eventCount(subs.length, totalEventRunes);
+      }
+
+      subRow.innerHTML = "";
+      subs.forEach(function (sKey) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "game-btn sub-btn" + (sKey === activeSub ? " active" : "");
+        b.textContent = sKey;
+        b.onclick = function () {
+          activeSub = sKey;
+          draw();
+        };
+        subRow.appendChild(b);
       });
 
-      const realmHeading = activeRealm === "Events" ? t.eventsBtnLabel : activeRealm;
-      titleEl.textContent = `${realmHeading} • ${activeSub} — ${t.runesWord} (${filtered.length})`;
+      const rawList = RUNE_DATA[activeRealm][activeSub] || [];
+      const q = searchQuery.trim().toLowerCase();
+      let list = rawList;
 
-      if (filtered.length === 0) {
+      if (q) {
+        list = list.filter(function (item) {
+          return (
+            item.name.toLowerCase().includes(q) ||
+            item.rarity.toLowerCase().includes(q) ||
+            item.chance.toLowerCase().includes(q) ||
+            formatLevelDisplay(item.lvl).toLowerCase().includes(q) ||
+            (item.stats || []).some(function (st) {
+              return st.toLowerCase().includes(q);
+            })
+          );
+        });
+      }
+
+      boardTitle.textContent =
+        activeRealm +
+        " • " +
+        activeSub +
+        " (" +
+        list.length +
+        (q ? " / " + rawList.length : "") +
+        " " +
+        t.runesWord +
+        ")";
+
+      grid.innerHTML = "";
+
+      if (list.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
         empty.textContent = t.emptyTab(searchQuery);
@@ -3498,28 +3691,131 @@
         return;
       }
 
-      filtered.forEach(function (item) {
-        grid.appendChild(createRuneCard(item));
+      list.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "rune-card " + (item.color || "card-slate");
+
+        if (item.note) {
+          const tag = document.createElement("div");
+          tag.className = "note-tag";
+          tag.textContent = translateNote(item.note);
+          card.appendChild(tag);
+        }
+
+        const nEl = document.createElement("div");
+        nEl.className = "r-name";
+        nEl.textContent = item.name;
+        card.appendChild(nEl);
+
+        const rarEl = document.createElement("div");
+        const isNoob = String(item.rarity || "").toLowerCase().includes("noob");
+        rarEl.className = "r-rarity " + (isNoob ? "rar-noob" : "rar-basic");
+        rarEl.textContent = item.rarity;
+        card.appendChild(rarEl);
+
+        const chEl = document.createElement("div");
+        chEl.className = "r-chance";
+        chEl.textContent = item.chance;
+        card.appendChild(chEl);
+
+        const hasMax = isMaxRune(item);
+        const lvEl = document.createElement("div");
+        lvEl.className = "r-lvl" + (hasMax ? "" : " is-nonmax");
+        lvEl.textContent = formatLevelDisplay(item.lvl);
+        card.appendChild(lvEl);
+
+        const statsList = item.stats || [];
+        const stBox = document.createElement("div");
+        stBox.className = "r-stats";
+        statsList.forEach(function (line) {
+          stBox.appendChild(buildStatElement(line));
+        });
+        card.appendChild(stBox);
+
+        grid.appendChild(card);
       });
     }
 
     document.getElementById("searchInput").addEventListener("input", function (e) {
+      if (activeRealm === CREATOR_TAB_KEY) {
+        activeRealm = realmKeys[0];
+        activeSub = Object.keys(RUNE_DATA[activeRealm])[0];
+      }
       searchQuery = e.target.value || "";
       draw();
     });
 
     document.getElementById("langBtn").addEventListener("click", function () {
       currentLang = currentLang === "ru" ? "en" : "ru";
+      discordFeedbackMsg = "";
       draw();
     });
 
     document.getElementById("supportBtn").addEventListener("click", function () {
       activeRealm = CREATOR_TAB_KEY;
-      activeSub = "";
+      discordFeedbackMsg = "";
       draw();
+    });
+// Восстановление состояния при загрузке страницы
+    (function restoreState() {
+      const savedLang = localStorage.getItem("ni_lang");
+      if (savedLang && UI_TEXT[savedLang]) {
+        currentLang = savedLang;
+      }
+
+      const savedRealm = localStorage.getItem("ni_realm");
+      const savedSub = localStorage.getItem("ni_sub");
+
+      if (savedRealm === CREATOR_TAB_KEY) {
+        activeRealm = CREATOR_TAB_KEY;
+      } else if (savedRealm === "Others" && savedSub && RUNE_DATA[savedSub]) {
+        activeRealm = savedSub;
+        activeSub = "";
+      } else if (savedRealm && RUNE_DATA[savedRealm]) {
+        activeRealm = savedRealm;
+        const subKeys = Object.keys(RUNE_DATA[savedRealm]);
+        if (savedSub && RUNE_DATA[savedRealm][savedSub]) {
+          activeSub = savedSub;
+        } else {
+          activeSub = subKeys.length ? subKeys[0] : "";
+        }
+      }
+
+      const rawHash = decodeURIComponent((window.location.hash || "").replace(/^#/, "")).trim().toLowerCase();
+      if (rawHash) {
+        const matchedKey = realmKeys.find(function (k) {
+          return k.toLowerCase() === rawHash || k.toLowerCase().replace(/\s+/g, "-") === rawHash;
+        });
+        if (matchedKey) {
+          activeRealm = matchedKey;
+          const subKeys = Object.keys(RUNE_DATA[matchedKey]);
+          activeSub = subKeys.length ? subKeys[0] : "";
+        }
+      }
+    })();
+
+    // Автосохранение текущей вкладки и языка при каждой отрисовке
+    const _origDraw = draw;
+    draw = function () {
+      _origDraw();
+      localStorage.setItem("ni_realm", activeRealm);
+      localStorage.setItem("ni_sub", activeSub);
+      localStorage.setItem("ni_lang", currentLang);
+    };
+
+    // Сохранение и восстановление позиции скролла
+    window.addEventListener("beforeunload", function () {
+      localStorage.setItem("ni_scrollY", window.scrollY);
     });
 
     draw();
+
+    const savedScroll = localStorage.getItem("ni_scrollY");
+    if (savedScroll) {
+      setTimeout(function () {
+        window.scrollTo(0, parseInt(savedScroll, 10));
+      }, 50);
+    }
   </script>
 </body>
 </html>
